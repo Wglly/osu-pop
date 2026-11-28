@@ -19,7 +19,7 @@ FocusScope {
         id: panel
         x: Math.max(14, Math.min(parent.width - width - 14,
               UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width - width - 18))
-        y: Theme.barHeight + 8
+        y: Theme.barHeight
         width: 440
         height: 360
         radius: Theme.corner(24)

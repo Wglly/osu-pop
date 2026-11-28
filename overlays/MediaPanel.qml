@@ -19,10 +19,14 @@ FocusScope {
         id: panel
         x: Math.max(14, Math.min(parent.width - width - 14,
               UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width / 2 - width / 2))
-        y: Theme.barHeight + 8
+        y: Theme.barHeight
         width: 640
         height: Math.min(480, Math.max(300, Settings.mediaPanelHeight))
         radius: Theme.corner(26)
+        // The media panel hangs directly from the top bar: square upper
+        // corners, rounded lower corners.
+        topLeftRadius: 0
+        topRightRadius: 0
         opacity: root.visible ? 1 : 0
         transform: Translate {
             y: root.visible ? 0 : -28
