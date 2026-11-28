@@ -232,7 +232,7 @@ install.sh                 注册为 ~/.config/quickshell/osu-pop
 - MPRIS 音量取决于播放器是否支持 `volume`；不支持时使用外壳自己的音乐音量记忆。
 - 状态栏弹出的快速设置/日历/播放器会尽量贴住点击位置，并在靠近屏幕边缘时自动夹紧，避免超出屏幕。
 - 在 Quickshell 0.3.x + Qt 6.12 上可能出现 Qt 版本警告，这是发行版 Quickshell 构建版本与系统 Qt 小版本不一致导致的，不影响运行。
-- 本机实测环境为 **niri**；Hyprland 路径通过 `hyprctl` 实现并做了兼容处理，但未在本机 Hyprland 会话中实测。
+- 已在 **niri** 与 **Hyprland 0.57.2** 实测；Hyprland 通过 `hyprctl activewindow` 判定当前焦点，避免旧工作区的 `focusHistoryID` 导致空工作区中间栏被错误隐藏。
 - Wi-Fi 面板依赖 `nmcli`，蓝牙面板依赖 `bluetoothctl`；面板内已做空状态与失败提示。
 - 内置终端是**命令执行器**而不是完整 PTY：它维护工作目录并执行单条命令，不适合运行全屏 TUI 程序（如 vim、htop）。需要完整终端时仍可从文件管理器或 Dock 启动系统终端。
 - 歌词为尽力获取：本地 `.lrc` 优先；没有本地文件时请求 LRCLIB，离线或接口失败时显示暂无歌词。
