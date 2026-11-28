@@ -81,8 +81,9 @@ FocusScope {
                 Image {
                     anchors.fill: parent
                     anchors.margins: 2
-                    source: Theme.avatarRound
+                    source: Settings.avatarSource
                     fillMode: Image.PreserveAspectCrop
+                    cache: false
                 }
             }
 

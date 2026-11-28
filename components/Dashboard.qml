@@ -316,8 +316,9 @@ Item {
                     Image {
                         width: 56
                         height: 56
-                        source: Theme.avatarRound
+                        source: Settings.avatarSource
                         fillMode: Image.PreserveAspectCrop
+                        cache: false
                         layer.enabled: true
                     }
                     Column {

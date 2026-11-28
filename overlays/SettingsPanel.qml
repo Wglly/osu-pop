@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Dialogs
 import Quickshell
 import "../core"
 import "../components"
@@ -737,6 +738,73 @@ FocusScope {
 
                         SettingRow {
                             width: parent.width
+                            icon: "account_circle"
+                            title: I18n.t("用户头像")
+                            description: I18n.t("支持本地图片路径或图片 URL。")
+                            Row {
+                                spacing: 9
+                                Rectangle {
+                                    width: 42
+                                    height: 42
+                                    radius: width / 2
+                                    color: "#1fffffff"
+                                    clip: true
+                                    Image {
+                                        anchors.fill: parent
+                                        source: Settings.avatarSource
+                                        fillMode: Image.PreserveAspectCrop
+                                        cache: false
+                                    }
+                                }
+                                Column {
+                                    spacing: 5
+                                    Row {
+                                        spacing: 5
+                                        OsuButton {
+                                            text: I18n.t("选择图片")
+                                            icon: "image"
+                                            height: 30
+                                            horizontalPadding: 9
+                                            fontSize: 10
+                                            onClicked: avatarDialog.open()
+                                        }
+                                        OsuButton {
+                                            text: I18n.t("恢复默认")
+                                            height: 30
+                                            horizontalPadding: 7
+                                            fontSize: 10
+                                            outlined: true
+                                            onClicked: Settings.avatarPath = ""
+                                        }
+                                    }
+                                    Rectangle {
+                                        width: 258
+                                        height: 30
+                                        radius: Theme.corner(9)
+                                        color: "#1fffffff"
+                                        border.width: 1
+                                        border.color: avatarPathInput.activeFocus ? "#77ff66aa" : "#2effffff"
+                                        TextInput {
+                                            id: avatarPathInput
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 9
+                                            anchors.rightMargin: 9
+                                            verticalAlignment: TextInput.AlignVCenter
+                                            text: Settings.avatarPath
+                                            color: "#ffffffe0"
+                                            font.family: Theme.fontMono
+                                            font.pixelSize: 9
+                                            selectByMouse: true
+                                            clip: true
+                                            onEditingFinished: Settings.avatarPath = text
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
                             icon: "badge"
                             title: I18n.t("顶栏用户名")
                             description: I18n.t("显示在右上角头像旁。")
@@ -1209,4 +1277,12 @@ FocusScope {
             }
         }
     }
+    FileDialog {
+        id: avatarDialog
+        title: I18n.t("选择头像图片")
+        nameFilters: ["Images (*.png *.jpg *.jpeg *.webp *.gif *.bmp)"]
+        fileMode: FileDialog.OpenFile
+        onAccepted: Settings.avatarPath = selectedFile
+    }
+
 }

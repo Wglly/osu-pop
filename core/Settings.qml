@@ -31,6 +31,7 @@ Singleton {
     property alias panelOpacity: adapter.panelOpacity
     property alias cornerScale: adapter.cornerScale
     property alias userName: adapter.userName
+    property alias avatarPath: adapter.avatarPath
     property alias userTag: adapter.userTag
     property alias gameCommand: adapter.gameCommand
     property alias dnd: adapter.dnd
@@ -48,6 +49,17 @@ Singleton {
     property alias bottomDrawerEnabled: adapter.bottomDrawerEnabled
     property alias bottomDrawerHeight: adapter.bottomDrawerHeight
     property alias bottomDrawerAnimationMs: adapter.bottomDrawerAnimationMs
+
+    readonly property string avatarSource: {
+        var p = avatarPath;
+        if (!p)
+            return Theme.avatarRound;
+        if (p.indexOf("~/") === 0)
+            p = (Quickshell.env("HOME") || "") + p.substring(1);
+        if (p.indexOf("://") >= 0)
+            return p;
+        return "file://" + p;
+    }
 
     function switchBackground(index) {
         if (index < 0 || index >= Theme.backgrounds.length) return;
@@ -80,6 +92,7 @@ Singleton {
         root.use24h = true;
         root.showSeconds = false;
         root.dnd = false;
+        root.avatarPath = "";
         root.backgroundIndex = 0;
         root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,bell:R,profile:R";
         root.mediaStyle = "cover";
@@ -170,6 +183,7 @@ Singleton {
             property real panelOpacity: 0.93
             property real cornerScale: 1.0
             property string userName: "sennyou"
+            property string avatarPath: ""
             property string userTag: "LOCAL PLAYER"
             property string gameCommand: "osu-lazer"
             property bool dnd: false

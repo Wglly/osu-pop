@@ -41,6 +41,7 @@
 - **资源详情**：顶栏 CPU / 内存组件可单独展开资源面板，显示 CPU、内存、运行时间与 Top 进程。
 - **多语言**：设置 → 外观可在简体中文 / English 之间切换；菜单、顶栏、设置、通知、仪表盘和内置工具都会跟着切换。
 - **全局圆角**：外观设置中的圆角系数会统一缩放所有卡片、面板、通知和仪表盘圆角；贴近屏幕边缘的设置/通知/仪表盘使用真实内凹的反向圆角。
+- **用户头像**：设置 → 桌面 → 用户头像，支持输入本地图片路径 / 图片 URL、文件选择器选图或恢复默认；顶栏头像、快速设置和仪表盘用户卡片同步更新。
 - **顶栏圆角**：顶栏背景同样跟随全局圆角系数，四角与屏幕边缘保持圆滑。
 - **图标悬停联动**：鼠标移到中间栏选项上时，当前图标放大、其他图标缩小，最左侧灰色设置图标保持原尺寸。
 - **媒体面板收缩**：顶栏媒体组件和点击后的播放器详情面板都缩小了尺寸，减少遮挡。
@@ -76,6 +77,8 @@
 | ![English UI](screenshots/menu-en.png) | ![English settings](screenshots/settings-en.png) |
 | **English dashboard** | **Dashboard news** |
 | ![English dashboard](screenshots/dashboard-en.png) | ![Dashboard news](screenshots/dashboard.png) |
+| **User avatar** | **Avatar settings** |
+| ![User avatar](screenshots/avatar.png) | ![Avatar settings](screenshots/avatar-settings.png) |
 
 ## 运行
 
@@ -183,7 +186,7 @@ bind = SUPER SHIFT, F, exec, qs ipc -c osu-pop call osu dashboardTool files
 - `showDock` / `showNowPlaying` / `showTips`
 - `mediaStyle`：`cover`（专辑封面）或 `icon`（游戏工具栏音乐图标）
 - `use24h` / `showSeconds`
-- `userName` / `userTag`
+- `userName` / `avatarPath` / `userTag`
 - `gameCommand`（默认 `osu-lazer`）
 - `dnd`
 - `topbarLayout`：顶栏组件位置，例如 `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,bell:R,profile:R`（`:L` / `:C` / `:R` 分别表示左/中/右）
