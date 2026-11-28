@@ -57,9 +57,17 @@ Item {
         if (index === 0) {
             Game.launch();
         } else if (index === 1) {
-            launchApp("Nautilus", "nautilus");
+            // Keep the desktop menu's actions inside the dashboard: the file
+            // button opens the built-in file manager tool.
+            UIState.menuState = "initial";
+            UIState.bottomDrawerTool = "files";
+            UIState.openBottomDrawer();
         } else if (index === 2) {
-            launchApp("Alacritty", "alacritty");
+            // The terminal button opens the built-in terminal in the bottom
+            // dashboard instead of spawning an external terminal window.
+            UIState.menuState = "initial";
+            UIState.bottomDrawerTool = "terminal";
+            UIState.openBottomDrawer();
         } else if (index === 3) {
             Sound.back();
             UIState.menuState = "initial";
@@ -79,7 +87,7 @@ Item {
     }
 
     function slotHint(index) {
-        return I18n.t(["启动 osu!lazer", "打开文件管理器", "打开终端", "收起中间栏，回到 osu! 标志"][index] || "");
+        return I18n.t(["启动 osu!lazer", "打开底部文件管理器", "打开底部终端面板", "收起中间栏，回到 osu! 标志"][index] || "");
     }
 
     WheelHandler {
