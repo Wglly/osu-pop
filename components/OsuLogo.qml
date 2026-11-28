@@ -25,13 +25,19 @@ Item {
             model: 84
             delegate: Item {
                 required property int index
-                readonly property real rayLength: 16 + (index % 7) * 6 + (index % 5 === 0 ? 22 : 0)
+                readonly property real level: AudioVisualizer.levels.length > (index % 16)
+                    ? AudioVisualizer.levels[index % 16] : 0
+                readonly property real rayLength: 16 + (index % 7) * 6
+                    + (index % 5 === 0 ? 22 : 0)
+                    + (Settings.audioVisualizer ? level * 44 : 0)
                 width: 2
                 height: root.logoSize / 2 + 6 + rayLength
                 x: root.width / 2 - width / 2
                 y: root.height / 2 - height
                 transformOrigin: Item.Bottom
                 rotation: index * (360 / 84) + (index % 5) * 0.7
+                    + (Settings.audioVisualizer
+                        ? (level - 0.25) * (index % 2 === 0 ? 5 : -5) : 0)
 
                 Rectangle {
                     x: (parent.width - width) / 2
@@ -39,7 +45,8 @@ Item {
                     width: 0.9 + (index % 3) * 0.55
                     height: parent.height - root.logoSize / 2 - 1
                     color: index % 13 === 0 ? "#ffb7d9" : "#ffffff"
-                    opacity: 0.24 + (index % 9) * 0.045
+                    opacity: Math.min(0.92, 0.24 + (index % 9) * 0.045
+                        + (Settings.audioVisualizer ? level * 0.42 : 0))
                     antialiasing: true
                 }
             }
@@ -70,14 +77,20 @@ Item {
     }
 
     Item {
-        id: pulseLayer
+        id: audioBounce
         anchors.centerIn: parent
         z: 10
         width: root.logoSize
         height: width
-        scale: 1.0
+        scale: Settings.audioVisualizer ? 1 + AudioVisualizer.energy * 0.13 : 1.0
+        anchors.verticalCenterOffset: Settings.audioVisualizer ? -AudioVisualizer.energy * 8 : 0
 
-        SequentialAnimation on scale {
+        Item {
+            id: pulseLayer
+            anchors.fill: parent
+            scale: 1.0
+
+            SequentialAnimation on scale {
             running: root.pulsing
             loops: Animation.Infinite
             NumberAnimation { to: 1.018; duration: 760; easing.type: Easing.InOutSine }
@@ -191,6 +204,7 @@ Item {
                 font.pixelSize: root.logoSize * 0.26
                 font.weight: Font.ExtraBold
             }
+        }
         }
     }
 

@@ -889,6 +889,17 @@ FocusScope {
 
                         SettingRow {
                             width: parent.width
+                            icon: "graphic_eq"
+                            title: I18n.t("音频可视化")
+                            description: I18n.t("osu! 标志随音频跳动，周围线条随频谱震动。")
+                            ToggleSwitch {
+                                checked: Settings.audioVisualizer
+                                onToggled: value => Settings.audioVisualizer = value
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
                             icon: "aspect_ratio"
                             title: I18n.t("中间栏大小")
                             description: I18n.t("同时缩放 osu! 标志与两侧按钮。")

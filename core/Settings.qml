@@ -44,6 +44,7 @@ Singleton {
     property alias centerBarShear: adapter.centerBarShear
     property alias showCenterSettings: adapter.showCenterSettings
     property alias showCenterGame: adapter.showCenterGame
+    property alias audioVisualizer: adapter.audioVisualizer
     property alias showCenterFiles: adapter.showCenterFiles
     property alias showCenterTerminal: adapter.showCenterTerminal
     property alias showCenterCollapse: adapter.showCenterCollapse
@@ -80,6 +81,7 @@ Singleton {
         root.panelOpacity = 0.93;
         root.cornerScale = 1.0;
         root.accentPulse = true;
+        root.audioVisualizer = true;
     }
 
     function resetAll() {
@@ -191,6 +193,7 @@ Singleton {
             property string gameCommand: "osu-lazer"
             property bool dnd: false
             property bool accentPulse: true
+            property bool audioVisualizer: true
             property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R"
             property string mediaStyle: "cover"
             property bool centerBarEnabled: true

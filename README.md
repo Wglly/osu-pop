@@ -30,6 +30,7 @@
 - **osu! 风格交互**：悬停/点击音效、图标弹性缩放、标志回弹，桌面滚轮触发大号圆形音量 OSD。
 - **顶栏**：媒体控制（专辑封面版 / 游戏音乐图标版）、时钟、工作区、系统状态、**Wi-Fi、蓝牙、CPU/内存、亮度**、通知和用户卡片。
 - **独立网络面板**：Wi-Fi 与蓝牙各有自己的下拉面板，可开关无线电、扫描、查看网络/设备列表并连接。
+- **音频可视化**：中间栏的 osu! 标志随系统音频能量缩放、上下跳动，周围射线按频谱实时伸缩和摆动；可在设置 → 中间栏关闭。
 - **顶栏布局编辑**：设置 → 顶栏，可把每个组件移到左/中/右并调整顺序，立即生效并持久化。
 - **应用避让**：顶栏通过 layer-shell exclusive zone 预留高度，niri / Hyprland 下的平铺窗口会自动从顶栏下方开始。
 - **中间栏编辑**：设置 → 中间栏，可调整中间栏大小、按钮斜边角度，以及总开关和五个按钮的独立开关。
@@ -83,6 +84,8 @@
 | ![User avatar](screenshots/avatar.png) | ![Avatar settings](screenshots/avatar-settings.png) |
 | **Weather panel** | **Weather card** |
 | ![Weather panel](screenshots/weather.png) | ![Weather card](screenshots/dashboard.png) |
+| **Audio visualizer** | **Dashboard weather card** |
+| ![Audio visualizer](screenshots/visualizer.png) | ![Dashboard](screenshots/dashboard.png) |
 
 ## 运行
 
@@ -234,6 +237,7 @@ install.sh                 注册为 ~/.config/quickshell/osu-pop
 - 状态栏弹出的快速设置/日历/播放器会尽量贴住点击位置，并在靠近屏幕边缘时自动夹紧，避免超出屏幕。
 - 在 Quickshell 0.3.x + Qt 6.12 上可能出现 Qt 版本警告，这是发行版 Quickshell 构建版本与系统 Qt 小版本不一致导致的，不影响运行。
 - 已在 **niri** 与 **Hyprland 0.57.2** 实测；Hyprland 通过 `hyprctl activewindow` 判定当前焦点，避免旧工作区的 `focusHistoryID` 导致空工作区中间栏被错误隐藏。
+- 音频可视化依赖 `cava`（从系统默认输出采集频谱）。
 - Wi-Fi 面板依赖 `nmcli`，蓝牙面板依赖 `bluetoothctl`；面板内已做空状态与失败提示。
 - 内置终端是**命令执行器**而不是完整 PTY：它维护工作目录并执行单条命令，不适合运行全屏 TUI 程序（如 vim、htop）。需要完整终端时仍可从文件管理器或 Dock 启动系统终端。
 - 歌词为尽力获取：本地 `.lrc` 优先；没有本地文件时请求 LRCLIB，离线或接口失败时显示暂无歌词。

@@ -34,6 +34,7 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
   - Only shown on an empty workspace; auto-collapses when an app is focused
   - Settings → Bottom bar controls enable, height and animation duration
 - **Top bar**: media (cover / music-icon style), clock, workspaces, system, Wi-Fi, Bluetooth, CPU/RAM, brightness, notifications and user.
+- **Audio visualizer**: the center osu! logo scales and bounces with system audio, while its rays stretch and sway with the spectrum; toggle it in Settings → Center bar.
 - **Top-bar layout editor**: move each widget left/center/right and reorder it.
 - **Anchored popovers**: volume/battery/user → quick settings; Wi-Fi → Wi-Fi panel; Bluetooth → Bluetooth panel; clock → calendar; media → player.
 - **Flush notifications**: notification center slides in from the screen's top-right edge, square on the outside and rounded on the inside.
@@ -196,6 +197,7 @@ install.sh                 Registers ~/.config/quickshell/osu-pop
 - The menu only shows on an empty workspace.
 - No beatmap database / Song Select; Game launches the local osu!lazer.
 - The built-in terminal is a command runner, not a PTY; use a real terminal for vim/htop.
+- The audio visualizer uses `cava` to capture the default output spectrum.
 - Wi-Fi uses `nmcli`, Bluetooth uses `bluetoothctl`, lyrics use LRCLIB/curl.
 - The bottom dashboard is hidden while an application is focused.
 - Weather uses `wttr.in` and requires network access; location data is approximate.
