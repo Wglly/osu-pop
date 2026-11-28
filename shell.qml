@@ -94,7 +94,9 @@ ShellRoot {
             anchors { top: true; left: true; right: true }
             implicitHeight: Theme.barHeight
             color: "transparent"
-            exclusiveZone: 0
+            // Reserve the bar height so tiled windows start below the bar on
+            // both niri and Hyprland instead of being overlaid by it.
+            exclusiveZone: Theme.barHeight
             WlrLayershell.layer: WlrLayer.Top
             WlrLayershell.namespace: "osu-pop-bar"
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
