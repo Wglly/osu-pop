@@ -5,11 +5,20 @@ import "../core"
 Item {
     id: root
 
-    property int currentIndex: Settings.backgroundIndex
-    property int previousIndex: Settings.backgroundIndex
+    // Keep these independent from Settings.backgroundIndex. The settings
+    // property changes before the signal is delivered, so binding currentIndex
+    // to it makes switchTo() see the new index already and skip the animation.
+    property int currentIndex: 0
+    property int previousIndex: 0
     property real fade: 1
+    property bool pendingFade: false
 
     anchors.fill: parent
+
+    Component.onCompleted: {
+        currentIndex = Settings.backgroundIndex;
+        previousIndex = currentIndex;
+    }
 
     Connections {
         target: Settings
@@ -23,7 +32,18 @@ Item {
         root.previousIndex = root.currentIndex;
         root.currentIndex = index;
         root.fade = 0;
-        fadeAnim.restart();
+        root.pendingFade = true;
+        fadeAnim.stop();
+        Qt.callLater(root.startFadeWhenReady);
+    }
+
+    function startFadeWhenReady() {
+        if (!pendingFade) return;
+        if (incomingImage.status === Image.Ready || incomingImage.status === Image.Error
+                || incomingImage.status === Image.Null) {
+            pendingFade = false;
+            fadeAnim.restart();
+        }
     }
 
     Timer {
@@ -65,6 +85,7 @@ Item {
         }
 
         Image {
+            id: incomingImage
             anchors.fill: parent
             source: Theme.backgrounds[root.currentIndex] ? Theme.backgrounds[root.currentIndex].src : ""
             fillMode: Image.PreserveAspectCrop
@@ -72,6 +93,10 @@ Item {
             cache: true
             smooth: true
             opacity: root.fade
+            onStatusChanged: {
+                if (status === Image.Ready)
+                    root.startFadeWhenReady();
+            }
         }
     }
 
