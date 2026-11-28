@@ -27,28 +27,15 @@ Item {
 
     Rectangle {
         anchors.fill: parent
+        radius: Theme.corner(18)
+        border.width: 1
+        border.color: "#2effffff"
         gradient: Gradient {
             orientation: Gradient.Vertical
             GradientStop { position: 0.0; color: "#f21a1622" }
             GradientStop { position: 0.55; color: "#e8171320" }
             GradientStop { position: 1.0; color: "#d9100d17" }
         }
-    }
-
-    Rectangle {
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        height: 1
-        color: "#24ffffff"
-    }
-
-    Rectangle {
-        anchors.left: parent.left
-        anchors.top: parent.top
-        width: parent.width
-        height: 1
-        color: "#0effffff"
     }
 
     Row {
