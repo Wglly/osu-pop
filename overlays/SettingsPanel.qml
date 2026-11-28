@@ -302,6 +302,7 @@ FocusScope {
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 flickableDirection: Flickable.VerticalFlick
+                interactive: UIState.settingsSection !== 6
 
                 ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
 
