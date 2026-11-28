@@ -1,0 +1,119 @@
+import QtQuick
+import "../core"
+
+Item {
+    id: root
+
+    height: Theme.barHeight
+    width: parent ? parent.width : 1920
+
+    readonly property var layout: TopBarLayout.parsed
+
+    function componentFor(id) {
+        if (id === "logo") return logoComp;
+        if (id === "workspaces") return workspacesComp;
+        if (id === "window") return windowComp;
+        if (id === "clock") return clockComp;
+        if (id === "media") return mediaComp;
+        if (id === "status") return statusComp;
+        if (id === "wifi") return wifiComp;
+        if (id === "bluetooth") return bluetoothComp;
+        if (id === "resources") return resourcesComp;
+        if (id === "brightness") return brightnessComp;
+        if (id === "bell") return bellComp;
+        if (id === "profile") return profileComp;
+        return null;
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        gradient: Gradient {
+            orientation: Gradient.Vertical
+            GradientStop { position: 0.0; color: "#f21a1622" }
+            GradientStop { position: 0.55; color: "#e8171320" }
+            GradientStop { position: 1.0; color: "#d9100d17" }
+        }
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 1
+        color: "#24ffffff"
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        width: parent.width
+        height: 1
+        color: "#0effffff"
+    }
+
+    Row {
+        id: leftGroup
+        anchors.left: parent.left
+        anchors.leftMargin: 18
+        anchors.verticalCenter: parent.verticalCenter
+        height: 44
+        spacing: 7
+
+        Repeater {
+            model: root.layout.L
+            delegate: Loader {
+                required property string modelData
+                sourceComponent: root.componentFor(modelData)
+                height: 44
+            }
+        }
+    }
+
+    Row {
+        id: centerGroup
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: parent.verticalCenter
+        height: 44
+        spacing: 6
+
+        Repeater {
+            model: root.layout.C
+            delegate: Loader {
+                required property string modelData
+                sourceComponent: root.componentFor(modelData)
+                height: 44
+            }
+        }
+    }
+
+    Row {
+        id: rightGroup
+        anchors.right: parent.right
+        anchors.rightMargin: 18
+        anchors.verticalCenter: parent.verticalCenter
+        height: 44
+        spacing: 4
+
+        Repeater {
+            model: root.layout.R
+            delegate: Loader {
+                required property string modelData
+                sourceComponent: root.componentFor(modelData)
+                height: 44
+            }
+        }
+    }
+
+    Component { id: logoComp; TopBarLogo {} }
+    Component { id: workspacesComp; TopBarWorkspaces {} }
+    Component { id: windowComp; TopBarWindow {} }
+    Component { id: clockComp; TopBarClock {} }
+    Component { id: mediaComp; TopBarMedia {} }
+    Component { id: statusComp; TopBarStatus {} }
+    Component { id: wifiComp; TopBarWifi {} }
+    Component { id: bluetoothComp; TopBarBluetooth {} }
+    Component { id: resourcesComp; TopBarResources {} }
+    Component { id: brightnessComp; TopBarBrightness {} }
+    Component { id: bellComp; TopBarBell {} }
+    Component { id: profileComp; TopBarProfile {} }
+}

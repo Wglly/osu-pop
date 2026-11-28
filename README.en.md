@@ -1,0 +1,190 @@
+# osu! pop
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Quickshell-0.3.2-ff66aa?style=flat-square&logo=qt&logoColor=white" alt="Quickshell 0.3.2" />
+  <img src="https://img.shields.io/badge/niri-ready-ff66aa?style=flat-square" alt="niri" />
+  <img src="https://img.shields.io/badge/Hyprland-supported-6644cc?style=flat-square" alt="Hyprland" />
+  <img src="https://img.shields.io/badge/Wayland-layer--shell-6644cc?style=flat-square" alt="Wayland" />
+  <img src="https://img.shields.io/badge/QML-Qt%206-41cd52?style=flat-square&logo=qt&logoColor=white" alt="Qt 6" />
+  <img src="https://img.shields.io/badge/License-MIT-eeaa00?style=flat-square" alt="MIT" />
+  <img src="https://img.shields.io/badge/GitHub-Wglly%2Fosu--pop-181717?style=flat-square&logo=github" alt="GitHub" />
+  <img src="https://img.shields.io/badge/Language-English%20%7C%20中文-ff66aa?style=flat-square" alt="English / 中文" />
+</p>
+
+<p align="center">
+  <a href="README.md">简体中文</a> · <b>English</b>
+</p>
+
+A Wayland desktop shell inspired by the **osu!lazer main menu**, built with **Quickshell / QML**.
+The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a media-enabled bar, a Dock, and a bottom dashboard.
+
+> Not an official osu! client. Not affiliated with ppy or the osu! team.
+
+![Main menu](screenshots/menu.png)
+
+## Features
+
+- **osu!lazer-inspired menu**: centered logo, pulse/rays, angled buttons and a dark menu strip.
+- **Desktop actions**: grey `Settings`, blue `Game`, gold `Files`, green `Terminal`, pink `Collapse`.
+- **Center bar settings**: enable/disable, size, button angle and per-button toggles.
+- **No window obstruction**: the menu only maps on an empty workspace; widgets hide when applications are focused.
+- **Bottom dashboard**: a handle at the bottom reveals a large panel with an upward animation.
+  - Built-in file manager, terminal and wallpaper manager
+  - Dashboard cards for media, system, performance, user and Arch × osu news
+  - Only shown on an empty workspace; auto-collapses when an app is focused
+  - Settings → Bottom bar controls enable, height and animation duration
+- **Top bar**: media (cover / music-icon style), clock, workspaces, system, Wi-Fi, Bluetooth, CPU/RAM, brightness, notifications and user.
+- **Top-bar layout editor**: move each widget left/center/right and reorder it.
+- **Anchored popovers**: volume/battery/user → quick settings; Wi-Fi → Wi-Fi panel; Bluetooth → Bluetooth panel; clock → calendar; media → player.
+- **Flush notifications**: notification center slides in from the screen's top-right edge, square on the outside and rounded on the inside.
+- **Wi-Fi panel**: radio toggle, scan, network list, saved/open networks and password input (`nmcli`).
+- **Bluetooth panel**: adapter toggle, scan, paired/connected state, connect/disconnect (`bluetoothctl`).
+- **Resource details**: CPU/RAM widget opens a dedicated panel with uptime and top processes.
+- **Lyrics**: local `.lrc` first, then LRCLIB; current line in the top bar, player and dashboard.
+- **Localization**: switch between 简体中文 and English in Settings → Appearance; menu, bar, settings, panels, notifications, dashboard and built-in tools follow.
+- **Global corner radius**: one slider scales every card, panel, notification and dashboard corner; reverse-corner accents are used at screen edges.
+- **News in the dashboard**: Arch Linux / CachyOS / osu! digest; previous/next controls.
+- **Application launcher**: search, icon grid, keyboard navigation and desktop entries.
+- **Notifications & media**: NotificationServer, toasts, notification center, DND and MPRIS.
+- **niri + Hyprland**: auto-detects the compositor; `niri msg` and `hyprctl`.
+- **No power actions**: no logout/reboot/shutdown/suspend code.
+
+## Preview
+
+| Bottom dashboard | File manager |
+| --- | --- |
+| ![Bottom dashboard](screenshots/dashboard.png) | ![File manager](screenshots/dashboard-files.png) |
+| **Terminal** | **Wallpaper manager** |
+| ![Terminal](screenshots/dashboard-terminal.png) | ![Wallpaper manager](screenshots/dashboard-wallpaper.png) |
+| **Notifications** | **Resources** |
+| ![Notifications](screenshots/notifications.png) | ![Resources](screenshots/resources.png) |
+| **Media & lyrics** | **Wi-Fi** |
+| ![Media & lyrics](screenshots/media.png) | ![Wi-Fi](screenshots/wifi.png) |
+| **Bluetooth** | **Bottom bar settings** |
+| ![Bluetooth](screenshots/bluetooth.png) | ![Bottom bar settings](screenshots/bottombar.png) |
+| **Center bar** | **Top bar** |
+| ![Center bar](screenshots/centerbar.png) | ![Top bar](screenshots/topbar.png) |
+| **Quick settings** | **Volume OSD** |
+| ![Quick settings](screenshots/quick.png) | ![Volume OSD](screenshots/osd.png) |
+| **Launcher** | **Settings** |
+| ![Launcher](screenshots/launcher.png) | ![Settings](screenshots/settings.png) |
+
+## Run
+
+Requires **Quickshell 0.3.2+**, Qt 6, PipeWire and optionally `brightnessctl`, `nmcli`, `bluetoothctl`, `curl` and an MPRIS player.
+
+From the source directory:
+
+```bash
+qs -p /home/sennyou/DSH工作/osu-pop
+```
+
+Or install as a named Quickshell configuration:
+
+```bash
+./install.sh
+qs -c osu-pop
+```
+
+Stop other Quickshell shells first to avoid duplicate notification servers, bars or Docks.
+
+## Shortcuts and compositor integration
+
+### niri
+
+```kdl
+binds {
+    Mod+Space { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "toggleLauncher"; }
+    Mod+Shift+S { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "settings"; }
+    Mod+Shift+N { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "notifications"; }
+    XF86AudioRaiseVolume { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "volumeUp"; }
+    XF86AudioLowerVolume { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "volumeDown"; }
+}
+```
+
+If running from source, replace `-c osu-pop` with `-p /home/sennyou/DSH工作/osu-pop`.
+
+### Hyprland
+
+```conf
+bind = SUPER, SPACE, global, quickshell:osu-launcher
+bind = SUPER SHIFT, S, global, quickshell:osu-settings
+bind = SUPER SHIFT, N, global, quickshell:osu-notifications
+bind = SUPER, M, global, quickshell:osu-menu
+```
+
+IPC examples:
+
+```conf
+bind = SUPER, SPACE, exec, qs ipc -c osu-pop call osu toggleLauncher
+bind = SUPER, D, exec, qs ipc -c osu-pop call osu toggleDashboard
+```
+
+## Menu actions
+
+| Area | Action |
+| --- | --- |
+| Centered osu! logo | Expand / collapse the menu |
+| Settings (grey, left) | Open the left settings panel |
+| Game (blue) | Launch `osu-lazer` |
+| Files (gold) | Open the file manager |
+| Terminal (green) | Open a terminal |
+| Collapse (pink, right) | Collapse the center bar |
+| Right-click empty menu area | Return to the osu! logo |
+| Desktop wheel | Adjust master volume and show the circular OSD |
+
+The menu only appears when the current workspace has no windows. The top bar and Dock stay as shell chrome.
+
+## Configuration
+
+```text
+~/.config/osu-pop/config.json
+```
+
+Common options:
+
+- `language`: `zh_CN` or `en_US`
+- `backgroundIndex` / `backgroundRotation` / `backgroundDim`
+- `cornerScale`: global corner radius (0 = square, 1 = default, 2 = double)
+- `mediaStyle`: `cover` or `icon`
+- `showDock` / `showNowPlaying` / `showTips`
+- `topbarLayout`: e.g. `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,bell:R,profile:R`
+- `centerBarEnabled` / `centerBarScale` / `centerBarShear`
+- `showCenterSettings` / `showCenterGame` / `showCenterFiles` / `showCenterTerminal` / `showCenterCollapse`
+- `bottomDrawerEnabled` / `bottomDrawerHeight` / `bottomDrawerAnimationMs`
+- `userName` / `userTag`
+- `gameCommand` (default `osu-lazer`)
+- `dnd`
+
+Lyrics are looked up in `~/.config/osu-pop/lyrics/*.lrc` first, then LRCLIB.
+
+## Structure
+
+```text
+shell.qml                  Entry: layers, IPC, persistent windows
+core/                      Theme, Settings, UIState, Compositor, Audio, MPRIS, Wifi/Bluetooth, I18n, NewsFeed…
+components/                Logo, menu, top-bar widgets, Dock, Dashboard, BottomDrawer, tools, OSD, toasts…
+overlays/                  Launcher, Settings, TopBarSettings, QuickSettings, WifiPanel, BluetoothPanel, ResourcesPanel…
+assets/                    Logos, wallpapers, avatar, sounds, Nunito fonts
+LICENSES/                  osu-resources and Nunito licenses
+install.sh                 Registers ~/.config/quickshell/osu-pop
+```
+
+## Credits & licenses
+
+- Code: MIT (see `LICENSE`).
+- Menu layout, colors and sounds inspired by **osu!lazer** (MIT).
+- Wallpapers, logo and sounds from [ppy/osu-resources](https://github.com/ppy/osu-resources), **CC BY-NC 4.0** (see `LICENSES/osu-resources-LICENCE.md`). Non-commercial use only.
+- Font **Nunito**, SIL Open Font License 1.1.
+- Arch Linux logo belongs to the Arch Linux project.
+- Thanks to Quickshell, osu!lazer, ppy/osu-resources, and the end-4 / illogical-impulse community.
+
+## Known limitations
+
+- The menu only shows on an empty workspace.
+- No beatmap database / Song Select; Game launches the local osu!lazer.
+- The built-in terminal is a command runner, not a PTY; use a real terminal for vim/htop.
+- Wi-Fi uses `nmcli`, Bluetooth uses `bluetoothctl`, lyrics use LRCLIB/curl.
+- The bottom dashboard is hidden while an application is focused.
+- Tested on niri; Hyprland support exists but was not tested on this machine.
+- The Quickshell build may warn about a Qt 6.12.0 / 6.12.1 minor mismatch; this does not affect operation.

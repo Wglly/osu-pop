@@ -1,0 +1,410 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import Quickshell
+import QtQuick.Controls
+import "../core"
+import "../components"
+
+FocusScope {
+    id: root
+
+    property string query: ""
+
+    anchors.fill: parent
+    focus: true
+
+    readonly property var allApps: {
+        var src = DesktopEntries.applications.values;
+        var out = [];
+        for (var i = 0; i < src.length; ++i) {
+            if (!src[i] || src[i].noDisplay) continue;
+            if (!src[i].name || src[i].name.length === 0) continue;
+            out.push(src[i]);
+        }
+        out.sort(function(a, b) { return String(a.name).localeCompare(String(b.name)); });
+        return out;
+    }
+
+    readonly property var filteredApps: {
+        var needle = root.query.trim().toLowerCase();
+        if (needle.length === 0) return root.allApps;
+        var out = [];
+        for (var i = 0; i < root.allApps.length; ++i) {
+            var e = root.allApps[i];
+            var hay = (String(e.name) + " " + String(e.genericName || "") + " " + String(e.id) + " " + String(e.execString || "")).toLowerCase();
+            if (hay.indexOf(needle) >= 0) out.push(e);
+        }
+        return out;
+    }
+
+    function launch(entry) {
+        if (!entry) return;
+        Sound.select();
+        entry.execute();
+        UIState.closeOverlay();
+    }
+
+    function focusInput() {
+        searchInput.forceActiveFocus();
+    }
+
+    onQueryChanged: appGrid.currentIndex = 0
+    Component.onCompleted: {
+        focusInput();
+        appGrid.currentIndex = 0;
+    }
+
+    Connections {
+        target: UIState
+        function onOverlayChanged() {
+            if (UIState.overlay === "launcher") {
+                root.query = "";
+                searchInput.text = "";
+                appGrid.currentIndex = 0;
+                Qt.callLater(root.focusInput);
+            }
+        }
+    }
+
+    Rectangle {
+        id: panel
+        anchors.centerIn: parent
+        width: Math.min(1020, parent.width - 120)
+        height: Math.min(690, parent.height - 130)
+        radius: Theme.corner(26)
+        color: "#f51a1523"
+        border.width: 1
+        border.color: "#2effffff"
+        opacity: root.visible ? 1 : 0
+        scale: root.visible ? 1 : 0.965
+        Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutQuad } }
+        Behavior on scale { NumberAnimation { duration: 380; easing.type: Easing.OutQuint } }
+
+        Rectangle {
+            anchors.fill: parent
+            radius: parent.radius
+            gradient: Gradient {
+                orientation: Gradient.Vertical
+                GradientStop { position: 0.0; color: "#10ffffff" }
+                GradientStop { position: 0.45; color: "#00ffffff" }
+                GradientStop { position: 1.0; color: "#07000000" }
+            }
+        }
+
+        Item {
+            id: header
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: 86
+
+            Image {
+                anchors.left: parent.left
+                anchors.leftMargin: 26
+                anchors.verticalCenter: parent.verticalCenter
+                width: 42
+                height: 42
+                source: Theme.logo
+                fillMode: Image.PreserveAspectFit
+                smooth: true
+            }
+
+            Column {
+                anchors.left: parent.left
+                anchors.leftMargin: 80
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 0
+
+                Text {
+                    text: I18n.t("启动器")
+                    color: "#ffffffff"
+                    font.family: Theme.fontDisplay
+                    font.pixelSize: 24
+                    font.weight: Font.ExtraBold
+                }
+                Text {
+                    text: "APP LAUNCHER  ·  PRESS ESC TO CLOSE"
+                    color: Theme.textFaint
+                    font.family: Theme.fontDisplay
+                    font.pixelSize: 9
+                    font.letterSpacing: 1.1
+                }
+            }
+
+            BarButton {
+                anchors.right: parent.right
+                anchors.rightMargin: 20
+                anchors.verticalCenter: parent.verticalCenter
+                icon: "close"
+                tooltip: I18n.t("关闭")
+                buttonSize: 36
+                onClicked: UIState.closeOverlay()
+            }
+        }
+
+        Rectangle {
+            id: searchBar
+            anchors.top: header.bottom
+            anchors.left: parent.left
+            anchors.leftMargin: 26
+            anchors.right: parent.right
+            anchors.rightMargin: 26
+            height: 62
+            radius: Theme.corner(18)
+            color: "#26ffffff"
+            border.width: searchInput.activeFocus ? 1.5 : 1
+            border.color: searchInput.activeFocus ? "#aaff66aa" : "#26ffffff"
+
+            Symbol {
+                id: searchIcon
+                anchors.left: parent.left
+                anchors.leftMargin: 20
+                anchors.verticalCenter: parent.verticalCenter
+                name: "search"
+                size: 24
+                color: searchInput.activeFocus ? Theme.pinkLight : Theme.textMuted
+            }
+
+            TextInput {
+                id: searchInput
+                anchors.left: searchIcon.right
+                anchors.leftMargin: 12
+                anchors.right: clearButton.left
+                anchors.rightMargin: 10
+                anchors.verticalCenter: parent.verticalCenter
+                height: parent.height
+                color: "#ffffffff"
+                selectionColor: Theme.pink
+                selectedTextColor: "#ff1a1420"
+                font.family: Theme.fontDisplay
+                font.pixelSize: 19
+                font.weight: Font.DemiBold
+                clip: true
+                focus: true
+                onTextChanged: root.query = text
+                onAccepted: {
+                    if (appGrid.currentIndex >= 0 && appGrid.currentIndex < root.filteredApps.length)
+                        root.launch(root.filteredApps[appGrid.currentIndex]);
+                }
+                Keys.onPressed: event => {
+                    if (event.key === Qt.Key_Down) {
+                        appGrid.moveCurrentIndexDown();
+                        event.accepted = true;
+                    } else if (event.key === Qt.Key_Up) {
+                        appGrid.moveCurrentIndexUp();
+                        event.accepted = true;
+                    } else if (event.key === Qt.Key_Right) {
+                        appGrid.moveCurrentIndexRight();
+                        event.accepted = true;
+                    } else if (event.key === Qt.Key_Left) {
+                        appGrid.moveCurrentIndexLeft();
+                        event.accepted = true;
+                    } else if (event.key === Qt.Key_Escape) {
+                        UIState.closeOverlay();
+                        event.accepted = true;
+                    }
+                }
+
+                Text {
+                    visible: searchInput.text.length === 0
+                    anchors.left: parent.left
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: I18n.t("搜索应用程序、类别或命令…")
+                    color: Theme.textFaint
+                    font.family: Theme.fontDisplay
+                    font.pixelSize: 18
+                }
+            }
+
+            Item {
+                id: clearButton
+                anchors.right: parent.right
+                anchors.rightMargin: 14
+                anchors.verticalCenter: parent.verticalCenter
+                width: 28
+                height: 28
+                visible: searchInput.text.length > 0
+                Symbol {
+                    anchors.centerIn: parent
+                    name: "close"
+                    size: 17
+                    color: Theme.textMuted
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        searchInput.text = "";
+                        searchInput.forceActiveFocus();
+                    }
+                }
+            }
+        }
+
+        Item {
+            id: gridArea
+            anchors.top: searchBar.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: footer.top
+            anchors.margins: 26
+            anchors.topMargin: 16
+
+            GridView {
+                id: appGrid
+                anchors.fill: parent
+                cellWidth: Math.max(148, Math.floor(width / 5))
+                cellHeight: 112
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                model: root.filteredApps
+                currentIndex: -1
+                focus: false
+                highlightFollowsCurrentItem: true
+                highlightMoveDuration: 120
+
+                ScrollBar.vertical: ScrollBar {
+                    policy: ScrollBar.AsNeeded
+                }
+
+                delegate: Item {
+                    id: appDelegate
+                    required property var modelData
+                    required property int index
+                    width: appGrid.cellWidth
+                    height: appGrid.cellHeight
+
+                    readonly property bool hovered: appMouse.containsMouse
+                    readonly property bool selected: appGrid.currentIndex === appDelegate.index
+
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.margins: 6
+                        radius: Theme.corner(16)
+                        color: appDelegate.hovered || appDelegate.selected ? "#22ffffff" : "#08ffffff"
+                        border.width: appDelegate.hovered || appDelegate.selected ? 1.2 : 0
+                        border.color: appDelegate.selected ? "#aaff66aa" : "#22ffffff"
+                        Behavior on color { ColorAnimation { duration: 120 } }
+
+                        Rectangle {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.top: parent.top
+                            anchors.topMargin: 17
+                            width: 38
+                            height: 38
+                            radius: Theme.corner(10)
+                            color: "#26ff66aa"
+                            Symbol {
+                                anchors.centerIn: parent
+                                name: "apps"
+                                size: 20
+                                color: Theme.pinkLight
+                            }
+                        }
+                        Image {
+                            id: appIcon
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.top: parent.top
+                            anchors.topMargin: 17
+                            width: 38
+                            height: 38
+                            source: appDelegate.modelData.icon ? Quickshell.iconPath(appDelegate.modelData.icon, true) : ""
+                            smooth: true
+                            sourceSize.width: 38
+                            sourceSize.height: 38
+                            onStatusChanged: {
+                                if (status === Image.Error)
+                                    console.log("[launcher] icon error: " + source);
+                            }
+                        }
+
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.top: appIcon.bottom
+                            anchors.topMargin: 9
+                            width: parent.width - 16
+                            text: appDelegate.modelData.name
+                            color: "#ffffffff"
+                            horizontalAlignment: Text.AlignHCenter
+                            elide: Text.ElideRight
+                            font.family: Theme.fontDisplay
+                            font.pixelSize: 12
+                            font.weight: Font.Bold
+                        }
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.top: parent.top
+                            anchors.topMargin: 8
+                            text: "RUNNING"
+                            visible: appDelegate.modelData.startupClass ? Compositor.isAppRunning(appDelegate.modelData.startupClass) : false
+                            color: "#aaff66aa"
+                            font.family: Theme.fontDisplay
+                            font.pixelSize: 6
+                            font.letterSpacing: 0.8
+                        }
+                    }
+
+                    MouseArea {
+                        id: appMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onEntered: {
+                            appGrid.currentIndex = appDelegate.index;
+                            Sound.hover();
+                        }
+                        onClicked: root.launch(appDelegate.modelData)
+                    }
+                }
+            }
+
+            Text {
+                anchors.centerIn: parent
+                visible: root.filteredApps.length === 0
+                text: I18n.t("找不到匹配的应用程序")
+                color: Theme.textMuted
+                font.family: Theme.fontDisplay
+                font.pixelSize: 17
+                font.weight: Font.DemiBold
+            }
+        }
+
+        Item {
+            id: footer
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: 54
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: 1
+                color: "#1affffff"
+            }
+
+            Text {
+                anchors.left: parent.left
+                anchors.leftMargin: 26
+                anchors.verticalCenter: parent.verticalCenter
+                text: I18n.t("↑↓←→  选择    ENTER  启动    ESC  关闭")
+                color: Theme.textFaint
+                font.family: Theme.fontDisplay
+                font.pixelSize: 10
+                font.letterSpacing: 0.5
+            }
+            Text {
+                anchors.right: parent.right
+                anchors.rightMargin: 26
+                anchors.verticalCenter: parent.verticalCenter
+                text: root.filteredApps.length + " APPS"
+                color: Theme.textFaint
+                font.family: Theme.fontDisplay
+                font.pixelSize: 9
+                font.letterSpacing: 1
+            }
+        }
+    }
+}

@@ -1,0 +1,138 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+
+Singleton {
+    id: root
+
+    // The desktop menu is part of the bottom wallpaper layer. It can be folded
+    // away without terminating the shell or touching the session.
+    property bool menuVisible: true
+    property string menuState: "initial" // initial | top
+    property string overlay: ""         // launcher | settings | notifications | quick | calendar | media | exit
+    property int settingsSection: 0
+    property string launcherQuery: ""
+    property int tipIndex: 0
+    property bool osdVisible: false
+    property string osdActive: "master"
+    property int osdToken: 0
+    property bool suppressOsd: false
+    property real overlayAnchorX: -1
+    property real overlayAnchorY: 0
+    property bool bottomDrawerOpen: false
+    property string bottomDrawerTool: "files"
+
+    // Toast token is intentionally bumped for every toast so the view can
+    // restart its timer even if the same message is emitted twice.
+    property int toastToken: 0
+    property string toastTitle: ""
+    property string toastBody: ""
+    property string toastIcon: "star"
+
+    signal toastRequested()
+
+    function toggleOverlay(name) {
+        if (overlay === name) {
+            overlay = "";
+            return;
+        }
+        overlay = name;
+    }
+
+    function openOverlay(name) {
+        bottomDrawerOpen = false;
+        overlayAnchorX = -1;
+        overlayAnchorY = 0;
+        toggleOverlay(name);
+    }
+
+    function openOverlayAt(name, item) {
+        bottomDrawerOpen = false;
+        if (item) {
+            var p = item.mapToItem(null, item.width / 2, item.height + 6);
+            overlayAnchorX = p.x;
+            overlayAnchorY = p.y;
+        } else {
+            overlayAnchorX = -1;
+            overlayAnchorY = 0;
+        }
+        toggleOverlay(name);
+    }
+
+    function closeOverlay() {
+        overlay = "";
+    }
+
+    function openBottomDrawer() {
+        overlay = "";
+        bottomDrawerOpen = true;
+    }
+
+    function closeBottomDrawer() {
+        bottomDrawerOpen = false;
+    }
+
+    function toggleBottomDrawer() {
+        if (bottomDrawerOpen)
+            bottomDrawerOpen = false;
+        else
+            openBottomDrawer();
+    }
+
+    function openMenu(initial) {
+        menuVisible = true;
+        if (initial === true)
+            menuState = "initial";
+    }
+
+    function hideMenu() {
+        menuState = "initial";
+        menuVisible = false;
+    }
+
+    function toggleMainMenu() {
+        if (!menuVisible) {
+            menuVisible = true;
+            menuState = "initial";
+            return;
+        }
+        if (menuState === "initial")
+            menuState = "top";
+        else
+            menuState = "initial";
+    }
+
+    function goHome() {
+        menuVisible = true;
+        menuState = "initial";
+        overlay = "";
+        bottomDrawerOpen = false;
+    }
+
+    function flashVolume(kind) {
+        osdActive = kind || "master";
+        osdToken++;
+        osdVisible = true;
+        osdTimer.restart();
+    }
+
+    function hideVolume() {
+        osdVisible = false;
+        osdTimer.stop();
+    }
+
+    function showToast(title, body, icon) {
+        toastTitle = title;
+        toastBody = body || "";
+        toastIcon = icon || "star";
+        toastToken++;
+        toastRequested();
+    }
+
+    Timer {
+        id: osdTimer
+        interval: 2600
+        repeat: false
+        onTriggered: root.osdVisible = false
+    }
+}

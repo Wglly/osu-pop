@@ -1,0 +1,192 @@
+pragma Singleton
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+Singleton {
+    id: root
+
+    readonly property string configDir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/osu-pop"
+    readonly property string filePath: configDir + "/config.json"
+    property bool ready: false
+    property int writeDelay: 120
+
+    // Public, persisted options. Keep these flat so the JSON stays readable.
+    property alias language: adapter.language
+    property alias backgroundIndex: adapter.backgroundIndex
+    property alias backgroundRotation: adapter.backgroundRotation
+    property alias backgroundDim: adapter.backgroundDim
+    property alias triangles: adapter.triangles
+    property alias reduceMotion: adapter.reduceMotion
+    property alias uiSounds: adapter.uiSounds
+    property alias uiSoundVolume: adapter.uiSoundVolume
+    property alias musicVolume: adapter.musicVolume
+    property alias showDock: adapter.showDock
+    property alias showNowPlaying: adapter.showNowPlaying
+    property alias showTips: adapter.showTips
+    property alias use24h: adapter.use24h
+    property alias showSeconds: adapter.showSeconds
+    property alias panelOpacity: adapter.panelOpacity
+    property alias cornerScale: adapter.cornerScale
+    property alias userName: adapter.userName
+    property alias userTag: adapter.userTag
+    property alias gameCommand: adapter.gameCommand
+    property alias dnd: adapter.dnd
+    property alias accentPulse: adapter.accentPulse
+    property alias topbarLayout: adapter.topbarLayout
+    property alias mediaStyle: adapter.mediaStyle
+    property alias centerBarEnabled: adapter.centerBarEnabled
+    property alias centerBarScale: adapter.centerBarScale
+    property alias centerBarShear: adapter.centerBarShear
+    property alias showCenterSettings: adapter.showCenterSettings
+    property alias showCenterGame: adapter.showCenterGame
+    property alias showCenterFiles: adapter.showCenterFiles
+    property alias showCenterTerminal: adapter.showCenterTerminal
+    property alias showCenterCollapse: adapter.showCenterCollapse
+    property alias bottomDrawerEnabled: adapter.bottomDrawerEnabled
+    property alias bottomDrawerHeight: adapter.bottomDrawerHeight
+    property alias bottomDrawerAnimationMs: adapter.bottomDrawerAnimationMs
+
+    function switchBackground(index) {
+        if (index < 0 || index >= Theme.backgrounds.length) return;
+        root.backgroundIndex = index;
+    }
+
+    function nextBackground() {
+        root.backgroundIndex = (root.backgroundIndex + 1) % Theme.backgrounds.length;
+    }
+
+    function resetAppearance() {
+        root.language = "zh_CN";
+        root.backgroundRotation = true;
+        root.backgroundDim = 0.34;
+        root.triangles = true;
+        root.reduceMotion = false;
+        root.panelOpacity = 0.93;
+        root.cornerScale = 1.0;
+        root.accentPulse = true;
+    }
+
+    function resetAll() {
+        resetAppearance();
+        root.uiSounds = true;
+        root.uiSoundVolume = 0.55;
+        root.musicVolume = 0.80;
+        root.showDock = true;
+        root.showNowPlaying = true;
+        root.showTips = true;
+        root.use24h = true;
+        root.showSeconds = false;
+        root.dnd = false;
+        root.backgroundIndex = 0;
+        root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,bell:R,profile:R";
+        root.mediaStyle = "cover";
+        root.centerBarEnabled = true;
+        root.centerBarScale = 1.0;
+        root.centerBarShear = 18;
+        root.showCenterSettings = true;
+        root.showCenterGame = true;
+        root.showCenterFiles = true;
+        root.showCenterTerminal = true;
+        root.showCenterCollapse = true;
+        root.bottomDrawerEnabled = true;
+        root.bottomDrawerHeight = 780;
+        root.bottomDrawerAnimationMs = 520;
+    }
+
+    Component.onCompleted: ensureDir.running = true
+
+    Process {
+        id: ensureDir
+        command: ["mkdir", "-p", root.configDir]
+        onExited: {
+            settingsFile.reload();
+            retryWrite.restart();
+        }
+    }
+
+    Timer {
+        id: retryWrite
+        interval: 180
+        repeat: false
+        onTriggered: {
+            if (!root.ready)
+                settingsFile.writeAdapter();
+        }
+    }
+
+    Timer {
+        id: reloadTimer
+        interval: root.writeDelay
+        repeat: false
+        onTriggered: settingsFile.reload()
+    }
+
+    Timer {
+        id: saveTimer
+        interval: root.writeDelay
+        repeat: false
+        onTriggered: settingsFile.writeAdapter()
+    }
+
+    FileView {
+        id: settingsFile
+        path: root.filePath
+        watchChanges: true
+        onFileChanged: reloadTimer.restart()
+        onAdapterUpdated: saveTimer.restart()
+        onLoaded: {
+            root.ready = true;
+            saveTimer.restart();
+        }
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound) {
+                root.ready = true;
+                saveTimer.restart();
+            } else {
+                console.log("[osu-pop] settings load failed: " + error);
+            }
+        }
+
+        adapter: JsonAdapter {
+            id: adapter
+
+            property string language: "zh_CN"
+            property int backgroundIndex: 0
+            property bool backgroundRotation: true
+            property real backgroundDim: 0.40
+            property bool triangles: true
+            property bool reduceMotion: false
+            property bool uiSounds: true
+            property real uiSoundVolume: 0.55
+            property real musicVolume: 0.80
+            property bool showDock: true
+            property bool showNowPlaying: true
+            property bool showTips: true
+            property bool use24h: true
+            property bool showSeconds: false
+            property real panelOpacity: 0.93
+            property real cornerScale: 1.0
+            property string userName: "sennyou"
+            property string userTag: "LOCAL PLAYER"
+            property string gameCommand: "osu-lazer"
+            property bool dnd: false
+            property bool accentPulse: true
+            property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,bell:R,profile:R"
+            property string mediaStyle: "cover"
+            property bool centerBarEnabled: true
+            property real centerBarScale: 1.0
+            property real centerBarShear: 18
+            property bool showCenterSettings: true
+            property bool showCenterGame: true
+            property bool showCenterFiles: true
+            property bool showCenterTerminal: true
+            property bool showCenterCollapse: true
+            property bool bottomDrawerEnabled: true
+            property int bottomDrawerHeight: 780
+            property int bottomDrawerAnimationMs: 520
+        }
+    }
+}
