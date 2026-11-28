@@ -579,6 +579,69 @@ FocusScope {
                         spacing: 14
                         visible: UIState.settingsSection === 2
 
+                        SettingRow {
+                            width: parent.width
+                            icon: "folder_open"
+                            title: I18n.t("壁纸目录")
+                            description: I18n.t("填写包含图片的文件夹；自动识别 PNG / JPG / WEBP / GIF 等图片。")
+                            Row {
+                                spacing: 6
+                                Rectangle {
+                                    width: 250
+                                    height: 34
+                                    radius: Theme.corner(10)
+                                    color: "#1fffffff"
+                                    border.width: 1
+                                    border.color: "#2effffff"
+                                    TextInput {
+                                        id: wallpaperDirInput
+                                        anchors.fill: parent
+                                        anchors.leftMargin: 10
+                                        anchors.rightMargin: 10
+                                        verticalAlignment: TextInput.AlignVCenter
+                                        text: Settings.wallpaperDir
+                                        color: "#ffffffe0"
+                                        font.family: Theme.fontMono
+                                        font.pixelSize: 9
+                                        selectByMouse: true
+                                        clip: true
+                                        onEditingFinished: Settings.wallpaperDir = text
+                                    }
+                                }
+                                OsuButton {
+                                    text: I18n.t("识别")
+                                    icon: "search"
+                                    height: 34
+                                    horizontalPadding: 8
+                                    fontSize: 10
+                                    onClicked: Settings.wallpaperDir = wallpaperDirInput.text
+                                }
+                                OsuButton {
+                                    text: I18n.t("清除")
+                                    height: 34
+                                    horizontalPadding: 6
+                                    fontSize: 10
+                                    outlined: true
+                                    onClicked: Settings.wallpaperDir = ""
+                                }
+                            }
+                        }
+
+                        Text {
+                            text: Theme.customWallpaperStatus === "loading"
+                                ? I18n.t("正在识别壁纸目录…")
+                                : Theme.customWallpaperStatus === "ready"
+                                    ? I18n.t("已识别") + " " + Theme.customWallpaperCount + " " + I18n.t("张自定义壁纸")
+                                    : Theme.customWallpaperStatus === "error"
+                                        ? I18n.t("目录不存在或无法读取")
+                                        : Settings.wallpaperDir.trim() !== ""
+                                            ? I18n.t("目录中没有可用的图片")
+                                            : I18n.t("未设置自定义壁纸目录")
+                            color: Theme.customWallpaperStatus === "error" ? "#ffff6688" : Theme.textFaint
+                            font.family: Theme.fontBody
+                            font.pixelSize: 9
+                        }
+
                         Text {
                             text: I18n.t("选择一张桌面壁纸")
                             color: Theme.textSoft
@@ -587,7 +650,8 @@ FocusScope {
                             font.weight: Font.Bold
                         }
 
-                        Row {
+                        Flow {
+                            width: parent.width
                             spacing: 14
                             Repeater {
                                 model: Theme.backgrounds
@@ -1469,8 +1533,8 @@ FocusScope {
         id: avatarDialog
         title: I18n.t("选择头像图片")
         nameFilters: ["Images (*.png *.jpg *.jpeg *.webp *.gif *.bmp)"]
-        fileMode: FileDialog.OpenFile
         onAccepted: Settings.avatarPath = selectedFile
     }
+
 
 }

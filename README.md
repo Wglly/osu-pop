@@ -51,6 +51,7 @@
 - **贴点击位置展开**：音量/电池/用户 → 快速设置；Wi-Fi → Wi-Fi 面板；蓝牙 → 蓝牙面板；时钟 → 日历；媒体 → 播放器，全部定位在点击组件下方。
 - **通知贴边**：通知中心贴住屏幕右上边缘向内滑入，外侧直角、内侧圆角，外缘不留缝。
 - **资源详情**：顶栏 CPU / 内存组件可单独展开资源面板，显示 CPU、内存、运行时间与 Top 进程。
+- **自定义壁纸目录**：设置 → 壁纸可填写任意目录，自动扫描其中的 PNG / JPG / WEBP / GIF / SVG 等图片并加入壁纸管理器；自定义壁纸与主题内置壁纸合并，支持滚动浏览。
 - **界面主题**：设置 → 外观 → 界面主题可切换 `osu!` / `in-falsus`。in-falsus 使用独立的深色几何背景、六边形故障风格中心图标、霓虹配色和全套直角；osu! 主题保留原有圆角与粉色风格。
 - **多语言**：设置 → 外观可在简体中文 / English 之间切换；菜单、顶栏、设置、通知、仪表盘和内置工具都会跟着切换。
 - **壁纸切换过渡**：切换桌面壁纸时使用 1.35 秒交叉淡入淡出，等新图加载完成后再开始过渡，避免闪白。
@@ -228,6 +229,7 @@ bind = SUPER SHIFT, F, exec, qs ipc -c osu-pop call osu dashboardTool files
 - `use24h` / `showSeconds`
 - `uiTheme`：`osu` 或 `in-falsus`
 - `inFalsusBackgroundIndex`：in-falsus 独立壁纸索引
+- `wallpaperDir`：自定义壁纸目录
 - `userName` / `avatarPath` / `userTag`
 - `weatherLocation`：天气城市，默认 `auto`
 - `gameCommand`（默认 `osu-lazer`）

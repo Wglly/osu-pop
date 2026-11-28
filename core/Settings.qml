@@ -18,6 +18,7 @@ Singleton {
     property alias uiTheme: adapter.uiTheme
     property alias backgroundIndex: adapter.backgroundIndex
     property alias inFalsusBackgroundIndex: adapter.inFalsusBackgroundIndex
+    property alias wallpaperDir: adapter.wallpaperDir
     property alias backgroundRotation: adapter.backgroundRotation
     property alias backgroundDim: adapter.backgroundDim
     property alias triangles: adapter.triangles
@@ -121,6 +122,7 @@ Singleton {
         root.weatherLocation = "auto";
         root.backgroundIndex = 0;
         root.inFalsusBackgroundIndex = 0;
+        root.wallpaperDir = "";
         root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R";
         root.mediaStyle = "cover";
         root.mediaPanelHeight = 340;
@@ -140,6 +142,12 @@ Singleton {
         root.bottomDrawerAnimationMs = 520;
     }
 
+    onWallpaperDirChanged: {
+        WallpaperService.directory = wallpaperDir;
+        root.backgroundIndex = 0;
+        root.inFalsusBackgroundIndex = 0;
+    }
+
     onUiThemeChanged: {
         if (uiTheme === "arcaea") {
             uiTheme = "in-falsus";
@@ -152,6 +160,7 @@ Singleton {
     Component.onCompleted: {
         Theme.inFalsus = uiTheme === "in-falsus";
         Theme.cornerScale = cornerScale;
+        WallpaperService.directory = wallpaperDir;
         ensureDir.running = true;
     }
 
@@ -214,6 +223,7 @@ Singleton {
             property string uiTheme: "osu"
             property int backgroundIndex: 0
             property int inFalsusBackgroundIndex: 0
+            property string wallpaperDir: ""
             property bool backgroundRotation: true
             property real backgroundDim: 0.40
             property bool triangles: true

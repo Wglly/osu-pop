@@ -129,7 +129,9 @@ QtObject {
         }
     ]
 
-    readonly property var backgrounds: inFalsus ? inFalsusBackgrounds : osuBackgrounds
+    readonly property var backgrounds: (inFalsus ? inFalsusBackgrounds : osuBackgrounds).concat(WallpaperService.customBackgrounds)
+    readonly property int customWallpaperCount: WallpaperService.count
+    readonly property string customWallpaperStatus: WallpaperService.status
 
     readonly property var avatar: assetUrl("images/avatar.png")
     readonly property var avatarRound: assetUrl("images/avatar-round.png")

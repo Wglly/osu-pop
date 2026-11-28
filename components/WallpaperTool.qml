@@ -29,7 +29,7 @@ Item {
                 font.family: Theme.fontBody
                 font.pixelSize: 9
             }
-            Item { width: parent.width - 500; height: 1 }
+            Item { width: Math.max(0, parent.width - 500); height: 1 }
             ToggleSwitch {
                 anchors.verticalCenter: parent.verticalCenter
                 checked: Settings.backgroundRotation
@@ -53,87 +53,98 @@ Item {
             }
         }
 
-        Row {
+        Flickable {
+            id: wallpaperFlick
             width: parent.width
             height: parent.height - 38
-            spacing: 12
+            clip: true
+            contentHeight: wallpaperFlow.height
+            boundsBehavior: Flickable.StopAtBounds
 
-            Repeater {
-                model: Theme.backgrounds
+            Flow {
+                id: wallpaperFlow
+                width: wallpaperFlick.width
+                spacing: 12
 
-                delegate: Rectangle {
-                    id: wallpaperCard
-                    required property var modelData
-                    required property int index
+                Repeater {
+                    model: Theme.backgrounds
 
-                    width: (parent.width - 36) / 4
-                    height: parent.height
-                    radius: Theme.corner(12)
-                    color: "#0fffffff"
-                    border.width: Settings.activeBackgroundIndex === index ? 2 : 1
-                    border.color: Settings.activeBackgroundIndex === index ? Theme.pink : "#22ffffff"
-                    clip: true
+                    delegate: Rectangle {
+                        id: wallpaperCard
+                        required property var modelData
+                        required property int index
 
-                    Image {
-                        anchors.fill: parent
-                        source: wallpaperCard.modelData.src
-                        fillMode: Image.PreserveAspectCrop
-                        asynchronous: true
-                        opacity: 0.8
-                    }
-                    Rectangle {
-                        anchors.fill: parent
-                        color: "#22000000"
-                    }
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.bottom: parent.bottom
-                        height: 46
-                        color: "#d9120e17"
-                        Column {
+                        width: (wallpaperFlick.width - 36) / 4
+                        height: width * 0.62
+                        radius: Theme.corner(12)
+                        color: "#0fffffff"
+                        border.width: Settings.activeBackgroundIndex === index ? 2 : 1
+                        border.color: Settings.activeBackgroundIndex === index ? Theme.pink : "#22ffffff"
+                        clip: true
+
+                        Image {
+                            anchors.fill: parent
+                            source: wallpaperCard.modelData.src
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                            opacity: 0.8
+                        }
+                        Rectangle {
+                            anchors.fill: parent
+                            color: "#22000000"
+                        }
+                        Rectangle {
                             anchors.left: parent.left
-                            anchors.leftMargin: 12
-                            anchors.verticalCenter: parent.verticalCenter
-                            spacing: 1
-                            Text {
-                                text: I18n.english ? wallpaperCard.modelData.name_en : wallpaperCard.modelData.name
-                                color: "#ffffffff"
-                                font.family: Theme.fontDisplay
-                                font.pixelSize: 12
-                                font.weight: Font.Bold
-                            }
-                            Text {
-                                text: wallpaperCard.modelData.sub
-                                color: Theme.textFaint
-                                font.family: Theme.fontDisplay
-                                font.pixelSize: 7
-                                font.letterSpacing: 0.8
+                            anchors.right: parent.right
+                            anchors.bottom: parent.bottom
+                            height: 46
+                            color: "#d9120e17"
+                            Column {
+                                anchors.left: parent.left
+                                anchors.leftMargin: 12
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 1
+                                Text {
+                                    width: parent.width - 24
+                                    text: I18n.english ? wallpaperCard.modelData.name_en : wallpaperCard.modelData.name
+                                    color: "#ffffffff"
+                                    elide: Text.ElideMiddle
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 12
+                                    font.weight: Font.Bold
+                                }
+                                Text {
+                                    text: wallpaperCard.modelData.sub
+                                    color: Theme.textFaint
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 7
+                                    font.letterSpacing: 0.8
+                                }
                             }
                         }
-                    }
-                    Rectangle {
-                        visible: Settings.activeBackgroundIndex === index
-                        anchors.top: parent.top
-                        anchors.right: parent.right
-                        anchors.margins: 8
-                        width: 56
-                        height: 20
-                        radius: Theme.corner(10)
-                        color: Theme.pink
-                        Text {
-                            anchors.centerIn: parent
-                            text: I18n.t("使用中")
-                            color: "#ff1a1420"
-                            font.family: Theme.fontDisplay
-                            font.pixelSize: 8
-                            font.weight: Font.ExtraBold
+                        Rectangle {
+                            visible: Settings.activeBackgroundIndex === index
+                            anchors.top: parent.top
+                            anchors.right: parent.right
+                            anchors.margins: 8
+                            width: 56
+                            height: 20
+                            radius: Theme.corner(10)
+                            color: Theme.pink
+                            Text {
+                                anchors.centerIn: parent
+                                text: I18n.t("使用中")
+                                color: "#ff1a1420"
+                                font.family: Theme.fontDisplay
+                                font.pixelSize: 8
+                                font.weight: Font.ExtraBold
+                            }
                         }
-                    }
-                    MouseArea {
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: Settings.switchBackground(wallpaperCard.index)
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: Settings.switchBackground(wallpaperCard.index)
+                        }
                     }
                 }
             }
