@@ -22,11 +22,13 @@ FocusScope {
         y: Theme.barHeight
         width: 640
         height: Math.min(480, Math.max(300, Settings.mediaPanelHeight))
-        radius: Theme.corner(26)
         // The media panel hangs directly from the top bar: square upper
         // corners, rounded lower corners.
+        radius: 0
         topLeftRadius: 0
         topRightRadius: 0
+        bottomLeftRadius: Theme.corner(26)
+        bottomRightRadius: Theme.corner(26)
         opacity: root.visible ? 1 : 0
         transform: Translate {
             y: root.visible ? 0 : -28
@@ -53,7 +55,10 @@ FocusScope {
         }
         Rectangle {
             anchors.fill: parent
-            radius: parent.radius
+            topLeftRadius: 0
+            topRightRadius: 0
+            bottomLeftRadius: parent.bottomLeftRadius
+            bottomRightRadius: parent.bottomRightRadius
             gradient: Gradient {
                 orientation: Gradient.Horizontal
                 GradientStop { position: 0.0; color: "#00120e17" }
