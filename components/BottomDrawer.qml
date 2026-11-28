@@ -149,7 +149,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        height: Math.min(Math.max(620, Settings.bottomDrawerHeight), root.height - Theme.barHeight - 20)
+        height: Math.min(Math.max(760, Settings.bottomDrawerHeight), root.height - Theme.barHeight - 20)
         color: "transparent"
         clip: true
         opacity: root.open ? 1 : 0
@@ -255,10 +255,22 @@ Item {
             }
         }
 
+        // ------------------------------------------------------------ desktop overview
+        DesktopOverview {
+            id: overview
+            anchors.top: header.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 24
+            anchors.rightMargin: 24
+            height: 148
+        }
+
         // ------------------------------------------------------------ tool tabs
         Row {
             id: toolTabs
-            anchors.top: header.bottom
+            anchors.top: overview.bottom
+            anchors.topMargin: 6
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: 24
@@ -348,7 +360,7 @@ Item {
             anchors.right: parent.right
             anchors.leftMargin: 24
             anchors.rightMargin: 24
-            height: Math.max(210, panel.height - 62 - 64 - 10 - 240 - 22)
+            height: Math.max(150, panel.height - 62 - overview.height - 6 - 64 - 10 - 240 - 22)
             radius: Theme.corner(14)
             color: "#0bffffff"
             border.width: 1

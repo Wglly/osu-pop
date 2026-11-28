@@ -237,6 +237,32 @@ Singleton {
         actionProc.running = true;
     }
 
+    function moveWindowToWorkspace(windowId, workspaceId) {
+        if (isNiri) {
+            var reference = String(workspaceId);
+            for (var i = 0; i < root.workspaces.length; ++i) {
+                if (String(root.workspaces[i].id) === String(workspaceId)) {
+                    reference = String(root.workspaces[i].idx ?? workspaceId);
+                    break;
+                }
+            }
+            actionProc.command = ["niri", "msg", "action", "move-window-to-workspace",
+                "--window-id", String(windowId), reference];
+        } else if (isHyprland) {
+            // Hyprland 0.57 does not route the old movetoworkspacesilent
+            // dispatcher through Lua. Focus the exact address, then use the
+            // native window.move dispatcher.
+            actionProc.command = ["bash", "-c",
+                "addr=\"$1\"; ws=\"$2\"; "
+                + "hyprctl dispatch \"hl.dsp.focus({ window = \\\"address:$addr\\\" })\" >/dev/null 2>&1; "
+                + "hyprctl dispatch \"hl.dsp.window.move({ workspace = $ws })\" >/dev/null 2>&1",
+                "_", String(windowId), String(workspaceId)];
+        } else {
+            return;
+        }
+        actionProc.running = true;
+    }
+
     function focusApp(appId) {
         var needle = String(appId || "").toLowerCase();
         if (!needle) return false;
