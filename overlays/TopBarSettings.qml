@@ -15,6 +15,18 @@ Item {
     property string draggingName: ""
     property string draggingIcon: ""
 
+    function commitDrop() {
+        var pt = dragProxy.mapToItem(board, dragProxy.width / 2, dragProxy.height / 2);
+        if (pt.x < 0 || pt.y < 0 || pt.x > board.width || pt.y > board.height)
+            return;
+        var slot = Math.max(0, Math.min(2, Math.floor(pt.x / (board.width / 3))));
+        var target = ["L", "C", "R"][slot];
+        var count = TopBarLayout.sectionIds(target).length;
+        var at = Math.round((pt.y - 36) / 57);
+        at = Math.max(0, Math.min(count, at));
+        TopBarLayout.moveTo(root.draggingId, target, at);
+    }
+
     Column {
         id: settingsColumn
         width: parent.width
@@ -110,30 +122,6 @@ Item {
                     color: "#0cffffff"
                     border.width: 1
                     border.color: "#1effffff"
-
-                    DropArea {
-                        anchors.fill: parent
-                        keys: ["topbar-widget"]
-
-                        property real lastDragY: 0
-                        onPositionChanged: lastDragY = drag.y
-                        onEntered: lastDragY = drag.y
-
-                        onDropped: drop => {
-                            var source = drag.source;
-                            if (!source || !source.widgetId)
-                                return;
-                            var y = Number(drag.y);
-                            if (!isFinite(y) || y <= 0)
-                                y = lastDragY;
-                            if (!isFinite(y) || y <= 0)
-                                y = Number(drop.y);
-                            var count = TopBarLayout.sectionIds(sectionBox.section).length;
-                            var at = Math.round((y - 36) / 57);
-                            at = Math.max(0, Math.min(count, at));
-                            TopBarLayout.moveTo(source.widgetId, sectionBox.section, at);
-                        }
-                    }
 
                     Text {
                         anchors.top: parent.top
@@ -236,13 +224,16 @@ Item {
                                         root.draggingId = chip.modelData;
                                         root.draggingName = def ? I18n.t(def.name) : chip.modelData;
                                         root.draggingIcon = def ? def.icon : "drag_indicator";
-                                        dragProxy.widgetId = chip.modelData;
                                     }
                                     onPositionChanged: {
                                         if (drag.active)
                                             root.dragActive = true;
                                     }
-                                    onReleased: root.dragActive = false
+                                    onReleased: {
+                                        if (root.dragActive)
+                                            root.commitDrop();
+                                        root.dragActive = false;
+                                    }
                                     onCanceled: root.dragActive = false
                                 }
                             }
@@ -285,10 +276,6 @@ Item {
 
         property string widgetId: ""
 
-        Drag.active: root.dragActive
-        Drag.source: dragProxy
-        Drag.keys: ["topbar-widget"]
-        Drag.hotSpot: Qt.point(width / 2, height / 2)
 
         IconBadge {
             anchors.left: parent.left
