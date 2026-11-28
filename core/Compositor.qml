@@ -20,6 +20,7 @@ Singleton {
     property string focusedMonitor: ""
     property int revision: 0
     property var hyprMonitors: []
+    property string activeAddress: ""
 
     readonly property int windowCount: windows.length
     readonly property bool hasWindows: windows.length > 0
@@ -182,6 +183,7 @@ Singleton {
         if (!wsProc.running) wsProc.running = true;
         if (!winProc.running) winProc.running = true;
         if (isHyprland && !monProc.running) monProc.running = true;
+        if (isHyprland && !activeProc.running) activeProc.running = true;
     }
 
     function switchWorkspace(id) {
@@ -310,17 +312,54 @@ Singleton {
                         if (root.isNiri) out.push(root.normalizeNiriWindow(list[i]));
                         else out.push(root.normalizeHyprWindow(list[i]));
                     }
-                    root.windows = out;
+                    // Hyprland keeps focusHistoryID == 0 on the last focused
+                    // client even after switching to a different workspace.
+                    // That stale focus must not hide the osu-pop center bar on
+                    // an otherwise empty workspace, so only treat a client as
+                    // focused when it belongs to the active workspace.
+                    var activeId = root.activeWorkspace ? String(root.activeWorkspace.id) : "";
                     var focused = null;
                     for (var j = 0; j < out.length; ++j) {
-                        if (out[j].focused) { focused = out[j]; break; }
+                        if (root.isHyprland) {
+                            // Prefer the compositor's actual active window. This
+                            // is empty on an empty workspace even when another
+                            // workspace still owns a focusHistoryID == 0 client.
+                            out[j].focused = root.activeAddress.length > 0
+                                && String(out[j].id) === root.activeAddress;
+                        }
+                        if (root.isHyprland && activeId.length > 0
+                                && String(out[j].workspaceId) !== activeId) {
+                            out[j].focused = false;
+                        }
+                        if (out[j].focused && focused === null)
+                            focused = out[j];
                     }
+                    root.windows = out;
                     root.focusedWindow = focused;
                     root.revision++;
                 } catch (e) {
                     console.log("[osu-pop] window parse: " + e);
                 }
             }
+        }
+    }
+
+    Process {
+        id: activeProc
+        command: ["hyprctl", "-j", "activewindow"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    var j = JSON.parse(text);
+                    root.activeAddress = j && j.address ? String(j.address) : "";
+                } catch (e) {
+                    root.activeAddress = "";
+                }
+            }
+        }
+        onExited: function(exitCode, exitStatus) {
+            if (exitCode !== 0)
+                root.activeAddress = "";
         }
     }
 
