@@ -9,6 +9,46 @@ Item {
     height: settingsColumn.implicitHeight
     implicitHeight: settingsColumn.implicitHeight
 
+
+    property string draggingId: ""
+    property string draggingName: ""
+    property string draggingIcon: ""
+    property real lastGlobalX: 0
+    property real lastGlobalY: 0
+
+    function beginDrag(id, mouse) {
+        var def = TopBarLayout.defFor(id);
+        root.draggingId = id;
+        root.draggingName = def ? I18n.t(def.name) : id;
+        root.draggingIcon = def ? def.icon : "drag_indicator";
+        dragGhost.visible = true;
+        updateDrag(mouse);
+    }
+
+    function updateDrag(mouse) {
+        if (!dragGhost.visible) return;
+        var pt = mouse.mapToItem(root, mouse.x, mouse.y);
+        root.lastGlobalX = pt.x;
+        root.lastGlobalY = pt.y;
+        dragGhost.x = Math.max(0, Math.min(root.width - dragGhost.width, pt.x - dragGhost.width / 2));
+        dragGhost.y = Math.max(0, Math.min(root.height - dragGhost.height, pt.y - dragGhost.height / 2));
+    }
+
+    function finishDrag() {
+        if (!root.draggingId) return;
+        var pt = root.mapToItem(board, root.lastGlobalX, root.lastGlobalY);
+        if (pt.x >= 0 && pt.y >= 0 && pt.x <= board.width && pt.y <= board.height) {
+            var slot = Math.max(0, Math.min(2, Math.floor(pt.x / (board.width / 3))));
+            var target = ["L", "C", "R"][slot];
+            var count = TopBarLayout.sectionIds(target).length;
+            var at = Math.round((pt.y - 36) / 57);
+            at = Math.max(0, Math.min(count, at));
+            TopBarLayout.moveTo(root.draggingId, target, at);
+        }
+        root.draggingId = "";
+        dragGhost.visible = false;
+    }
+
     Column {
         id: settingsColumn
         width: parent.width
@@ -101,37 +141,9 @@ Item {
                     width: board.columnWidth
                     height: Math.max(66, 46 + chips.implicitHeight)
                     radius: Theme.corner(12)
-                    color: sectionBox.containsDrag ? "#18ffffff" : "#0cffffff"
+                    color: "#0cffffff"
                     border.width: 1
                     border.color: "#1effffff"
-
-                    DropArea {
-                        anchors.fill: parent
-                        keys: ["topbar-widget"]
-
-                        property real lastDragY: 0
-
-                        onPositionChanged: lastDragY = drag.y
-                        onEntered: lastDragY = drag.y
-
-                        onDropped: drop => {
-                            if (!drag.source || drag.source.modelData === undefined)
-                                return;
-                            var y = Number(drag.y);
-                            if (!isFinite(y) || y <= 0)
-                                y = lastDragY;
-                            if (!isFinite(y) || y <= 0)
-                                y = Number(drop.y);
-                            if ((!isFinite(y) || y <= 0) && drag.source) {
-                                var center = drag.source.mapToItem(sectionBox, drag.source.width / 2, drag.source.height / 2);
-                                y = center.y;
-                            }
-                            var count = TopBarLayout.sectionIds(sectionBox.section).length;
-                            var at = Math.round((y - 36) / 57);
-                            at = Math.max(0, Math.min(count, at));
-                            TopBarLayout.moveTo(drag.source.modelData, sectionBox.section, at);
-                        }
-                    }
 
                     Text {
                         anchors.top: parent.top
@@ -170,10 +182,6 @@ Item {
                                 border.color: TopBarLayout.isEnabled(chip.modelData) ? "#28ffffff" : "#12ffffff"
                                 opacity: TopBarLayout.isEnabled(chip.modelData) ? 1.0 : 0.55
 
-                                Drag.active: chipMouse.drag.active
-                                Drag.source: chip
-                                Drag.hotSpot: Qt.point(chipMouse.mouseX, chipMouse.mouseY)
-                                Drag.keys: ["topbar-widget"]
 
                                 IconBadge {
                                     anchors.left: parent.left
@@ -223,14 +231,22 @@ Item {
                                     id: chipMouse
                                     anchors.fill: parent
                                     anchors.rightMargin: 58
+                                    z: 2
                                     preventStealing: true
                                     acceptedButtons: Qt.LeftButton
-                                    drag.target: chip
-                                    drag.axis: Drag.XAndYAxis
-                                    cursorShape: drag.active ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-                                    onReleased: {
-                                        chip.x = 0;
-                                        chip.y = 0;
+                                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                                    onPressed: mouse => {
+                                        mouse.accepted = true;
+                                        root.beginDrag(chip.modelData, chipMouse);
+                                    }
+                                    onPositionChanged: {
+                                        if (pressed)
+                                            root.updateDrag(chipMouse);
+                                    }
+                                    onReleased: root.finishDrag()
+                                    onCanceled: {
+                                        root.draggingId = "";
+                                        dragGhost.visible = false;
                                     }
                                 }
                             }
@@ -258,5 +274,42 @@ Item {
         }
     }
 
+
+    Rectangle {
+        id: dragGhost
+        visible: false
+        z: 100
+        width: 220
+        height: 50
+        radius: Theme.corner(10)
+        color: Theme.panel
+        border.width: 1
+        border.color: Theme.pink
+        opacity: 0.96
+
+        IconBadge {
+            anchors.left: parent.left
+            anchors.leftMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            size: 28
+            iconSize: 15
+            icon: root.draggingIcon
+            borderColor: Theme.line
+            fillColor: "#10ffffff"
+        }
+        Text {
+            anchors.left: parent.left
+            anchors.leftMargin: 44
+            anchors.right: parent.right
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            text: root.draggingName
+            color: Theme.text
+            elide: Text.ElideRight
+            font.family: Theme.fontDisplay
+            font.pixelSize: 11
+            font.weight: Font.Bold
+        }
+    }
 
 }
