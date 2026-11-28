@@ -50,8 +50,7 @@ FocusScope {
         anchors.bottom: parent.bottom
         anchors.topMargin: Theme.barHeight
         width: Math.min(860, parent.width * 0.50)
-        radius: 0
-        color: "#ff1b1721"
+        color: "transparent"
         border.width: 0
         opacity: root.visible ? 1 : 0
         transform: Translate {
@@ -60,15 +59,11 @@ FocusScope {
         }
         Behavior on opacity { NumberAnimation { duration: 220 } }
 
-        Rectangle {
+        InversePanel {
             anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0.0; color: "#10ffffff" }
-                GradientStop { position: 0.5; color: "#00ffffff" }
-                GradientStop { position: 1.0; color: "#07000000" }
-            }
+            mode: "left"
+            fillColor: "#ff1b1721"
+            strokeColor: "#2effffff"
         }
 
         Rectangle {
@@ -86,16 +81,6 @@ FocusScope {
             onClicked: {}
         }
 
-        InverseCorner {
-            anchors.top: parent.top
-            anchors.left: parent.left
-        }
-        InverseCorner {
-            anchors.bottom: parent.bottom
-            anchors.left: parent.left
-            flipBottom: true
-        }
-
         // ------------------------------------------------------------ sidebar
         Rectangle {
             id: sidebar
@@ -103,8 +88,15 @@ FocusScope {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             width: 200
-            radius: 0
-            color: "#ff130f18"
+            color: "transparent"
+
+            InversePanel {
+                anchors.fill: parent
+                mode: "left"
+                fillColor: "#ff130f18"
+                strokeColor: "#1affffff"
+                showStroke: false
+            }
 
             Rectangle {
                 anchors.right: parent.right

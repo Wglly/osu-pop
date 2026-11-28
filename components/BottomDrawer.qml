@@ -150,41 +150,22 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         height: Math.min(Math.max(620, Settings.bottomDrawerHeight), root.height - Theme.barHeight - 20)
-        radius: Theme.corner(24)
-        color: "#ff15101b"
-        border.width: 1
-        border.color: "#35ffffff"
+        color: "transparent"
         clip: true
         opacity: root.open ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 260; easing.type: Easing.OutQuad } }
 
-        Rectangle {
+        InversePanel {
             anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0.0; color: "#16ffffff" }
-                GradientStop { position: 0.35; color: "#00ffffff" }
-                GradientStop { position: 1.0; color: "#08000000" }
-            }
+            mode: "bottom"
+            fillColor: "#ff15101b"
+            strokeColor: "#35ffffff"
         }
 
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.AllButtons
             onClicked: {}
-        }
-
-        InverseCorner {
-            anchors.left: parent.left
-            anchors.bottom: parent.bottom
-            flipBottom: true
-        }
-        InverseCorner {
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            flipRight: true
-            flipBottom: true
         }
 
         // ------------------------------------------------------------ header

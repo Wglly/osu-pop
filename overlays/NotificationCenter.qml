@@ -34,14 +34,8 @@ FocusScope {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 0
         width: 430
-        radius: 0
-        topLeftRadius: 0
-        topRightRadius: 0
-        bottomLeftRadius: Theme.corner(24)
-        bottomRightRadius: 0
-        color: "#f51a1523"
-        border.width: 1
-        border.color: "#2effffff"
+        color: "transparent"
+        border.width: 0
         opacity: root.visible ? 1 : 0
         transform: Translate {
             x: root.visible ? 0 : 448
@@ -56,30 +50,11 @@ FocusScope {
             onClicked: {}
         }
 
-        InverseCorner {
-            anchors.top: parent.top
-            anchors.right: parent.right
-            flipRight: true
-        }
-        InverseCorner {
-            anchors.bottom: parent.bottom
-            anchors.right: parent.right
-            flipRight: true
-            flipBottom: true
-        }
-
-        Rectangle {
+        InversePanel {
             anchors.fill: parent
-            topLeftRadius: parent.topLeftRadius
-            topRightRadius: parent.topRightRadius
-            bottomLeftRadius: parent.bottomLeftRadius
-            bottomRightRadius: parent.bottomRightRadius
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0.0; color: "#12ffffff" }
-                GradientStop { position: 0.5; color: "#00ffffff" }
-                GradientStop { position: 1.0; color: "#08000000" }
-            }
+            mode: "right"
+            fillColor: "#fc1a1523"
+            strokeColor: "#2effffff"
         }
 
         Item {

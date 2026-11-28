@@ -15,9 +15,19 @@ Item {
     readonly property string state: UIState.menuState
     property alias rowItem: row
     property alias logoItem: osuLogoComponent
+    property int hoveredSlot: -1
 
     function openMenuRow() {
         return state !== "initial";
+    }
+
+    onActiveChanged: {
+        if (!active)
+            hoveredSlot = -1;
+    }
+    onStateChanged: {
+        if (state === "initial")
+            hoveredSlot = -1;
     }
 
     function slotEnabled(index) {
@@ -187,6 +197,15 @@ Item {
                 open: root.openMenuRow() && root.slotEnabled(index)
                 expandedWidth: Theme.buttonWidth
                 shear: Settings.centerBarShear
+                iconScale: root.hoveredSlot === index
+                    ? 1.30
+                    : (root.hoveredSlot >= 0 ? 0.86 : -1)
+                onHoveredChanged: {
+                    if (hovered)
+                        root.hoveredSlot = index;
+                    else if (root.hoveredSlot === index)
+                        root.hoveredSlot = -1;
+                }
                 label: root.slotLabel(index)
                 icon: root.slotIcon(index)
                 accent: root.slotAccent(index)

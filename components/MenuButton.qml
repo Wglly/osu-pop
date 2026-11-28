@@ -13,6 +13,7 @@ Item {
     property bool open: true
     property string hint: ""
     property real shear: 18
+    property real iconScale: -1
 
     signal clicked()
 
@@ -87,7 +88,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             y: root.mode === "settings" ? 27 : 25
             opacity: root.contentOpacity
-            scale: root.hovered ? 1.14 : 1.0
+            scale: root.iconScale >= 0 ? root.iconScale : (root.hovered ? 1.14 : 1.0)
             Behavior on scale { NumberAnimation { duration: 360; easing.type: Easing.OutElastic } }
 
             Image {
