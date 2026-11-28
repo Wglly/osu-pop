@@ -43,6 +43,7 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 - **Lyrics**: local `.lrc` first, then LRCLIB; current line in the top bar, player and dashboard.
 - **Localization**: switch between 简体中文 and English in Settings → Appearance; menu, bar, settings, panels, notifications, dashboard and built-in tools follow.
 - **Global corner radius**: one slider scales every card, panel, notification and dashboard corner; screen-edge settings/notification/dashboard panels use true concave inverse corners.
+- **Weather**: current condition and temperature in the top bar, a weather panel, a dashboard card with a 3-day forecast, and `Settings → Desktop → Weather city` (`auto` uses network geolocation).
 - **User avatar**: Settings → Desktop → User avatar accepts a local path, image URL or file picker, with reset; the top bar, quick settings and dashboard user card update together.
 - **Rounded top bar**: the top-bar background follows the global corner radius, with rounded corners against the screen edges.
 - **Coordinated icon hover**: hovering a center-bar option enlarges its icon and shrinks the others, while the leftmost grey Settings icon keeps its size.
@@ -73,6 +74,8 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 | ![Launcher](screenshots/launcher.png) | ![Settings](screenshots/settings.png) |
 | **English dashboard** | **English settings** |
 | ![English dashboard](screenshots/dashboard-en.png) | ![English settings](screenshots/settings-en.png) |
+| **Weather panel** | **Weather card** |
+| ![Weather panel](screenshots/weather.png) | ![Weather card](screenshots/dashboard.png) |
 
 ## Run
 
@@ -153,11 +156,12 @@ Common options:
 - `cornerScale`: global corner radius (0 = square, 1 = default, 2 = double)
 - `mediaStyle`: `cover` or `icon`
 - `showDock` / `showNowPlaying` / `showTips`
-- `topbarLayout`: e.g. `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,bell:R,profile:R`
+- `topbarLayout`: e.g. `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R`
 - `centerBarEnabled` / `centerBarScale` / `centerBarShear`
 - `showCenterSettings` / `showCenterGame` / `showCenterFiles` / `showCenterTerminal` / `showCenterCollapse`
 - `bottomDrawerEnabled` / `bottomDrawerHeight` / `bottomDrawerAnimationMs`
 - `userName` / `avatarPath` / `userTag`
+- `weatherLocation`: weather city, default `auto`
 - `gameCommand` (default `osu-lazer`)
 - `dnd`
 
@@ -191,5 +195,6 @@ install.sh                 Registers ~/.config/quickshell/osu-pop
 - The built-in terminal is a command runner, not a PTY; use a real terminal for vim/htop.
 - Wi-Fi uses `nmcli`, Bluetooth uses `bluetoothctl`, lyrics use LRCLIB/curl.
 - The bottom dashboard is hidden while an application is focused.
+- Weather uses `wttr.in` and requires network access; location data is approximate.
 - Tested on niri; Hyprland support exists but was not tested on this machine.
 - The Quickshell build may warn about a Qt 6.12.0 / 6.12.1 minor mismatch; this does not affect operation.

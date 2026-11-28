@@ -41,6 +41,7 @@
 - **资源详情**：顶栏 CPU / 内存组件可单独展开资源面板，显示 CPU、内存、运行时间与 Top 进程。
 - **多语言**：设置 → 外观可在简体中文 / English 之间切换；菜单、顶栏、设置、通知、仪表盘和内置工具都会跟着切换。
 - **全局圆角**：外观设置中的圆角系数会统一缩放所有卡片、面板、通知和仪表盘圆角；贴近屏幕边缘的设置/通知/仪表盘使用真实内凹的反向圆角。
+- **天气**：顶栏显示当前天气图标与温度，点击展开天气面板；底部仪表盘有天气卡片与未来三天预报；设置 → 桌面 → 天气城市可修改城市（`auto` 使用网络定位）。
 - **用户头像**：设置 → 桌面 → 用户头像，支持输入本地图片路径 / 图片 URL、文件选择器选图或恢复默认；顶栏头像、快速设置和仪表盘用户卡片同步更新。
 - **顶栏圆角**：顶栏背景同样跟随全局圆角系数，四角与屏幕边缘保持圆滑。
 - **图标悬停联动**：鼠标移到中间栏选项上时，当前图标放大、其他图标缩小，最左侧灰色设置图标保持原尺寸。
@@ -79,6 +80,8 @@
 | ![English dashboard](screenshots/dashboard-en.png) | ![Dashboard news](screenshots/dashboard.png) |
 | **User avatar** | **Avatar settings** |
 | ![User avatar](screenshots/avatar.png) | ![Avatar settings](screenshots/avatar-settings.png) |
+| **Weather panel** | **Weather card** |
+| ![Weather panel](screenshots/weather.png) | ![Weather card](screenshots/dashboard.png) |
 
 ## 运行
 
@@ -187,9 +190,10 @@ bind = SUPER SHIFT, F, exec, qs ipc -c osu-pop call osu dashboardTool files
 - `mediaStyle`：`cover`（专辑封面）或 `icon`（游戏工具栏音乐图标）
 - `use24h` / `showSeconds`
 - `userName` / `avatarPath` / `userTag`
+- `weatherLocation`：天气城市，默认 `auto`
 - `gameCommand`（默认 `osu-lazer`）
 - `dnd`
-- `topbarLayout`：顶栏组件位置，例如 `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,bell:R,profile:R`（`:L` / `:C` / `:R` 分别表示左/中/右）
+- `topbarLayout`：顶栏组件位置，例如 `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R`（`:L` / `:C` / `:R` 分别表示左/中/右）
 - 底部仪表盘与工具没有额外必填配置；通过底部胶囊或 IPC `dashboard` 打开。
 - 歌词会先查找 `~/.config/osu-pop/lyrics/*.lrc`，找不到时请求 LRCLIB；需要网络与 `curl`。
 - `centerBarEnabled` / `centerBarScale` / `centerBarShear`：中间栏总开关、大小（0.75–1.25）和按钮角度（0–32°）

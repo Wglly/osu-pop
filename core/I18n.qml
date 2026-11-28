@@ -56,6 +56,22 @@ Singleton {
         "背景会自动轮播，可在设置中关闭": "Wallpapers rotate automatically; disable in settings",
         "周日": "Sun", "周一": "Mon", "周二": "Tue", "周三": "Wed", "周四": "Thu", "周五": "Fri", "周六": "Sat",
         "用户头像": "User avatar",
+        "天气": "Weather",
+        "体感": "Feels like",
+        "湿度": "Humidity",
+        "风速": "Wind",
+        "紫外线": "UV",
+        "今天": "Today",
+        "明天": "Tomorrow",
+        "后天": "Day after tomorrow",
+        "自动定位": "Auto location",
+        "天气不可用": "Weather unavailable",
+        "未来三天": "NEXT 3 DAYS",
+        "数据来源：wttr.in": "Source: wttr.in",
+        "天气获取失败，请检查网络或城市名。": "Weather request failed. Check the network or city name.",
+        "天气城市": "Weather city",
+        "输入城市名；auto 使用当前网络位置。": "Enter a city; auto uses the current network location.",
+        "刷新": "Refresh",
         "支持本地图片路径或图片 URL。": "Supports a local image path or an image URL.",
         "选择图片": "Choose image",
         "恢复默认": "Reset",
@@ -290,6 +306,19 @@ Singleton {
             return text;
         var key = String(text);
         return en[key] !== undefined ? en[key] : key;
+    }
+
+
+    readonly property var weatherZh: ({
+        "Clear": "晴", "Sunny": "晴", "Partly cloudy": "局部多云", "Cloudy": "多云",
+        "Overcast": "阴", "Mist": "薄雾", "Fog": "雾", "Haze": "霾", "Smoke": "烟霾",
+        "Light rain": "小雨", "Rain": "雨", "Heavy rain": "大雨",
+        "Thunderstorm": "雷雨", "Snow": "雪", "Sleet": "雨夹雪", "Drizzle": "毛毛雨"
+    })
+
+    function weather(key) {
+        if (english) return key;
+        return weatherZh[key] !== undefined ? weatherZh[key] : key;
     }
 
     function monthName(m) {

@@ -32,6 +32,7 @@ Singleton {
     property alias cornerScale: adapter.cornerScale
     property alias userName: adapter.userName
     property alias avatarPath: adapter.avatarPath
+    property alias weatherLocation: adapter.weatherLocation
     property alias userTag: adapter.userTag
     property alias gameCommand: adapter.gameCommand
     property alias dnd: adapter.dnd
@@ -93,8 +94,9 @@ Singleton {
         root.showSeconds = false;
         root.dnd = false;
         root.avatarPath = "";
+        root.weatherLocation = "auto";
         root.backgroundIndex = 0;
-        root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,bell:R,profile:R";
+        root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R";
         root.mediaStyle = "cover";
         root.centerBarEnabled = true;
         root.centerBarScale = 1.0;
@@ -184,11 +186,12 @@ Singleton {
             property real cornerScale: 1.0
             property string userName: "sennyou"
             property string avatarPath: ""
+            property string weatherLocation: "auto"
             property string userTag: "LOCAL PLAYER"
             property string gameCommand: "osu-lazer"
             property bool dnd: false
             property bool accentPulse: true
-            property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,bell:R,profile:R"
+            property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R"
             property string mediaStyle: "cover"
             property bool centerBarEnabled: true
             property real centerBarScale: 1.0

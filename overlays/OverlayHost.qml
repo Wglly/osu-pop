@@ -20,6 +20,7 @@ FocusScope {
         else if (UIState.overlay === "media") media.forceActiveFocus();
         else if (UIState.overlay === "wifi") wifi.forceActiveFocus();
         else if (UIState.overlay === "resources") resources.forceActiveFocus();
+        else if (UIState.overlay === "weather") weather.forceActiveFocus();
         else if (UIState.overlay === "bluetooth") bluetooth.forceActiveFocus();
         else if (UIState.overlay === "exit") exitConfirm.forceActiveFocus();
     }
@@ -75,6 +76,11 @@ FocusScope {
     ResourcesPanel {
         id: resources
         visible: UIState.overlay === "resources"
+        z: 10
+    }
+    WeatherPanel {
+        id: weather
+        visible: UIState.overlay === "weather"
         z: 10
     }
     BluetoothPanel {

@@ -20,7 +20,7 @@ Item {
 
         // ---------------------------------------------------------------- media
         Rectangle {
-            width: Math.floor((parent.width - 40) * 0.30)
+            width: Math.floor((parent.width - 50) * 0.28)
             height: parent.height
             radius: Theme.corner(13)
             color: "#0fffffff"
@@ -141,7 +141,7 @@ Item {
 
         // ---------------------------------------------------------------- system
         Rectangle {
-            width: Math.floor((parent.width - 40) * 0.18)
+            width: Math.floor((parent.width - 50) * 0.15)
             height: parent.height
             radius: Theme.corner(13)
             color: "#0fffffff"
@@ -204,7 +204,7 @@ Item {
 
         // ---------------------------------------------------------------- performance
         Rectangle {
-            width: Math.floor((parent.width - 40) * 0.18)
+            width: Math.floor((parent.width - 50) * 0.15)
             height: parent.height
             radius: Theme.corner(13)
             color: "#0fffffff"
@@ -289,7 +289,7 @@ Item {
 
         // ---------------------------------------------------------------- user
         Rectangle {
-            width: Math.floor((parent.width - 40) * 0.18)
+            width: Math.floor((parent.width - 50) * 0.15)
             height: parent.height
             radius: Theme.corner(13)
             color: "#0fffffff"
@@ -374,9 +374,122 @@ Item {
             }
         }
 
+        // ---------------------------------------------------------------- weather
+        Rectangle {
+            width: Math.floor((parent.width - 50) * 0.14)
+            height: parent.height
+            radius: Theme.corner(13)
+            color: "#0fffffff"
+            border.width: 1
+            border.color: "#1effffff"
+
+            Column {
+                anchors.fill: parent
+                anchors.margins: 14
+                spacing: 5
+
+                Row {
+                    width: parent.width
+                    spacing: 6
+                    Text {
+                        text: "WEATHER"
+                        color: Theme.pinkLight
+                        font.family: Theme.fontDisplay
+                        font.pixelSize: 8
+                        font.weight: Font.ExtraBold
+                        font.letterSpacing: 1.4
+                    }
+                    Text {
+                        text: WeatherService.city
+                        color: Theme.textFaint
+                        font.family: Theme.fontBody
+                        font.pixelSize: 8
+                        elide: Text.ElideRight
+                        width: parent.width - 70
+                    }
+                }
+
+                Row {
+                    width: parent.width
+                    spacing: 8
+                    Symbol {
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: WeatherService.icon
+                        size: 38
+                        color: Theme.pinkLight
+                    }
+                    Column {
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 0
+                        Text {
+                            text: WeatherService.temperature
+                            color: "#ffffffff"
+                            font.family: Theme.fontDisplay
+                            font.pixelSize: 28
+                            font.weight: Font.ExtraBold
+                        }
+                        Text {
+                            text: WeatherService.status === "ready" ? WeatherService.conditionLabel : I18n.t("天气不可用")
+                            color: Theme.textMuted
+                            font.family: Theme.fontBody
+                            font.pixelSize: 8
+                        }
+                    }
+                }
+
+                Row {
+                    width: parent.width
+                    spacing: 12
+                    Text {
+                        text: I18n.t("体感") + " " + WeatherService.feelsLike + "°"
+                        color: Theme.textFaint
+                        font.family: Theme.fontBody
+                        font.pixelSize: 8
+                    }
+                    Text {
+                        text: I18n.t("湿度") + " " + WeatherService.humidity + "%"
+                        color: Theme.textFaint
+                        font.family: Theme.fontBody
+                        font.pixelSize: 8
+                    }
+                }
+
+                Rectangle { width: parent.width; height: 1; color: "#18ffffff" }
+
+                Row {
+                    width: parent.width
+                    spacing: 4
+                    Repeater {
+                        model: WeatherService.forecast
+                        delegate: Column {
+                            required property var modelData
+                            required property int index
+                            width: (parent.width - 8) / 3
+                            spacing: 1
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: index === 0 ? I18n.t("今天") : (index === 1 ? I18n.t("明天") : I18n.t("后天"))
+                                color: Theme.textFaint
+                                font.family: Theme.fontBody
+                                font.pixelSize: 7
+                            }
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.max + "°/" + modelData.min + "°"
+                                color: Theme.textSoft
+                                font.family: Theme.fontDisplay
+                                font.pixelSize: 8
+                                font.weight: Font.Bold
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // ---------------------------------------------------------------- news
         Rectangle {
-            width: Math.floor((parent.width - 40) * 0.16)
+            width: Math.floor((parent.width - 50) * 0.13)
             height: parent.height
             radius: Theme.corner(13)
             color: "#0fffffff"

@@ -738,6 +738,45 @@ FocusScope {
 
                         SettingRow {
                             width: parent.width
+                            icon: "location_on"
+                            title: I18n.t("天气城市")
+                            description: I18n.t("输入城市名；auto 使用当前网络位置。")
+                            Row {
+                                spacing: 6
+                                Rectangle {
+                                    width: 190
+                                    height: 34
+                                    radius: Theme.corner(10)
+                                    color: "#1fffffff"
+                                    border.width: 1
+                                    border.color: "#2effffff"
+                                    TextInput {
+                                        anchors.fill: parent
+                                        anchors.leftMargin: 10
+                                        anchors.rightMargin: 10
+                                        verticalAlignment: TextInput.AlignVCenter
+                                        text: Settings.weatherLocation
+                                        color: "#ffffffe0"
+                                        font.family: Theme.fontBody
+                                        font.pixelSize: 11
+                                        selectByMouse: true
+                                        clip: true
+                                        onEditingFinished: Settings.weatherLocation = text
+                                    }
+                                }
+                                OsuButton {
+                                    text: I18n.t("刷新")
+                                    icon: "refresh"
+                                    height: 34
+                                    horizontalPadding: 10
+                                    fontSize: 10
+                                    onClicked: WeatherService.refresh()
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
                             icon: "account_circle"
                             title: I18n.t("用户头像")
                             description: I18n.t("支持本地图片路径或图片 URL。")

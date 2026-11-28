@@ -20,6 +20,7 @@ Item {
         if (id === "bluetooth") return bluetoothComp;
         if (id === "resources") return resourcesComp;
         if (id === "brightness") return brightnessComp;
+        if (id === "weather") return weatherComp;
         if (id === "bell") return bellComp;
         if (id === "profile") return profileComp;
         return null;
@@ -101,6 +102,7 @@ Item {
     Component { id: bluetoothComp; TopBarBluetooth {} }
     Component { id: resourcesComp; TopBarResources {} }
     Component { id: brightnessComp; TopBarBrightness {} }
+    Component { id: weatherComp; TopBarWeather {} }
     Component { id: bellComp; TopBarBell {} }
     Component { id: profileComp; TopBarProfile {} }
 }

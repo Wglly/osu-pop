@@ -296,6 +296,7 @@ ShellRoot {
         function wifi(): void { UIState.openOverlay("wifi"); }
         function bluetooth(): void { UIState.openOverlay("bluetooth"); }
         function resources(): void { UIState.openOverlay("resources"); }
+        function weather(): void { UIState.openOverlay("weather"); }
         function dashboard(): void { UIState.openBottomDrawer(); }
         function toggleDashboard(): void { UIState.toggleBottomDrawer(); }
         function closeDashboard(): void { UIState.closeBottomDrawer(); }
