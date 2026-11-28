@@ -28,7 +28,10 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: Theme.corner(18)
+        topLeftRadius: 0
+        topRightRadius: 0
+        bottomLeftRadius: Theme.corner(18)
+        bottomRightRadius: Theme.corner(18)
         border.width: 1
         border.color: "#2effffff"
         gradient: Gradient {
