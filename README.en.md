@@ -42,7 +42,8 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 - **Resource details**: CPU/RAM widget opens a dedicated panel with uptime and top processes.
 - **Lyrics**: local `.lrc` first, then LRCLIB; current line in the top bar, player and dashboard.
 - **Localization**: switch between 简体中文 and English in Settings → Appearance; menu, bar, settings, panels, notifications, dashboard and built-in tools follow.
-- **Global corner radius**: one slider scales every card, panel, notification and dashboard corner; reverse-corner accents are used at screen edges.
+- **Global corner radius**: one slider scales every card, panel, notification and dashboard corner; screen-edge settings/notification/dashboard panels use true concave inverse corners.
+- **Coordinated icon hover**: hovering a center-bar option enlarges its icon and shrinks the others, while the leftmost grey Settings icon keeps its size.
 - **News in the dashboard**: Arch Linux / CachyOS / osu! digest; previous/next controls.
 - **Application launcher**: search, icon grid, keyboard navigation and desktop entries.
 - **Notifications & media**: NotificationServer, toasts, notification center, DND and MPRIS.
