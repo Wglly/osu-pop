@@ -8,7 +8,7 @@ Item {
 
     readonly property bool open: UIState.bottomDrawerOpen
     readonly property string activeTool: UIState.bottomDrawerTool
-    readonly property bool canShow: Compositor.centerBarAvailable
+    readonly property bool canShow: Compositor.centerBarAvailable || UIState.bottomDrawerForced
 
     property alias handle: handle
     property alias modalCatcher: modalCatcher

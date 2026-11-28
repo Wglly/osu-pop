@@ -120,7 +120,8 @@ ShellRoot {
     // ------------------------------------------------------------------ bottom dashboard
     PanelWindow {
         id: bottomDrawerWindow
-        visible: Settings.bottomDrawerEnabled && Compositor.centerBarAvailable
+        visible: Settings.bottomDrawerEnabled
+            && (Compositor.centerBarAvailable || UIState.bottomDrawerForced)
         screen: shell.targetScreen
         anchors { top: true; left: true; right: true; bottom: true }
         color: "transparent"
@@ -231,6 +232,16 @@ ShellRoot {
         active: Compositor.isHyprland
         sourceComponent: Component {
             GlobalShortcut {
+                name: "osu-dashboard"
+                description: "Toggle osu! pop dashboard"
+                onPressed: UIState.toggleDashboardOverlay()
+            }
+        }
+    }
+    Loader {
+        active: Compositor.isHyprland
+        sourceComponent: Component {
+            GlobalShortcut {
                 name: "osu-notifications"
                 description: "Open osu! pop notifications"
                 onPressed: UIState.openOverlay("notifications")
@@ -283,6 +294,7 @@ ShellRoot {
         function toggleKeepAwake(): void { KeepAwake.toggle(); }
         function dashboard(): void { UIState.openBottomDrawer(); }
         function toggleDashboard(): void { UIState.toggleBottomDrawer(); }
+        function toggleDashboardOverlay(): void { UIState.toggleDashboardOverlay(); }
         function closeDashboard(): void { UIState.closeBottomDrawer(); }
         function dashboardTool(tool: string): void {
             UIState.bottomDrawerTool = tool;

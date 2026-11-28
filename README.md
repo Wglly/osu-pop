@@ -139,24 +139,27 @@ binds {
 
 如果使用源码目录而非 `install.sh`，把 `-c osu-pop` 改为 `-p /home/sennyou/DSH工作/osu-pop`。
 
+`Super+Shift+D` 可在任何窗口打开底部仪表盘；仪表盘会以强制浮层显示，再按一次或按 Esc 关闭。
+
 如果 `Mod+Q` 原先写成 `spawn "inir" "close-window"`，在 osu-pop 运行时 inir 的 IPC 不存在，快捷键会失效。请改成原生的 `close-window;`，这样不依赖当前运行的是 inir 还是 osu-pop。
 
 ### Hyprland
 
-外壳注册了四个 GlobalShortcut：
+外壳注册了五个 GlobalShortcut：
 
 ```conf
 bind = SUPER, SPACE, global, quickshell:osu-launcher
 bind = SUPER SHIFT, S, global, quickshell:osu-settings
 bind = SUPER SHIFT, N, global, quickshell:osu-notifications
 bind = SUPER, M, global, quickshell:osu-menu
+bind = SUPER SHIFT, D, global, quickshell:osu-dashboard
 ```
 
 此外可在配置里直接调用 IPC：
 
 ```conf
 bind = SUPER, SPACE, exec, qs ipc -c osu-pop call osu toggleLauncher
-bind = SUPER, D, exec, qs ipc -c osu-pop call osu toggleDashboard
+bind = SUPER SHIFT, D, exec, qs ipc -c osu-pop call osu toggleDashboardOverlay
 bind = SUPER SHIFT, F, exec, qs ipc -c osu-pop call osu dashboardTool files
 ```
 

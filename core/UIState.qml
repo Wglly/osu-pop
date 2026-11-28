@@ -20,6 +20,7 @@ Singleton {
     property real overlayAnchorX: -1
     property real overlayAnchorY: 0
     property bool bottomDrawerOpen: false
+    property bool bottomDrawerForced: false
     property bool launcherPinMode: false
     property string bottomDrawerTool: "files"
 
@@ -47,6 +48,7 @@ Singleton {
 
     function openOverlay(name) {
         bottomDrawerOpen = false;
+        bottomDrawerForced = false;
         overlayAnchorX = -1;
         overlayAnchorY = 0;
         toggleOverlay(name);
@@ -54,6 +56,7 @@ Singleton {
 
     function openOverlayAt(name, item) {
         bottomDrawerOpen = false;
+        bottomDrawerForced = false;
         if (item) {
             var p = item.mapToItem(null, item.width / 2, item.height + 6);
             overlayAnchorX = p.x;
@@ -71,18 +74,34 @@ Singleton {
 
     function openBottomDrawer() {
         overlay = "";
+        bottomDrawerForced = false;
+        bottomDrawerOpen = true;
+    }
+
+    function openDashboardOverlay() {
+        overlay = "";
+        bottomDrawerForced = true;
         bottomDrawerOpen = true;
     }
 
     function closeBottomDrawer() {
         bottomDrawerOpen = false;
+        bottomDrawerForced = false;
     }
 
     function toggleBottomDrawer() {
         if (bottomDrawerOpen)
-            bottomDrawerOpen = false;
+            closeBottomDrawer();
         else
             openBottomDrawer();
+    }
+
+    function toggleDashboardOverlay() {
+        if (bottomDrawerOpen) {
+            closeBottomDrawer();
+            return;
+        }
+        openDashboardOverlay();
     }
 
     function openMenu(initial) {
