@@ -102,6 +102,7 @@ Stop other Quickshell shells first to avoid duplicate notification servers, bars
 
 ```kdl
 binds {
+    Mod+Q { close-window; }
     Mod+Space { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "toggleLauncher"; }
     Mod+Shift+S { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "settings"; }
     Mod+Shift+N { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "notifications"; }
@@ -111,6 +112,8 @@ binds {
 ```
 
 If running from source, replace `-c osu-pop` with `-p /home/sennyou/DSH工作/osu-pop`.
+
+If `Mod+Q` was previously bound to `spawn "inir" "close-window"`, it will fail while osu-pop is running because the inir IPC is not available. Use the native `close-window;` action instead, which works regardless of the active shell.
 
 ### Hyprland
 

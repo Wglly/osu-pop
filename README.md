@@ -110,6 +110,7 @@ qs -c osu-pop
 
 ```kdl
 binds {
+    Mod+Q { close-window; }
     Mod+Space { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "toggleLauncher"; }
     Mod+Shift+S { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "settings"; }
     Mod+Shift+N { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "notifications"; }
@@ -119,6 +120,8 @@ binds {
 ```
 
 如果使用源码目录而非 `install.sh`，把 `-c osu-pop` 改为 `-p /home/sennyou/DSH工作/osu-pop`。
+
+如果 `Mod+Q` 原先写成 `spawn "inir" "close-window"`，在 osu-pop 运行时 inir 的 IPC 不存在，快捷键会失效。请改成原生的 `close-window;`，这样不依赖当前运行的是 inir 还是 osu-pop。
 
 ### Hyprland
 
