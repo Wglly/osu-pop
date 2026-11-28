@@ -179,6 +179,7 @@ Common options:
 - `showCenterSettings` / `showCenterGame` / `showCenterFiles` / `showCenterTerminal` / `showCenterCollapse`
 - `bottomDrawerEnabled` / `bottomDrawerHeight` / `bottomDrawerAnimationMs`
 - `uiTheme`: `osu` or `in-falsus`
+- `inFalsusBackgroundIndex`: independent in-falsus wallpaper index
 - `userName` / `avatarPath` / `userTag`
 - `weatherLocation`: weather city, default `auto`
 - `gameCommand` (default `osu-lazer`)

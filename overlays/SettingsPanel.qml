@@ -602,8 +602,8 @@ FocusScope {
                                         anchors.fill: parent
                                         radius: Theme.corner(12)
                                         color: "#12ffffff"
-                                        border.width: Settings.backgroundIndex === wallCard.index ? 2 : 1
-                                        border.color: Settings.backgroundIndex === wallCard.index ? Theme.pink : "#2effffff"
+                                        border.width: Settings.activeBackgroundIndex === wallCard.index ? 2 : 1
+                                        border.color: Settings.activeBackgroundIndex === wallCard.index ? Theme.pink : "#2effffff"
                                         clip: true
                                         Image {
                                             anchors.fill: parent

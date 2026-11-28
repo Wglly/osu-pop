@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#03050b"/>
+      <stop offset="0.42" stop-color="#07101e"/>
+      <stop offset="1" stop-color="#160a1b"/>
+    </linearGradient>
+    <radialGradient id="teal">
+      <stop offset="0" stop-color="#43e8ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#43e8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="red">
+      <stop offset="0" stop-color="#ff3d62" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ff3d62" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hex" width="120" height="104" patternUnits="userSpaceOnUse">
+      <path d="M30 1 L90 1 L119 52 L90 103 L30 103 L1 52 Z" fill="none" stroke="#62dfff" stroke-opacity="0.11" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#hex)"/>
+  <rect width="1920" height="1080" fill="url(#teal)" transform="translate(-500 -260)"/>
+  <rect width="1920" height="1080" fill="url(#red)" transform="translate(600 220)"/>
+  <g opacity="0.55" fill="#62dfff">
+    <polygon points="0,860 240,700 480,860 240,1020" fill="none" stroke="#62dfff" stroke-width="1.2"/>
+    <polygon points="1450,220 1690,60 1920,220 1690,380" fill="none" stroke="#ff4d6d" stroke-width="1.2"/>
+    <polygon points="760,110 960,10 1160,110 960,210" fill="none" stroke="#62dfff" stroke-width="1"/>
+  </g>
+  <g opacity="0.35" stroke="#ffffff" stroke-width="1">
+    <path d="M0 180 H1920"/>
+    <path d="M0 890 H1920"/>
+    <path d="M120 0 L-200 1080"/>
+    <path d="M1520 0 L1920 720"/>
+  </g>
+  <g opacity="0.13" fill="#62dfff">
+    <polygon points="0,0 300,0 0,400"/>
+    <polygon points="1920,0 1500,0 1920,600"/>
+    <polygon points="0,1080 340,1080 0,650"/>
+  </g>
+  <g opacity="0.22" fill="#ff4d6d">
+    <rect x="0" y="504" width="1920" height="2"/>
+    <rect x="0" y="514" width="520" height="1"/>
+    <rect x="1180" y="508" width="740" height="1"/>
+  </g>
+  <g opacity="0.2" fill="#72f2ff">
+    <rect x="96" y="0" width="1" height="1080"/>
+    <rect x="1840" y="0" width="1" height="1080"/>
+    <rect x="960" y="0" width="1" height="1080"/>
+  </g>
+</svg>

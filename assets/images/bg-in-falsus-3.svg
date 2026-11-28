@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03080d"/><stop offset="0.6" stop-color="#071821"/><stop offset="1" stop-color="#0d0b1c"/>
+    </linearGradient>
+    <pattern id="hex" width="96" height="84" patternUnits="userSpaceOnUse">
+      <path d="M24 1 L72 1 L95 42 L72 83 L24 83 L1 42 Z" fill="none" stroke="#b8f7ff" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#hex)"/>
+  <g opacity="0.8" fill="none" stroke="#dffbff" stroke-width="1.2">
+    <polygon points="960,140 1210,285 1210,575 960,720 710,575 710,285"/>
+    <polygon points="960,240 1130,340 1130,540 960,640 790,540 790,340"/>
+    <polygon points="960,330 1060,390 1060,500 960,560 860,500 860,390"/>
+  </g>
+  <g opacity="0.45" stroke="#62e9ff" stroke-width="1">
+    <path d="M0 200 L1920 880"/><path d="M0 240 L1920 920"/>
+    <path d="M200 0 L1920 720"/><path d="M0 900 L1680 0"/>
+  </g>
+  <g opacity="0.45" fill="#72f2ff">
+    <rect x="0" y="538" width="420" height="2"/><rect x="1500" y="538" width="420" height="2"/>
+  </g>
+</svg>

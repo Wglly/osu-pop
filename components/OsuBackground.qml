@@ -16,19 +16,28 @@ Item {
     anchors.fill: parent
 
     Component.onCompleted: {
-        currentIndex = Settings.backgroundIndex;
+        currentIndex = Settings.activeBackgroundIndex;
         previousIndex = currentIndex;
     }
 
     Connections {
         target: Settings
         function onBackgroundIndexChanged() {
-            root.switchTo(Settings.backgroundIndex);
+            if (!Theme.inFalsus)
+                root.switchTo(Settings.activeBackgroundIndex);
+        }
+        function onInFalsusBackgroundIndexChanged() {
+            if (Theme.inFalsus)
+                root.switchTo(Settings.activeBackgroundIndex);
+        }
+        function onUiThemeChanged() {
+            root.switchTo(Settings.activeBackgroundIndex, true);
         }
     }
 
-    function switchTo(index) {
-        if (index === root.currentIndex) return;
+    function switchTo(index, force) {
+        if (!force && index === root.currentIndex) return;
+        if (index < 0 || index >= Theme.backgrounds.length) return;
         root.previousIndex = root.currentIndex;
         root.currentIndex = index;
         root.fade = 0;
@@ -227,15 +236,6 @@ Item {
                 NumberAnimation { from: -26; to: 0; duration: 12000 + index * 900; easing.type: Easing.InOutSine }
             }
         }
-    }
-    Image {
-        anchors.fill: parent
-        source: Theme.inFalsusBackground
-        fillMode: Image.PreserveAspectCrop
-        visible: Theme.inFalsus
-        cache: true
-        asynchronous: true
-        smooth: true
     }
 
 }

@@ -70,8 +70,8 @@ Item {
                     height: parent.height
                     radius: Theme.corner(12)
                     color: "#0fffffff"
-                    border.width: Settings.backgroundIndex === index ? 2 : 1
-                    border.color: Settings.backgroundIndex === index ? Theme.pink : "#22ffffff"
+                    border.width: Settings.activeBackgroundIndex === index ? 2 : 1
+                    border.color: Settings.activeBackgroundIndex === index ? Theme.pink : "#22ffffff"
                     clip: true
 
                     Image {
@@ -113,7 +113,7 @@ Item {
                         }
                     }
                     Rectangle {
-                        visible: Settings.backgroundIndex === index
+                        visible: Settings.activeBackgroundIndex === index
                         anchors.top: parent.top
                         anchors.right: parent.right
                         anchors.margins: 8

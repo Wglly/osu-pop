@@ -17,6 +17,7 @@ Singleton {
     property alias language: adapter.language
     property alias uiTheme: adapter.uiTheme
     property alias backgroundIndex: adapter.backgroundIndex
+    property alias inFalsusBackgroundIndex: adapter.inFalsusBackgroundIndex
     property alias backgroundRotation: adapter.backgroundRotation
     property alias backgroundDim: adapter.backgroundDim
     property alias triangles: adapter.triangles
@@ -70,13 +71,23 @@ Singleton {
         return "file://" + p;
     }
 
-    function switchBackground(index) {
+    readonly property int activeBackgroundIndex: Theme.inFalsus
+        ? inFalsusBackgroundIndex : backgroundIndex
+
+    function setActiveBackgroundIndex(index) {
         if (index < 0 || index >= Theme.backgrounds.length) return;
-        root.backgroundIndex = index;
+        if (Theme.inFalsus)
+            root.inFalsusBackgroundIndex = index;
+        else
+            root.backgroundIndex = index;
+    }
+
+    function switchBackground(index) {
+        setActiveBackgroundIndex(index);
     }
 
     function nextBackground() {
-        root.backgroundIndex = (root.backgroundIndex + 1) % Theme.backgrounds.length;
+        setActiveBackgroundIndex((activeBackgroundIndex + 1) % Theme.backgrounds.length);
     }
 
     function resetAppearance() {
@@ -109,6 +120,7 @@ Singleton {
         root.avatarPath = "";
         root.weatherLocation = "auto";
         root.backgroundIndex = 0;
+        root.inFalsusBackgroundIndex = 0;
         root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R";
         root.mediaStyle = "cover";
         root.mediaPanelHeight = 340;
@@ -201,6 +213,7 @@ Singleton {
             property string language: "zh_CN"
             property string uiTheme: "osu"
             property int backgroundIndex: 0
+            property int inFalsusBackgroundIndex: 0
             property bool backgroundRotation: true
             property real backgroundDim: 0.40
             property bool triangles: true

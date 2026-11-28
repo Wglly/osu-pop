@@ -94,8 +94,11 @@
 | ![English dashboard](screenshots/dashboard-en.png) | ![Dashboard news](screenshots/dashboard.png) |
 | **User avatar** | **Avatar settings** |
 | ![User avatar](screenshots/avatar.png) | ![Avatar settings](screenshots/avatar-settings.png) |
-| **in-falsus theme** | **in-falsus menu** |
-| ![in-falsus theme](screenshots/theme-in-falsus.png) | ![in-falsus menu](screenshots/theme-in-falsus-menu.png) |
+| **in-falsus wallpapers** | **in-falsus theme** |
+| ![in-falsus wallpapers](screenshots/theme-in-falsus-wallpapers.png) | ![in-falsus theme](screenshots/theme-in-falsus.png) |
+
+| **in-falsus menu** | **osu! theme** |
+| ![in-falsus menu](screenshots/theme-in-falsus-menu.png) | ![osu! theme](screenshots/theme-osu.png) |
 
 | **osu! theme** | **Vertical overview** |
 | ![osu! theme](screenshots/theme-osu.png) | ![Vertical overview](screenshots/desktop-overview-vertical.png) |
@@ -224,6 +227,7 @@ bind = SUPER SHIFT, F, exec, qs ipc -c osu-pop call osu dashboardTool files
 - `mediaStyle`：`cover`（专辑封面）或 `icon`（游戏工具栏音乐图标）
 - `use24h` / `showSeconds`
 - `uiTheme`：`osu` 或 `in-falsus`
+- `inFalsusBackgroundIndex`：in-falsus 独立壁纸索引
 - `userName` / `avatarPath` / `userTag`
 - `weatherLocation`：天气城市，默认 `auto`
 - `gameCommand`（默认 `osu-lazer`）

@@ -67,7 +67,7 @@ QtObject {
         return decodeURIComponent(s);
     }
 
-    readonly property var backgrounds: [
+    readonly property var osuBackgrounds: [
         {
             "src": assetUrl("images/bg-festival.jpg"),
             "name": "祭典之夜",
@@ -98,11 +98,43 @@ QtObject {
         }
     ]
 
+    readonly property var inFalsusBackgrounds: [
+        {
+            "src": assetUrl("images/bg-in-falsus-1.svg"),
+            "name": "伪证回廊",
+            "name_en": "False Testimony",
+            "sub": "FALSE TESTIMONY",
+            "tone": "#0b2730"
+        },
+        {
+            "src": assetUrl("images/bg-in-falsus-2.svg"),
+            "name": "断层信号",
+            "name_en": "Fault Signal",
+            "sub": "FAULT SIGNAL",
+            "tone": "#1c0d1e"
+        },
+        {
+            "src": assetUrl("images/bg-in-falsus-3.svg"),
+            "name": "零号边界",
+            "name_en": "Boundary Zero",
+            "sub": "BOUNDARY ZERO",
+            "tone": "#0a1724"
+        },
+        {
+            "src": assetUrl("images/bg-in-falsus-4.svg"),
+            "name": "血色残响",
+            "name_en": "Crimson Echo",
+            "sub": "CRIMSON ECHO",
+            "tone": "#230b16"
+        }
+    ]
+
+    readonly property var backgrounds: inFalsus ? inFalsusBackgrounds : osuBackgrounds
+
     readonly property var avatar: assetUrl("images/avatar.png")
     readonly property var avatarRound: assetUrl("images/avatar-round.png")
     readonly property var logo: inFalsus ? assetUrl("images/in-falsus-logo.svg") : assetUrl("images/osu-logo.png")
     readonly property var inFalsusLogo: assetUrl("images/in-falsus-logo.svg")
-    readonly property var inFalsusBackground: assetUrl("images/bg-in-falsus.svg")
     readonly property var star: assetUrl("images/star.png")
     readonly property var triangles: assetUrl("images/triangles.png")
     readonly property var archIcon: assetUrl("icons/arch.svg")

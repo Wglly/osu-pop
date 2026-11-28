@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070e"/><stop offset="0.5" stop-color="#0a1522"/><stop offset="1" stop-color="#190a12"/>
+    </linearGradient>
+    <pattern id="lines" width="84" height="84" patternUnits="userSpaceOnUse">
+      <path d="M0 0 L84 84 M84 0 L0 84" stroke="#59dfff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#lines)"/>
+  <g opacity="0.6">
+    <polygon points="0,0 520,0 780,420 260,700" fill="#0d3a43" opacity="0.55"/>
+    <polygon points="1920,120 1380,0 1040,380 1600,620" fill="#301025" opacity="0.55"/>
+    <polygon points="180,1080 700,660 1180,1080" fill="#0a2b42" opacity="0.5"/>
+  </g>
+  <g stroke-width="1.5" fill="none">
+    <path d="M0 360 H1920" stroke="#62e9ff" opacity="0.5"/>
+    <path d="M0 380 H1920" stroke="#ff4d6d" opacity="0.4"/>
+    <path d="M120 0 L800 1080" stroke="#ff4d6d" opacity="0.25"/>
+    <path d="M1540 0 L960 1080" stroke="#62e9ff" opacity="0.22"/>
+    <path d="M0 760 L680 460 L1260 820 L1920 480" stroke="#d7f8ff" opacity="0.28"/>
+  </g>
+  <g fill="#ffffff" opacity="0.2">
+    <rect x="0" y="102" width="640" height="2"/><rect x="0" y="108" width="340" height="1"/>
+    <rect x="1280" y="884" width="640" height="2"/><rect x="1540" y="890" width="380" height="1"/>
+  </g>
+</svg>
