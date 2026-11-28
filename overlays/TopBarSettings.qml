@@ -109,11 +109,25 @@ Item {
                         anchors.fill: parent
                         keys: ["topbar-widget"]
 
+                        property real lastDragY: 0
+
+                        onPositionChanged: lastDragY = drag.y
+                        onEntered: lastDragY = drag.y
+
                         onDropped: drop => {
                             if (!drag.source || drag.source.modelData === undefined)
                                 return;
+                            var y = Number(drag.y);
+                            if (!isFinite(y) || y <= 0)
+                                y = lastDragY;
+                            if (!isFinite(y) || y <= 0)
+                                y = Number(drop.y);
+                            if ((!isFinite(y) || y <= 0) && drag.source) {
+                                var center = drag.source.mapToItem(sectionBox, drag.source.width / 2, drag.source.height / 2);
+                                y = center.y;
+                            }
                             var count = TopBarLayout.sectionIds(sectionBox.section).length;
-                            var at = Math.floor((drop.y - 36) / 57);
+                            var at = Math.round((y - 36) / 57);
                             at = Math.max(0, Math.min(count, at));
                             TopBarLayout.moveTo(drag.source.modelData, sectionBox.section, at);
                         }
