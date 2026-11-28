@@ -224,7 +224,10 @@ Item {
                                 MouseArea {
                                     id: chipMouse
                                     anchors.fill: parent
-                                    anchors.rightMargin: 62
+                                    anchors.rightMargin: 58
+                                    z: 2
+                                    preventStealing: true
+                                    acceptedButtons: Qt.LeftButton
                                     cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
                                     onPressed: root.beginDrag(chip.modelData, chipMouse)
                                     onPositionChanged: {
