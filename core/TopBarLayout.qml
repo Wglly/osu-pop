@@ -25,7 +25,46 @@ Singleton {
         { "id": "profile",    "name": "用户",       "icon": "account_circle", "defaultSection": "R" }
     ]
 
-    readonly property var parsed: parse(Settings.topbarLayout)
+    readonly property var parsedAll: parse(Settings.topbarLayout)
+    readonly property var disabledIds: splitDisabled(Settings.topbarDisabled)
+
+    readonly property var parsed: {
+        var out = { "L": [], "C": [], "R": [] };
+        var all = parsedAll;
+        for (var sec in out) {
+            for (var i = 0; i < all[sec].length; ++i) {
+                var id = all[sec][i];
+                if (disabledIds.indexOf(id) < 0)
+                    out[sec].push(id);
+            }
+        }
+        return out;
+    }
+
+    function splitDisabled(raw) {
+        var out = [];
+        var parts = String(raw || "").split(",");
+        for (var i = 0; i < parts.length; ++i) {
+            var id = parts[i].trim();
+            if (id && out.indexOf(id) < 0 && defFor(id))
+                out.push(id);
+        }
+        return out;
+    }
+
+    function isEnabled(id) {
+        return disabledIds.indexOf(id) < 0;
+    }
+
+    function setEnabled(id, enabled) {
+        var list = disabledIds.slice();
+        var idx = list.indexOf(id);
+        if (enabled && idx >= 0)
+            list.splice(idx, 1);
+        else if (!enabled && idx < 0)
+            list.push(id);
+        Settings.topbarDisabled = list.join(",");
+    }
 
     function defFor(id) {
         for (var i = 0; i < widgets.length; ++i) {
@@ -41,11 +80,11 @@ Singleton {
     }
 
     function sectionIds(sec) {
-        return parsed[sec] || [];
+        return parsedAll[sec] || [];
     }
 
     function sectionOf(id) {
-        var p = parsed;
+        var p = parsedAll;
         if (p.L.indexOf(id) >= 0) return "L";
         if (p.C.indexOf(id) >= 0) return "C";
         if (p.R.indexOf(id) >= 0) return "R";
@@ -85,7 +124,7 @@ Singleton {
 
     function setSection(id, target) {
         if (target !== "L" && target !== "C" && target !== "R") return;
-        var p = parse(Settings.topbarLayout);
+        var p = parsedAll;
         var lists = { "L": p.L.slice(), "C": p.C.slice(), "R": p.R.slice() };
         for (var k in lists) {
             var idx = lists[k].indexOf(id);
@@ -96,7 +135,7 @@ Singleton {
     }
 
     function move(id, delta) {
-        var p = parse(Settings.topbarLayout);
+        var p = parsedAll;
         var lists = { "L": p.L.slice(), "C": p.C.slice(), "R": p.R.slice() };
         for (var k in lists) {
             var idx = lists[k].indexOf(id);
@@ -111,7 +150,31 @@ Singleton {
         }
     }
 
+    function moveTo(id, target, index) {
+        if (target !== "L" && target !== "C" && target !== "R") return;
+        var p = parsedAll;
+        var lists = { "L": p.L.slice(), "C": p.C.slice(), "R": p.R.slice() };
+        var fromSec = null, fromIndex = -1;
+        for (var k in lists) {
+            var idx = lists[k].indexOf(id);
+            if (idx >= 0) {
+                fromSec = k;
+                fromIndex = idx;
+                lists[k].splice(idx, 1);
+                break;
+            }
+        }
+        if (fromSec === null) return;
+        var dest = lists[target];
+        var at = Math.max(0, Math.min(dest.length, Number(index) || 0));
+        if (fromSec === target && fromIndex < at)
+            at = Math.max(0, at - 1);
+        dest.splice(at, 0, id);
+        Settings.topbarLayout = serialize(lists.L, lists.C, lists.R);
+    }
+
     function reset() {
         Settings.topbarLayout = defaultLayout;
+        Settings.topbarDisabled = "";
     }
 }

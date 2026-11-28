@@ -161,6 +161,8 @@ Singleton {
         "桌面组件": "Desktop widgets",
         "中间栏设置": "Center bar",
         "底部展开栏": "Bottom dashboard",
+        "拖动任意组件到左、中、右区域即可更换位置；开关控制组件是否显示。修改会立即保存并生效。": "Drag any widget into the left, center or right area to reposition it; toggles control visibility. Changes save and apply immediately.",
+        "拖动排序 · 开关控制显示": "Drag to reorder · toggles control visibility",
         "顶栏高度": "Top bar height",
         "调整顶栏占用高度与窗口预留区域。": "Adjust the top bar height and the reserved window area.",
         "顶栏缩放": "Top bar scale",

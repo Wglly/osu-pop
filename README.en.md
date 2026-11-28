@@ -176,6 +176,7 @@ Common options:
 - `showDock` / `showNowPlaying` / `showTips`
 - `topbarHeight`: top bar height
 - `topbarScale`: top bar content scale
+- `topbarDisabled`: comma-separated hidden top bar widget IDs
 - `topbarLayout`: e.g. `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R`
 - `centerBarEnabled` / `centerBarScale` / `centerBarShear`
 - `showCenterSettings` / `showCenterGame` / `showCenterFiles` / `showCenterTerminal` / `showCenterCollapse`
