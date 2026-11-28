@@ -205,5 +205,5 @@ install.sh                 Registers ~/.config/quickshell/osu-pop
 - Wi-Fi uses `nmcli`, Bluetooth uses `bluetoothctl`, lyrics use LRCLIB/curl.
 - The bottom dashboard is hidden while an application is focused.
 - Weather uses `wttr.in` and requires network access; location data is approximate.
-- Tested on both **niri** and **Hyprland 0.57.2**. On Hyprland the active window is read via `hyprctl activewindow`, so a stale `focusHistoryID` from another workspace no longer hides the center bar on an empty workspace.
+- Tested on both **niri** and **Hyprland 0.57.2**. The center menu is a desktop-layer component: it sits on the wallpaper, is naturally covered by application windows, and never steals input from them.
 - The Quickshell build may warn about a Qt 6.12.0 / 6.12.1 minor mismatch; this does not affect operation.

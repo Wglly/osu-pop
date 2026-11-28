@@ -50,36 +50,17 @@ ShellRoot {
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
             OsuBackground { anchors.fill: parent }
+
+            // The center bar is a desktop component, not a shell overlay:
+            // it lives on the wallpaper layer and is naturally covered by
+            // application windows without stealing input from them.
+            MainMenu {
+                id: mainMenu
+                anchors.fill: parent
+            }
+
             MenuTip { }
 
-        }
-    }
-
-    // The menu lives on the top layer so it can receive pointer input even
-    // though the wallpaper sits on the bottom layer. It is only mapped while
-    // the focused workspace is empty, which keeps the desktop menu out of the
-    // way of normal windows.
-    PanelWindow {
-        id: menuWindow
-        visible: UIState.menuVisible && Settings.centerBarEnabled && Compositor.centerBarAvailable
-        screen: shell.targetScreen
-        anchors { top: true; left: true; right: true; bottom: true }
-        color: "transparent"
-        exclusiveZone: -1
-        WlrLayershell.layer: WlrLayer.Top
-        WlrLayershell.namespace: "osu-pop-menu"
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-
-        mask: Region {
-            x: 0
-            y: Theme.barHeight
-            width: menuWindow.width
-            height: Math.max(0, menuWindow.height - Theme.barHeight - 104)
-        }
-
-        MainMenu {
-            id: mainMenu
-            anchors.fill: parent
         }
     }
 

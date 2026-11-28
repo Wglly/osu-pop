@@ -36,6 +36,7 @@
 - **歌词媒体识别**：读取 MPRIS 播放软件身份与媒体文件 URL；优先匹配同目录/同名 `.lrc`、媒体软件子目录，再匹配标题/艺术家，最后使用带专辑与时长的 LRCLIB；媒体面板显示播放软件与文件名。
 - **音频可视化**：中间栏的 osu! 标志随系统音频能量缩放、上下跳动，周围射线按频谱实时伸缩和摆动；可在设置 → 中间栏关闭并调整灵敏度（50%–250%）。
 - **顶栏布局编辑**：设置 → 顶栏，可把每个组件移到左/中/右并调整顺序，立即生效并持久化。
+- **桌面层中间栏**：中心 osu! 标志与主菜单运行在壁纸层，不再作为全屏 top-layer overlay；应用窗口覆盖/切回时不会丢失或阻挡窗口操作。
 - **应用避让**：顶栏通过 layer-shell exclusive zone 预留高度，niri / Hyprland 下的平铺窗口会自动从顶栏下方开始。
 - **中间栏编辑**：设置 → 中间栏，可调整中间栏大小、按钮斜边角度，以及总开关和五个按钮的独立开关。
 - **底部仪表盘**：底部「展开仪表盘」栏以向上卷出的方式展开为大型面板，包含内置文件管理器、终端、壁纸管理器和仪表盘；只在没有窗口的桌面显示，不会盖在应用窗口上。设置 → 底部栏可调整开关、高度和动画时长。
@@ -86,6 +87,9 @@
 | ![English dashboard](screenshots/dashboard-en.png) | ![Dashboard news](screenshots/dashboard.png) |
 | **User avatar** | **Avatar settings** |
 | ![User avatar](screenshots/avatar.png) | ![Avatar settings](screenshots/avatar-settings.png) |
+| **Desktop center bar** | **Media + lyrics identification** |
+| ![Desktop center bar](screenshots/desktop-centerbar.png) | ![Media identification](screenshots/media-app-file.png) |
+
 | **Weather panel** | **Weather card** |
 | ![Weather panel](screenshots/weather.png) | ![Weather card](screenshots/dashboard.png) |
 | **Audio visualizer** | **Media + lyrics identification** |
@@ -234,7 +238,7 @@ install.sh                 注册为 ~/.config/quickshell/osu-pop
 
 ## 已知限制
 
-- 主菜单是桌面层的一部分，只在空工作区显示；窗口打开时会隐藏。
+- 中间栏现在是桌面层组件：固定在壁纸上，应用窗口会自然覆盖它，不会抢占窗口输入；窗口关闭后无需重新映射即可重新可见。
 - 没有实现 osu! 谱面数据库/Song Select；主菜单的 osu! 按钮直接启动本机 `osu-lazer`。
 - 仪表盘新闻是**本地资讯摘要**，不是实时抓取；可在 `core/NewsFeed.qml` 的 `items` 中更新。
 - MPRIS 音量取决于播放器是否支持 `volume`；不支持时使用外壳自己的音乐音量记忆。
