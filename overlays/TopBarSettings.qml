@@ -10,44 +10,10 @@ Item {
     implicitHeight: settingsColumn.implicitHeight
 
 
+    property bool dragActive: false
     property string draggingId: ""
     property string draggingName: ""
     property string draggingIcon: ""
-    property real lastGlobalX: 0
-    property real lastGlobalY: 0
-
-    function beginDrag(id, mouse) {
-        var def = TopBarLayout.defFor(id);
-        root.draggingId = id;
-        root.draggingName = def ? I18n.t(def.name) : id;
-        root.draggingIcon = def ? def.icon : "drag_indicator";
-        dragGhost.visible = true;
-        updateDrag(mouse);
-    }
-
-    function updateDrag(mouse) {
-        if (!dragGhost.visible) return;
-        var pt = mouse.mapToItem(root, mouse.x, mouse.y);
-        root.lastGlobalX = pt.x;
-        root.lastGlobalY = pt.y;
-        dragGhost.x = Math.max(0, Math.min(root.width - dragGhost.width, pt.x - dragGhost.width / 2));
-        dragGhost.y = Math.max(0, Math.min(root.height - dragGhost.height, pt.y - dragGhost.height / 2));
-    }
-
-    function finishDrag() {
-        if (!root.draggingId) return;
-        var pt = root.mapToItem(board, root.lastGlobalX, root.lastGlobalY);
-        if (pt.x >= 0 && pt.y >= 0 && pt.x <= board.width && pt.y <= board.height) {
-            var slot = Math.max(0, Math.min(2, Math.floor(pt.x / (board.width / 3))));
-            var target = ["L", "C", "R"][slot];
-            var count = TopBarLayout.sectionIds(target).length;
-            var at = Math.round((pt.y - 36) / 57);
-            at = Math.max(0, Math.min(count, at));
-            TopBarLayout.moveTo(root.draggingId, target, at);
-        }
-        root.draggingId = "";
-        dragGhost.visible = false;
-    }
 
     Column {
         id: settingsColumn
@@ -145,6 +111,30 @@ Item {
                     border.width: 1
                     border.color: "#1effffff"
 
+                    DropArea {
+                        anchors.fill: parent
+                        keys: ["topbar-widget"]
+
+                        property real lastDragY: 0
+                        onPositionChanged: lastDragY = drag.y
+                        onEntered: lastDragY = drag.y
+
+                        onDropped: drop => {
+                            var source = drag.source;
+                            if (!source || !source.widgetId)
+                                return;
+                            var y = Number(drag.y);
+                            if (!isFinite(y) || y <= 0)
+                                y = lastDragY;
+                            if (!isFinite(y) || y <= 0)
+                                y = Number(drop.y);
+                            var count = TopBarLayout.sectionIds(sectionBox.section).length;
+                            var at = Math.round((y - 36) / 57);
+                            at = Math.max(0, Math.min(count, at));
+                            TopBarLayout.moveTo(source.widgetId, sectionBox.section, at);
+                        }
+                    }
+
                     Text {
                         anchors.top: parent.top
                         anchors.left: parent.left
@@ -234,20 +224,26 @@ Item {
                                     z: 2
                                     preventStealing: true
                                     acceptedButtons: Qt.LeftButton
-                                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-                                    onPressed: mouse => {
-                                        mouse.accepted = true;
-                                        root.beginDrag(chip.modelData, chipMouse);
+                                    drag.target: dragProxy
+                                    drag.axis: Drag.XAndYAxis
+                                    cursorShape: drag.active ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+
+                                    onPressed: {
+                                        var p = chipMouse.mapToItem(root, chipMouse.mouseX, chipMouse.mouseY);
+                                        dragProxy.x = p.x - dragProxy.width / 2;
+                                        dragProxy.y = p.y - dragProxy.height / 2;
+                                        var def = TopBarLayout.defFor(chip.modelData);
+                                        root.draggingId = chip.modelData;
+                                        root.draggingName = def ? I18n.t(def.name) : chip.modelData;
+                                        root.draggingIcon = def ? def.icon : "drag_indicator";
+                                        dragProxy.widgetId = chip.modelData;
                                     }
                                     onPositionChanged: {
-                                        if (pressed)
-                                            root.updateDrag(chipMouse);
+                                        if (drag.active)
+                                            root.dragActive = true;
                                     }
-                                    onReleased: root.finishDrag()
-                                    onCanceled: {
-                                        root.draggingId = "";
-                                        dragGhost.visible = false;
-                                    }
+                                    onReleased: root.dragActive = false
+                                    onCanceled: root.dragActive = false
                                 }
                             }
                         }
@@ -276,8 +272,8 @@ Item {
 
 
     Rectangle {
-        id: dragGhost
-        visible: false
+        id: dragProxy
+        visible: root.dragActive
         z: 100
         width: 220
         height: 50
@@ -286,6 +282,13 @@ Item {
         border.width: 1
         border.color: Theme.pink
         opacity: 0.96
+
+        property string widgetId: ""
+
+        Drag.active: root.dragActive
+        Drag.source: dragProxy
+        Drag.keys: ["topbar-widget"]
+        Drag.hotSpot: Qt.point(width / 2, height / 2)
 
         IconBadge {
             anchors.left: parent.left
