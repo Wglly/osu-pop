@@ -5,7 +5,7 @@ import "../core"
 Item {
     id: root
 
-    property bool active: UIState.menuVisible && Settings.centerBarEnabled
+    property bool active: Settings.centerBarEnabled
 
     anchors.fill: parent
     visible: active

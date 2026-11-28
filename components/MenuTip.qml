@@ -9,7 +9,7 @@ Item {
     anchors.bottomMargin: 118
     width: tipRow.implicitWidth + 34
     height: 36
-    opacity: (UIState.menuVisible && Settings.centerBarEnabled && Settings.showTips && Compositor.centerBarAvailable) ? 1 : 0
+    opacity: (Settings.centerBarEnabled && Settings.showTips && Compositor.centerBarAvailable) ? 1 : 0
     visible: opacity > 0.01
     Behavior on opacity { NumberAnimation { duration: 260 } }
 
