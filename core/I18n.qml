@@ -171,6 +171,8 @@ Singleton {
         "左下角的应用程序快捷栏。": "Application quick bar at the bottom left.",
         "显示正在播放": "Show now playing",
         "顶栏的 MPRIS 媒体控制组件。": "MPRIS media controls in the top bar.",
+        "媒体面板高度": "Media panel height",
+        "点击顶栏媒体后展开的详情面板高度。": "Height of the media details panel opened from the top bar.",
         "媒体组件样式": "Media widget style",
         "封面版显示标题与进度；图标版更接近游戏工具栏。": "Cover shows title and progress; icon is closer to the game toolbar.",
         "显示操作提示": "Show tips",

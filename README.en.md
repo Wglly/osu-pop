@@ -34,6 +34,7 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
   - Only shown on an empty workspace; auto-collapses when an app is focused
   - Settings → Bottom bar controls enable, height and animation duration
 - **Top bar**: media (cover / music-icon style), clock, workspaces, system, Wi-Fi, Bluetooth, CPU/RAM, brightness, notifications and user.
+- **Media panel height**: adjust the details panel from `300–480px` in Settings → Desktop; default `340px`, with the cover scaling to fit.
 - **Media-aware lyrics**: reads the MPRIS player identity and media file URL, prefers a sidecar/same-name `.lrc`, then app-specific directories and title/artist matches, and finally LRCLIB with album and duration; the media panel shows the player and file name.
 - **Audio visualizer**: the center osu! logo scales and bounces with system audio, while its rays stretch and sway with the spectrum; toggle it and adjust its sensitivity (50%–250%) in Settings → Center bar.
 - **Top-bar layout editor**: move each widget left/center/right and reorder it.

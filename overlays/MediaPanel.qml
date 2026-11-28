@@ -21,7 +21,7 @@ FocusScope {
               UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width / 2 - width / 2))
         y: Theme.barHeight + 8
         width: 640
-        height: 390
+        height: Math.min(480, Math.max(300, Settings.mediaPanelHeight))
         radius: Theme.corner(26)
         opacity: root.visible ? 1 : 0
         transform: Translate {
@@ -62,8 +62,9 @@ FocusScope {
             anchors.left: parent.left
             anchors.leftMargin: 22
             anchors.verticalCenter: parent.verticalCenter
-            width: 210
-            height: 210
+            readonly property real coverSize: Math.max(130, Math.min(210, panel.height - 160))
+            width: coverSize
+            height: coverSize
             source: MprisController.artUrl
             fillMode: Image.PreserveAspectCrop
             asynchronous: true

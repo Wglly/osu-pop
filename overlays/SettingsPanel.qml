@@ -705,6 +705,32 @@ FocusScope {
 
                         SettingRow {
                             width: parent.width
+                            icon: "height"
+                            title: I18n.t("媒体面板高度")
+                            description: I18n.t("点击顶栏媒体后展开的详情面板高度。")
+                            Row {
+                                spacing: 12
+                                OsuSlider {
+                                    width: 250
+                                    value: Settings.mediaPanelHeight
+                                    from: 300
+                                    to: 480
+                                    onMoved: value => Settings.mediaPanelHeight = value
+                                }
+                                Text {
+                                    width: 46
+                                    text: Math.round(Settings.mediaPanelHeight) + "px"
+                                    color: Theme.textSoft
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 11
+                                    font.weight: Font.Bold
+                                    horizontalAlignment: Text.AlignRight
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
                             icon: "tips_and_updates"
                             title: I18n.t("显示操作提示")
                             description: I18n.t("主菜单底部的轮播操作提示。")

@@ -39,6 +39,7 @@ Singleton {
     property alias accentPulse: adapter.accentPulse
     property alias topbarLayout: adapter.topbarLayout
     property alias mediaStyle: adapter.mediaStyle
+    property alias mediaPanelHeight: adapter.mediaPanelHeight
     property alias centerBarEnabled: adapter.centerBarEnabled
     property alias centerBarScale: adapter.centerBarScale
     property alias centerBarShear: adapter.centerBarShear
@@ -102,6 +103,7 @@ Singleton {
         root.backgroundIndex = 0;
         root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R";
         root.mediaStyle = "cover";
+        root.mediaPanelHeight = 340;
         root.centerBarEnabled = true;
         root.centerBarScale = 1.0;
         root.centerBarShear = 18;
@@ -199,6 +201,7 @@ Singleton {
             property real audioSensitivity: 1.35
             property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R"
             property string mediaStyle: "cover"
+            property real mediaPanelHeight: 340
             property bool centerBarEnabled: true
             property real centerBarScale: 1.0
             property real centerBarShear: 18
