@@ -579,15 +579,53 @@ FocusScope {
                         spacing: 14
                         visible: UIState.settingsSection === 2
 
-                        SettingRow {
+                        Column {
                             width: parent.width
-                            icon: "folder_open"
-                            title: I18n.t("壁纸目录")
-                            description: I18n.t("填写包含图片的文件夹；自动识别 PNG / JPG / WEBP / GIF 等图片。")
+                            spacing: 10
+
                             Row {
+                                width: parent.width
+                                spacing: 12
+
+                                IconBadge {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    size: 38
+                                    iconSize: 20
+                                    icon: "folder_open"
+                                    borderColor: Theme.line
+                                    fillColor: "#08ffffff"
+                                }
+
+                                Column {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: parent.width - 50
+                                    spacing: 3
+
+                                    Text {
+                                        text: I18n.t("壁纸目录")
+                                        color: Theme.text
+                                        font.family: Theme.fontDisplay
+                                        font.pixelSize: 16
+                                        font.weight: Font.Bold
+                                    }
+
+                                    Text {
+                                        width: parent.width
+                                        text: I18n.t("填写包含图片的文件夹；自动识别 PNG / JPG / WEBP / GIF 等图片。")
+                                        color: Theme.textMuted
+                                        font.family: Theme.fontBody
+                                        font.pixelSize: 12
+                                        wrapMode: Text.WordWrap
+                                    }
+                                }
+                            }
+
+                            Row {
+                                width: parent.width
                                 spacing: 6
+
                                 Rectangle {
-                                    width: 250
+                                    width: Math.min(420, Math.max(180, parent.width - 150))
                                     height: 34
                                     radius: Theme.corner(10)
                                     color: "#1fffffff"
