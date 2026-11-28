@@ -6,7 +6,7 @@ import "../core"
 Item {
     id: root
 
-    implicitHeight: 148
+    implicitHeight: 210
     clip: false
 
     readonly property var workspaces: {
@@ -31,6 +31,17 @@ Item {
 
     function workspaceToken(ws) {
         return Compositor.isNiri ? String(ws.idx) : String(ws.id);
+    }
+
+    function cardAt(px, py) {
+        for (var i = 0; i < cardRow.children.length; ++i) {
+            var card = cardRow.children[i];
+            if (!card || card.modelData === undefined) continue;
+            if (px >= card.x && px <= card.x + card.width
+                    && py >= card.y && py <= card.y + card.height)
+                return card;
+        }
+        return null;
     }
 
     Item {
@@ -64,7 +75,7 @@ Item {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.topMargin: 24
-        height: 118
+        height: 178
         spacing: 8
 
         Repeater {
@@ -81,26 +92,10 @@ Item {
                 border.width: active ? 1 : 0
                 border.color: "#66ff66aa"
 
-                DropArea {
+                MouseArea {
                     anchors.fill: parent
-                    keys: ["text/plain"]
-
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: wsCard.radius
-                        color: "#20ff66aa"
-                        visible: parent.containsDrag
-                        border.width: 1
-                        border.color: "#aaff66aa"
-                    }
-
-                    onDropped: function(drop) {
-                        drop.accept(Qt.CopyAction);
-                        if (drop.text.length > 0) {
-                            Compositor.moveWindowToWorkspace(drop.text, wsCard.modelData.id);
-                            UIState.showToast(I18n.t("窗口已移动"), I18n.t("已移动到桌面 ") + (wsCard.modelData.idx || wsCard.modelData.id), "swap_horiz");
-                        }
-                    }
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Compositor.switchWorkspace(root.workspaceToken(wsCard.modelData))
                 }
 
                 Column {
@@ -142,15 +137,10 @@ Item {
                                     id: winPreview
                                     required property var modelData
                                     readonly property var captureSource: DesktopWindows.sourceFor(modelData)
-                                    width: Math.min(180, (wsCard.width - 26) / Math.max(1, Math.min(3, wsCard.wins.length)))
-                                    height: 84
+                                    width: Math.min(260, (wsCard.width - 26) / Math.max(1, Math.min(3, wsCard.wins.length)))
+                                    height: 140
 
-                                    Drag.active: dragMouse.drag.active
-                                    Drag.dragType: Drag.Internal
-                                    Drag.mimeData: { "text/plain": String(modelData.id) }
-                                    Drag.hotSpot.x: dragMouse.mouseX
-                                    Drag.hotSpot.y: dragMouse.mouseY
-                                    Drag.source: winPreview
+                                    property bool dragged: false
 
                                     Rectangle {
                                         anchors.fill: parent
@@ -200,14 +190,27 @@ Item {
                                         id: dragMouse
                                         anchors.fill: parent
                                         hoverEnabled: true
+                                        z: 2
                                         cursorShape: dragMouse.drag.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
                                         drag.target: winPreview
                                         drag.axis: Drag.XAndYAxis
+                                        onPressed: winPreview.dragged = false
+                                        onPositionChanged: {
+                                            if (dragMouse.drag.active)
+                                                winPreview.dragged = true;
+                                        }
                                         onClicked: {
-                                            if (Compositor.focusWindow(modelData.id))
+                                            if (!winPreview.dragged && Compositor.focusWindow(winPreview.modelData.id))
                                                 UIState.showToast(winPreview.modelData.appId, I18n.t("已切换到窗口"), "window");
+                                            winPreview.dragged = false;
                                         }
                                         onReleased: {
+                                            if (winPreview.dragged) {
+                                                var pt = dragMouse.mapToItem(cardRow, dragMouse.mouseX, dragMouse.mouseY);
+                                                var target = root.cardAt(pt.x, pt.y);
+                                                if (target && target.modelData)
+                                                    Compositor.moveWindowToWorkspace(winPreview.modelData.id, target.modelData.id);
+                                            }
                                             winPreview.x = 0;
                                             winPreview.y = 0;
                                         }

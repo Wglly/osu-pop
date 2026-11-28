@@ -149,7 +149,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        height: Math.min(Math.max(760, Settings.bottomDrawerHeight), root.height - Theme.barHeight - 20)
+        height: Math.min(Math.max(780, Settings.bottomDrawerHeight), root.height - Theme.barHeight - 20)
         color: "transparent"
         clip: true
         opacity: root.open ? 1 : 0
@@ -263,7 +263,7 @@ Item {
             anchors.right: parent.right
             anchors.leftMargin: 24
             anchors.rightMargin: 24
-            height: 148
+            height: 210
         }
 
         // ------------------------------------------------------------ tool tabs

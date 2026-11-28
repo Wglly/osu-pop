@@ -1105,7 +1105,7 @@ FocusScope {
                                 OsuSlider {
                                     width: 250
                                     value: Settings.bottomDrawerHeight
-                                    from: 760
+                                    from: 780
                                     to: 900
                                     onMoved: value => Settings.bottomDrawerHeight = Math.round(value)
                                 }
