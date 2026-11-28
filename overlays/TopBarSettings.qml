@@ -12,8 +12,22 @@ Item {
     property string draggingId: ""
     property string draggingName: ""
     property string draggingIcon: ""
+    property real lastGlobalX: 0
+    property real lastGlobalY: 0
+
+    function setScrollLocked(locked) {
+        var p = root.parent;
+        while (p) {
+            if (p.flickableDirection !== undefined) {
+                p.interactive = !locked;
+                return;
+            }
+            p = p.parent;
+        }
+    }
 
     function beginDrag(id, mouse) {
+        setScrollLocked(true);
         var def = TopBarLayout.defFor(id);
         root.draggingId = id;
         root.draggingName = def ? I18n.t(def.name) : id;
@@ -25,13 +39,15 @@ Item {
     function updateDrag(mouse) {
         if (!dragGhost.visible) return;
         var pt = mouse.mapToItem(root, mouse.x, mouse.y);
+        root.lastGlobalX = pt.x;
+        root.lastGlobalY = pt.y;
         dragGhost.x = Math.max(0, Math.min(root.width - dragGhost.width, pt.x - dragGhost.width / 2));
         dragGhost.y = Math.max(0, Math.min(root.height - dragGhost.height, pt.y - dragGhost.height / 2));
     }
 
     function finishDrag(mouse) {
         if (!root.draggingId) return;
-        var pt = mouse.mapToItem(board, mouse.x, mouse.y);
+        var pt = root.mapToItem(board, root.lastGlobalX, root.lastGlobalY);
         if (pt.x >= 0 && pt.y >= 0 && pt.x <= board.width && pt.y <= board.height) {
             var slot = Math.max(0, Math.min(2, Math.floor(pt.x / (board.width / 3))));
             var target = ["L", "C", "R"][slot];
@@ -42,6 +58,7 @@ Item {
         }
         root.draggingId = "";
         dragGhost.visible = false;
+        setScrollLocked(false);
     }
 
     Column {
@@ -229,7 +246,10 @@ Item {
                                     preventStealing: true
                                     acceptedButtons: Qt.LeftButton
                                     cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-                                    onPressed: root.beginDrag(chip.modelData, chipMouse)
+                                    onPressed: mouse => {
+                                        mouse.accepted = true;
+                                        root.beginDrag(chip.modelData, chipMouse);
+                                    }
                                     onPositionChanged: {
                                         if (pressed)
                                             root.updateDrag(chipMouse);
@@ -238,6 +258,31 @@ Item {
                                     onCanceled: {
                                         root.draggingId = "";
                                         dragGhost.visible = false;
+                                        root.setScrollLocked(false);
+                                    }
+                                }
+
+                                MouseArea {
+                                    id: handleMouse
+                                    anchors.fill: handle
+                                    anchors.margins: -6
+                                    z: 3
+                                    preventStealing: true
+                                    acceptedButtons: Qt.LeftButton
+                                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                                    onPressed: mouse => {
+                                        mouse.accepted = true;
+                                        root.beginDrag(chip.modelData, handleMouse);
+                                    }
+                                    onPositionChanged: {
+                                        if (pressed)
+                                            root.updateDrag(handleMouse);
+                                    }
+                                    onReleased: root.finishDrag(handleMouse)
+                                    onCanceled: {
+                                        root.draggingId = "";
+                                        dragGhost.visible = false;
+                                        root.setScrollLocked(false);
                                     }
                                 }
                             }
