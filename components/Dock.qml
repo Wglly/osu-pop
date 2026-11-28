@@ -19,15 +19,43 @@ Item {
         for (var i = 0; i < tokens.length; ++i) {
             var token = tokens[i].trim();
             if (token.length === 0) continue;
-            var entry = DesktopEntries.heuristicLookup(token);
+            var entry = root.findEntry(token);
             out.push({
                 "match": token,
-                "fallback": token,
+                "fallback": root.fallbackCommand(token),
                 "icon": root.simplifiedIcon(token),
                 "label": entry ? entry.name : token
             });
         }
         return out;
+    }
+
+    function findEntry(token) {
+        if (!token) return null;
+        var direct = DesktopEntries.heuristicLookup(token);
+        if (direct) return direct;
+        var apps = DesktopEntries.applications.values;
+        var needle = String(token).toLowerCase();
+        for (var i = 0; i < apps.length; ++i) {
+            var e = apps[i];
+            if (!e) continue;
+            if (String(e.id).toLowerCase() === needle
+                    || String(e.name).toLowerCase() === needle
+                    || String(e.startupClass).toLowerCase() === needle)
+                return e;
+        }
+        return null;
+    }
+
+    function fallbackCommand(token) {
+        var s = String(token || "").toLowerCase();
+        if (s.indexOf("nautilus") >= 0 || s.indexOf("file") >= 0) return "nautilus";
+        if (s.indexOf("alacritty") >= 0 || s.indexOf("terminal") >= 0 || s.indexOf("foot") >= 0) return "alacritty";
+        if (s.indexOf("brave") >= 0) return "brave-origin";
+        if (s.indexOf("code") >= 0 || s.indexOf("editor") >= 0) return "code";
+        if (s.indexOf("osu") >= 0) return "osu-lazer";
+        if (s.indexOf("folia") >= 0) return "folia-major";
+        return token;
     }
 
     function simplifiedIcon(token) {
@@ -132,7 +160,7 @@ Item {
                     id: appDelegate
                     required property var modelData
 
-                    readonly property var entry: DesktopEntries.heuristicLookup(modelData.match)
+                    readonly property var entry: root.findEntry(modelData.match)
                     readonly property string appId: entry ? (entry.startupClass || entry.id || modelData.match) : modelData.match
                     readonly property bool running: Compositor.isAppRunning(appId)
                     readonly property bool hovered: appMouse.containsMouse
@@ -193,11 +221,19 @@ Item {
                                 UIState.showToast(appDelegate.entry.name, I18n.t("已切换至运行中的窗口"), "window");
                                 return;
                             }
-                            if (appDelegate.entry) {
+                            var fallback = String(appDelegate.modelData.fallback || "");
+                            var token = String(appDelegate.modelData.match || "");
+                            if (fallback.length > 0 && fallback !== token) {
+                                // Pinned entries can resolve to a DesktopEntry whose
+                                // execute() is unreliable under some environments.
+                                // Known pins get their stable binary command.
+                                Quickshell.execDetached([fallback]);
+                                UIState.showToast(appDelegate.modelData.label, I18n.t("正在启动…"), "rocket_launch");
+                            } else if (appDelegate.entry) {
                                 appDelegate.entry.execute();
                                 UIState.showToast(appDelegate.entry.name, I18n.t("正在启动…"), "rocket_launch");
                             } else {
-                                Quickshell.execDetached([appDelegate.modelData.fallback]);
+                                Quickshell.execDetached([fallback]);
                             }
                         }
                     }

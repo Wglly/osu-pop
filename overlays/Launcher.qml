@@ -44,7 +44,7 @@ FocusScope {
         if (!entry) return;
         Sound.select();
         if (pinMode) {
-            var token = entry.name || entry.id;
+            var token = entry.id || entry.name;
             var tokens = String(Settings.dockPinned || "").split(",");
             var list = [];
             for (var i = 0; i < tokens.length; ++i) {
