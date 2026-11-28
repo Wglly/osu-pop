@@ -11,6 +11,7 @@ Item {
 
 
     property bool dragActive: false
+    property bool dragReleased: false
     property string draggingId: ""
     property string draggingName: ""
     property string draggingIcon: ""
@@ -224,17 +225,23 @@ Item {
                                         root.draggingId = chip.modelData;
                                         root.draggingName = def ? I18n.t(def.name) : chip.modelData;
                                         root.draggingIcon = def ? def.icon : "drag_indicator";
+                                        root.dragReleased = false;
                                     }
                                     onPositionChanged: {
-                                        if (drag.active)
+                                        if (drag.active && !root.dragReleased)
                                             root.dragActive = true;
                                     }
                                     onReleased: {
-                                        if (root.dragActive)
+                                        var commit = root.dragActive;
+                                        root.dragReleased = true;
+                                        root.dragActive = false;
+                                        if (commit)
                                             root.commitDrop();
+                                    }
+                                    onCanceled: {
+                                        root.dragReleased = true;
                                         root.dragActive = false;
                                     }
-                                    onCanceled: root.dragActive = false
                                 }
                             }
                         }
