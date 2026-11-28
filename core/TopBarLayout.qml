@@ -5,7 +5,7 @@ import Quickshell
 Singleton {
     id: root
 
-    readonly property string defaultLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R"
+    readonly property string defaultLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R"
 
     readonly property var widgets: [
         { "id": "logo",       "name": "osu! 标志", "icon": "sports_esports", "defaultSection": "L" },
@@ -20,6 +20,7 @@ Singleton {
         { "id": "brightness", "name": "亮度",       "icon": "brightness_6",   "defaultSection": "R" },
         { "id": "weather",    "name": "天气",       "icon": "partly_cloudy_day", "defaultSection": "R" },
         { "id": "keepawake",  "name": "保持唤醒",   "icon": "coffee",         "defaultSection": "R" },
+        { "id": "visualizer", "name": "音频可视化", "icon": "graphic_eq",    "defaultSection": "R" },
         { "id": "bell",       "name": "通知",       "icon": "notifications",  "defaultSection": "R" },
         { "id": "profile",    "name": "用户",       "icon": "account_circle", "defaultSection": "R" }
     ]

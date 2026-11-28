@@ -18,6 +18,9 @@ Item {
         id: rays
         anchors.fill: parent
         z: 2
+        // The media popover owns the center of the desktop while it is open;
+        // hide only the decorative spectrum rays, never the center bar itself.
+        visible: UIState.overlay !== "media"
         opacity: root.hovered ? 0.95 : 0.55
         Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutQuint } }
 

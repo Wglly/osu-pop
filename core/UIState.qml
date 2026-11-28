@@ -20,6 +20,7 @@ Singleton {
     property real overlayAnchorX: -1
     property real overlayAnchorY: 0
     property bool bottomDrawerOpen: false
+    property bool launcherPinMode: false
     property string bottomDrawerTool: "files"
 
     // Toast token is intentionally bumped for every toast so the view can
@@ -37,6 +38,11 @@ Singleton {
             return;
         }
         overlay = name;
+    }
+
+    function openLauncher(pinMode) {
+        launcherPinMode = pinMode === true;
+        openOverlay("launcher");
     }
 
     function openOverlay(name) {

@@ -22,6 +22,7 @@ Item {
         if (id === "brightness") return brightnessComp;
         if (id === "weather") return weatherComp;
         if (id === "keepawake") return keepawakeComp;
+        if (id === "visualizer") return visualizerComp;
         if (id === "bell") return bellComp;
         if (id === "profile") return profileComp;
         return null;
@@ -108,6 +109,7 @@ Item {
     Component { id: brightnessComp; TopBarBrightness {} }
     Component { id: weatherComp; TopBarWeather {} }
     Component { id: keepawakeComp; TopBarKeepAwake {} }
+    Component { id: visualizerComp; TopBarVisualizer {} }
     Component { id: bellComp; TopBarBell {} }
     Component { id: profileComp; TopBarProfile {} }
 }

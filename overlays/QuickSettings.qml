@@ -30,7 +30,7 @@ FocusScope {
               UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width - width - 18))
         y: Theme.barHeight + 8
         width: 390
-        height: 610
+        height: Math.min(640, profile.height + mainColumn.implicitHeight + 22)
         radius: Theme.corner(24)
         opacity: root.visible ? 1 : 0
         transform: Translate {
@@ -339,7 +339,7 @@ FocusScope {
                     height: 38
                     horizontalPadding: 12
                     width: (parent.width - 8) / 2
-                    onClicked: UIState.openOverlay("launcher")
+                    onClicked: UIState.openLauncher(false)
                 }
                 OsuButton {
                     text: I18n.t("设置")

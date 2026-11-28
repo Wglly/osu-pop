@@ -13,13 +13,34 @@ Item {
     width: pill.width
     height: pill.height
 
-    readonly property var pinned: [
-        { "match": "Alacritty", "fallback": "alacritty", "icon": "terminal", "label": "终端" },
-        { "match": "Nautilus", "fallback": "nautilus", "icon": "folder_open", "label": "文件" },
-        { "match": "Brave Origin", "fallback": "brave-origin", "icon": "public", "label": "浏览器" },
-        { "match": "Visual Studio Code", "fallback": "code", "icon": "code", "label": "编辑器" },
-        { "match": "osu!lazer", "fallback": "osu-lazer", "icon": "sports_esports", "label": "osu!lazer" }
-    ]
+    readonly property var pinned: {
+        var out = [];
+        var tokens = String(Settings.dockPinned || "").split(",");
+        for (var i = 0; i < tokens.length; ++i) {
+            var token = tokens[i].trim();
+            if (token.length === 0) continue;
+            var entry = DesktopEntries.heuristicLookup(token);
+            out.push({
+                "match": token,
+                "fallback": token,
+                "icon": entry && entry.icon ? entry.icon : "apps",
+                "label": entry ? entry.name : token
+            });
+        }
+        return out;
+    }
+
+    function unpin(token) {
+        var tokens = String(Settings.dockPinned || "").split(",");
+        var out = [];
+        for (var i = 0; i < tokens.length; ++i) {
+            var t = tokens[i].trim();
+            if (t.length > 0 && t !== token) out.push(t);
+        }
+        Settings.dockPinned = out.join(",");
+        UIState.showToast(I18n.t("已从 Dock 移除"), token, "remove");
+    }
+
 
     Rectangle {
         id: pill
@@ -70,7 +91,7 @@ Item {
                     onEntered: Sound.hover()
                     onClicked: {
                         Sound.select();
-                        UIState.openOverlay("launcher");
+                        UIState.openLauncher(false);
                     }
                 }
                 Rectangle {
@@ -170,6 +191,33 @@ Item {
 
                     Rectangle {
                         visible: appDelegate.hovered
+                        anchors.top: parent.top
+                        anchors.right: parent.right
+                        anchors.topMargin: -3
+                        anchors.rightMargin: -3
+                        width: 17
+                        height: 17
+                        radius: 9
+                        color: "#e6262030"
+                        border.width: 1
+                        border.color: "#55ffffff"
+                        z: 8
+
+                        Symbol {
+                            anchors.centerIn: parent
+                            name: "close"
+                            size: 11
+                            color: "#ffffffff"
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.unpin(appDelegate.modelData.match)
+                        }
+                    }
+
+                    Rectangle {
+                        visible: appDelegate.hovered
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.bottom: parent.top
                         anchors.bottomMargin: 9
@@ -186,6 +234,55 @@ Item {
                             font.family: Theme.fontBody
                             font.pixelSize: 10
                         }
+                    }
+                }
+            }
+
+            Item {
+                width: 44
+                height: 44
+                anchors.verticalCenter: parent.verticalCenter
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: Theme.corner(13)
+                    color: plusMouse.containsMouse ? "#26ffffff" : "transparent"
+                    border.width: 1
+                    border.color: "#22ffffff"
+                }
+                Symbol {
+                    anchors.centerIn: parent
+                    name: "add"
+                    size: 22
+                    color: plusMouse.containsMouse ? Theme.pinkLight : "#ccffffff"
+                }
+                MouseArea {
+                    id: plusMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onEntered: Sound.hover()
+                    onClicked: {
+                        Sound.select();
+                        UIState.openLauncher(true);
+                    }
+                }
+                Rectangle {
+                    visible: plusMouse.containsMouse
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.top
+                    anchors.bottomMargin: 9
+                    width: 76
+                    height: 28
+                    radius: Theme.corner(14)
+                    color: "#f018131b"
+                    z: 60
+                    Text {
+                        anchors.centerIn: parent
+                        text: I18n.t("固定应用")
+                        color: Theme.textSoft
+                        font.family: Theme.fontBody
+                        font.pixelSize: 10
                     }
                 }
             }

@@ -21,7 +21,7 @@ FocusScope {
               UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width - width - 18))
         y: Theme.barHeight + 8
         width: 440
-        height: 440
+        height: 360
         radius: Theme.corner(24)
         color: "#f51a1523"
         border.width: 1

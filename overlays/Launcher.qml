@@ -38,9 +38,27 @@ FocusScope {
         return out;
     }
 
+    readonly property bool pinMode: UIState.launcherPinMode
+
     function launch(entry) {
         if (!entry) return;
         Sound.select();
+        if (pinMode) {
+            var token = entry.name || entry.id;
+            var tokens = String(Settings.dockPinned || "").split(",");
+            var list = [];
+            for (var i = 0; i < tokens.length; ++i) {
+                var t = tokens[i].trim();
+                if (t.length > 0) list.push(t);
+            }
+            if (list.indexOf(token) < 0)
+                list.push(token);
+            Settings.dockPinned = list.join(",");
+            UIState.launcherPinMode = false;
+            UIState.closeOverlay();
+            UIState.showToast(I18n.t("已固定到 Dock"), entry.name, "push_pin");
+            return;
+        }
         entry.execute();
         UIState.closeOverlay();
     }
@@ -58,6 +76,8 @@ FocusScope {
     Connections {
         target: UIState
         function onOverlayChanged() {
+            if (UIState.overlay !== "launcher")
+                UIState.launcherPinMode = false;
             if (UIState.overlay === "launcher") {
                 root.query = "";
                 searchInput.text = "";
@@ -124,7 +144,9 @@ FocusScope {
                     font.weight: Font.ExtraBold
                 }
                 Text {
-                    text: "APP LAUNCHER  ·  PRESS ESC TO CLOSE"
+                    text: root.pinMode
+                    ? I18n.t("点击应用固定到 Dock")
+                    : "APP LAUNCHER  ·  PRESS ESC TO CLOSE"
                     color: Theme.textFaint
                     font.family: Theme.fontDisplay
                     font.pixelSize: 9

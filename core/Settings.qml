@@ -24,6 +24,7 @@ Singleton {
     property alias uiSoundVolume: adapter.uiSoundVolume
     property alias musicVolume: adapter.musicVolume
     property alias showDock: adapter.showDock
+    property alias dockPinned: adapter.dockPinned
     property alias showNowPlaying: adapter.showNowPlaying
     property alias showTips: adapter.showTips
     property alias use24h: adapter.use24h
@@ -93,6 +94,7 @@ Singleton {
         root.uiSoundVolume = 0.55;
         root.musicVolume = 0.80;
         root.showDock = true;
+        root.dockPinned = "Alacritty,Nautilus,Brave Origin,Visual Studio Code,osu!lazer";
         root.showNowPlaying = true;
         root.showTips = true;
         root.use24h = true;
@@ -101,7 +103,7 @@ Singleton {
         root.avatarPath = "";
         root.weatherLocation = "auto";
         root.backgroundIndex = 0;
-        root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R";
+        root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R";
         root.mediaStyle = "cover";
         root.mediaPanelHeight = 340;
         root.centerBarEnabled = true;
@@ -184,6 +186,7 @@ Singleton {
             property real uiSoundVolume: 0.55
             property real musicVolume: 0.80
             property bool showDock: true
+            property string dockPinned: "Alacritty,Nautilus,Brave Origin,Visual Studio Code,osu!lazer"
             property bool showNowPlaying: true
             property bool showTips: true
             property bool use24h: true
@@ -199,7 +202,7 @@ Singleton {
             property bool accentPulse: true
             property bool audioVisualizer: true
             property real audioSensitivity: 1.35
-            property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R"
+            property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R"
             property string mediaStyle: "cover"
             property real mediaPanelHeight: 340
             property bool centerBarEnabled: true

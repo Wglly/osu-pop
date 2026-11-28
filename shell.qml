@@ -203,7 +203,7 @@ ShellRoot {
             GlobalShortcut {
                 name: "osu-launcher"
                 description: "Toggle osu! pop launcher"
-                onPressed: UIState.openOverlay("launcher")
+                onPressed: UIState.openLauncher(false)
             }
         }
     }
@@ -249,8 +249,8 @@ ShellRoot {
         function play(): void { UIState.openMenu(false); UIState.menuState = "top"; }
         function edit(): void { UIState.openMenu(false); UIState.menuState = "top"; }
         function toggleMenu(): void { UIState.toggleMainMenu(); }
-        function launcher(): void { UIState.openOverlay("launcher"); }
-        function toggleLauncher(): void { UIState.openOverlay("launcher"); }
+        function launcher(): void { UIState.openLauncher(false); }
+        function toggleLauncher(): void { UIState.openLauncher(false); }
         function settings(): void { UIState.openOverlay("settings"); }
         function settingsTab(index: int): void {
             UIState.settingsSection = index;

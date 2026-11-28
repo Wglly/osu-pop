@@ -69,7 +69,7 @@ FocusScope {
               UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width - width - 18))
         y: Theme.barHeight + 8
         width: 430
-        height: pendingNet ? 590 : 520
+        height: pendingNet ? 540 : 470
         radius: Theme.corner(24)
         color: "#f51a1523"
         border.width: 1

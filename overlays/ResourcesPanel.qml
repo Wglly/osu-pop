@@ -21,7 +21,7 @@ FocusScope {
               UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width - width - 18))
         y: Theme.barHeight + 8
         width: 440
-        height: 500
+        height: Math.min(500, 74 + 16 + contentColumn.implicitHeight + 18)
         radius: Theme.corner(24)
         color: "#f51a1523"
         border.width: 1
@@ -111,6 +111,7 @@ FocusScope {
         }
 
         Column {
+            id: contentColumn
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: 18
