@@ -8,7 +8,7 @@ Item {
 
     readonly property bool open: UIState.bottomDrawerOpen
     readonly property string activeTool: UIState.bottomDrawerTool
-    readonly property bool canShow: !Compositor.focusedWorkspaceHasWindows && Compositor.focusedWindow === null
+    readonly property bool canShow: Compositor.centerBarAvailable
 
     property alias handle: handle
     property alias modalCatcher: modalCatcher

@@ -35,7 +35,7 @@ Item {
                 UIState.showToast(I18n.t("中间栏已关闭"), I18n.t("在 设置 → 中间栏 中重新开启"), "view_week");
                 return;
             }
-            if (Compositor.focusedWorkspaceHasWindows || Compositor.focusedWindow !== null) {
+            if (!Compositor.centerBarAvailable) {
                 UIState.showToast(I18n.t("桌面菜单"), I18n.t("当前有应用窗口。关闭应用后显示主菜单。"), "info");
                 return;
             }

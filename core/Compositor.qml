@@ -21,19 +21,26 @@ Singleton {
     property int revision: 0
     property var hyprMonitors: []
     property string activeAddress: ""
+    property int hyprActiveWorkspaceId: -1
 
     readonly property int windowCount: windows.length
     readonly property bool hasWindows: windows.length > 0
     readonly property var focusedWorkspaceWindows: {
-        if (!activeWorkspace) return [];
-        var wsid = activeWorkspace.id;
+        var wsid = isHyprland && hyprActiveWorkspaceId >= 0
+            ? hyprActiveWorkspaceId
+            : (activeWorkspace ? activeWorkspace.id : -1);
+        if (wsid < 0) return [];
         var out = [];
         for (var i = 0; i < windows.length; ++i) {
-            if (windows[i].workspaceId === wsid) out.push(windows[i]);
+            if (String(windows[i].workspaceId) === String(wsid)) out.push(windows[i]);
         }
         return out;
     }
     readonly property bool focusedWorkspaceHasWindows: focusedWorkspaceWindows.length > 0
+    // On Hyprland activewindow is authoritative and avoids stale workspace
+    // polling from blocking the center bar after a workspace switch.
+    readonly property bool centerBarAvailable: focusedWindow === null
+        && (isHyprland || !focusedWorkspaceHasWindows)
 
     function detectCompositor() {
         var sig = Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") || "";
@@ -184,6 +191,7 @@ Singleton {
         if (!winProc.running) winProc.running = true;
         if (isHyprland && !monProc.running) monProc.running = true;
         if (isHyprland && !activeProc.running) activeProc.running = true;
+        if (isHyprland && !activeWsProc.running) activeWsProc.running = true;
     }
 
     function switchWorkspace(id) {
@@ -245,7 +253,7 @@ Singleton {
     }
 
     Timer {
-        interval: 450
+        interval: root.isHyprland ? 250 : 450
         running: true
         repeat: true
         triggeredOnStart: true
@@ -317,7 +325,9 @@ Singleton {
                     // That stale focus must not hide the osu-pop center bar on
                     // an otherwise empty workspace, so only treat a client as
                     // focused when it belongs to the active workspace.
-                    var activeId = root.activeWorkspace ? String(root.activeWorkspace.id) : "";
+                    var activeId = root.isHyprland && root.hyprActiveWorkspaceId >= 0
+                        ? String(root.hyprActiveWorkspaceId)
+                        : (root.activeWorkspace ? String(root.activeWorkspace.id) : "");
                     var focused = null;
                     for (var j = 0; j < out.length; ++j) {
                         if (root.isHyprland) {
@@ -360,6 +370,25 @@ Singleton {
         onExited: function(exitCode, exitStatus) {
             if (exitCode !== 0)
                 root.activeAddress = "";
+        }
+    }
+
+    Process {
+        id: activeWsProc
+        command: ["hyprctl", "-j", "activeworkspace"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    var j = JSON.parse(text);
+                    root.hyprActiveWorkspaceId = j && j.id !== undefined ? Number(j.id) : -1;
+                } catch (e) {
+                    root.hyprActiveWorkspaceId = -1;
+                }
+            }
+        }
+        onExited: function(exitCode, exitStatus) {
+            if (exitCode !== 0)
+                root.hyprActiveWorkspaceId = -1;
         }
     }
 

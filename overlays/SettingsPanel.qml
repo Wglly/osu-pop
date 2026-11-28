@@ -900,6 +900,32 @@ FocusScope {
 
                         SettingRow {
                             width: parent.width
+                            icon: "tune"
+                            title: I18n.t("可视化灵敏度")
+                            description: I18n.t("数值越高，图标与射线对音频越敏感。")
+                            Row {
+                                spacing: 12
+                                OsuSlider {
+                                    width: 250
+                                    value: Settings.audioSensitivity
+                                    from: 0.5
+                                    to: 2.5
+                                    onMoved: value => Settings.audioSensitivity = value
+                                }
+                                Text {
+                                    width: 46
+                                    text: Math.round(Settings.audioSensitivity * 100) + "%"
+                                    color: Theme.textSoft
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 11
+                                    font.weight: Font.Bold
+                                    horizontalAlignment: Text.AlignRight
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
                             icon: "aspect_ratio"
                             title: I18n.t("中间栏大小")
                             description: I18n.t("同时缩放 osu! 标志与两侧按钮。")

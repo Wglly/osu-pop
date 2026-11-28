@@ -27,10 +27,11 @@ Singleton {
             return;
         var out = [];
         var b = 0, m = 0, t = 0;
+        var gain = Math.max(0.25, Math.min(3.0, Number(Settings.audioSensitivity) || 1.0));
         for (var i = 0; i < 16; ++i) {
             var v = i < parts.length ? parseFloat(parts[i]) : 0;
             if (!isFinite(v)) v = 0;
-            v = Math.max(0, Math.min(1, v / 100));
+            v = Math.max(0, Math.min(1, (v / 100) * gain));
             out.push(v);
             if (i < 4) b += v;
             else if (i < 10) m += v;

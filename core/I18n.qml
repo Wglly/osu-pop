@@ -184,6 +184,8 @@ Singleton {
         "关闭后将隐藏中间栏，可在顶栏左上角重新打开。": "Hide the center bar; reopen it from the top-left logo.",
         "音频可视化": "Audio visualizer",
         "osu! 标志随音频跳动，周围线条随频谱震动。": "The osu! logo bounces with audio and the surrounding rays react to the spectrum.",
+        "可视化灵敏度": "Visualizer sensitivity",
+        "数值越高，图标与射线对音频越敏感。": "Higher values make the logo and rays react more strongly to audio.",
         "中间栏大小": "Center bar size",
         "同时缩放 osu! 标志与两侧按钮。": "Scale the osu! logo and both button groups.",
         "按钮角度": "Button angle",

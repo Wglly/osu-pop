@@ -61,7 +61,7 @@ ShellRoot {
     // way of normal windows.
     PanelWindow {
         id: menuWindow
-        visible: UIState.menuVisible && Settings.centerBarEnabled && !Compositor.focusedWorkspaceHasWindows && Compositor.focusedWindow === null
+        visible: UIState.menuVisible && Settings.centerBarEnabled && Compositor.centerBarAvailable
         screen: shell.targetScreen
         anchors { top: true; left: true; right: true; bottom: true }
         color: "transparent"
@@ -139,7 +139,7 @@ ShellRoot {
     // ------------------------------------------------------------------ bottom dashboard
     PanelWindow {
         id: bottomDrawerWindow
-        visible: Settings.bottomDrawerEnabled && !Compositor.focusedWorkspaceHasWindows && Compositor.focusedWindow === null
+        visible: Settings.bottomDrawerEnabled && Compositor.centerBarAvailable
         screen: shell.targetScreen
         anchors { top: true; left: true; right: true; bottom: true }
         color: "transparent"
