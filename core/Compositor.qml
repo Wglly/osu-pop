@@ -37,10 +37,17 @@ Singleton {
         return out;
     }
     readonly property bool focusedWorkspaceHasWindows: focusedWorkspaceWindows.length > 0
-    // On Hyprland activewindow is authoritative and avoids stale workspace
-    // polling from blocking the center bar after a workspace switch.
-    readonly property bool centerBarAvailable: focusedWindow === null
-        && (isHyprland || !focusedWorkspaceHasWindows)
+    // On Hyprland the live active workspace decides whether the center bar
+    // can be shown. This avoids a stale active-window result hiding the bar
+    // after rapid window/workspace switching.
+    readonly property bool centerBarAvailable: {
+        if (isHyprland) {
+            if (focusedWorkspaceHasWindows)
+                return false;
+            return hyprActiveWorkspaceId >= 0 || focusedWindow === null;
+        }
+        return focusedWindow === null && !focusedWorkspaceHasWindows;
+    }
 
     function detectCompositor() {
         var sig = Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") || "";

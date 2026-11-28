@@ -35,10 +35,9 @@ Item {
                 UIState.showToast(I18n.t("中间栏已关闭"), I18n.t("在 设置 → 中间栏 中重新开启"), "view_week");
                 return;
             }
-            if (!Compositor.centerBarAvailable) {
-                UIState.showToast(I18n.t("桌面菜单"), I18n.t("当前有应用窗口。关闭应用后显示主菜单。"), "info");
-                return;
-            }
+            // Toggle unconditionally. If the compositor state is one frame
+            // behind, the menu window will appear as soon as it refreshes
+            // instead of swallowing the click with a toast.
             UIState.toggleMainMenu();
         }
     }
