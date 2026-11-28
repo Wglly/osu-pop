@@ -230,9 +230,9 @@ Item {
     }
     Image {
         anchors.fill: parent
-        source: Theme.arcaeaBackground
+        source: Theme.inFalsusBackground
         fillMode: Image.PreserveAspectCrop
-        visible: Theme.arcaea
+        visible: Theme.inFalsus
         cache: true
         asynchronous: true
         smooth: true

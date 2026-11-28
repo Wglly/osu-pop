@@ -128,11 +128,17 @@ Singleton {
         root.bottomDrawerAnimationMs = 520;
     }
 
-    onUiThemeChanged: Theme.arcaea = uiTheme === "arcaea"
+    onUiThemeChanged: {
+        if (uiTheme === "arcaea") {
+            uiTheme = "in-falsus";
+            return;
+        }
+        Theme.inFalsus = uiTheme === "in-falsus";
+    }
     onCornerScaleChanged: Theme.cornerScale = cornerScale
 
     Component.onCompleted: {
-        Theme.arcaea = uiTheme === "arcaea";
+        Theme.inFalsus = uiTheme === "in-falsus";
         Theme.cornerScale = cornerScale;
         ensureDir.running = true;
     }

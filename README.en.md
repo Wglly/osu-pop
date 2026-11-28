@@ -178,7 +178,7 @@ Common options:
 - `centerBarEnabled` / `centerBarScale` / `centerBarShear`
 - `showCenterSettings` / `showCenterGame` / `showCenterFiles` / `showCenterTerminal` / `showCenterCollapse`
 - `bottomDrawerEnabled` / `bottomDrawerHeight` / `bottomDrawerAnimationMs`
-- `uiTheme`: `osu` or `arcaea`
+- `uiTheme`: `osu` or `in-falsus`
 - `userName` / `avatarPath` / `userTag`
 - `weatherLocation`: weather city, default `auto`
 - `gameCommand` (default `osu-lazer`)

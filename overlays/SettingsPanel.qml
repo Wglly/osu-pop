@@ -322,7 +322,7 @@ FocusScope {
                             width: parent.width
                             icon: "palette"
                             title: I18n.t("界面主题")
-                            description: I18n.t("osu! 主题保留圆角；Arcaea 主题使用独立深色几何 UI、直角和晶体重心图标。")
+                            description: I18n.t("osu! 主题保留圆角；in-falsus 主题使用独立深色几何 UI、直角和六边形故障风格图标。")
                             Row {
                                 spacing: 6
                                 OsuButton {
@@ -334,12 +334,12 @@ FocusScope {
                                     onClicked: Settings.uiTheme = "osu"
                                 }
                                 OsuButton {
-                                    text: I18n.t("Arcaea 主题")
-                                    icon: "diamond"
+                                    text: I18n.t("in-falsus 主题")
+                                    icon: "hexagon"
                                     height: 34
                                     horizontalPadding: 12
-                                    outlined: Settings.uiTheme !== "arcaea"
-                                    onClicked: Settings.uiTheme = "arcaea"
+                                    outlined: Settings.uiTheme !== "in-falsus"
+                                    onClicked: Settings.uiTheme = "in-falsus"
                                 }
                             }
                         }

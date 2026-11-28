@@ -23,6 +23,11 @@ Singleton {
         "暂停通知弹窗": "Pause notification toasts",
         "清空全部": "Clear all",
         "界面语言": "Interface language",
+        "界面主题": "UI theme",
+        "osu! 主题保留圆角；in-falsus 主题使用独立深色几何 UI、直角和六边形故障风格图标。": "The osu! theme keeps rounded corners; in-falsus uses a separate dark geometric UI, square corners and a glitch-hex icon.",
+        "osu! 主题": "osu! theme",
+        "in-falsus 主题": "in-falsus theme",
+
         "简体中文": "简体中文",
         "试听": "Preview",
         "选择 shell 与设置界面的显示语言。": "Choose the display language for the shell and settings.",

@@ -38,9 +38,9 @@ Item {
         border.color: "#2effffff"
         gradient: Gradient {
             orientation: Gradient.Vertical
-            GradientStop { position: 0.0; color: Theme.arcaea ? "#f2050712" : "#f21a1622" }
-            GradientStop { position: 0.55; color: Theme.arcaea ? "#e80a1020" : "#e8171320" }
-            GradientStop { position: 1.0; color: Theme.arcaea ? "#d9060b18" : "#d9100d17" }
+            GradientStop { position: 0.0; color: Theme.inFalsus ? "#f2050712" : "#f21a1622" }
+            GradientStop { position: 0.55; color: Theme.inFalsus ? "#e80a1020" : "#e8171320" }
+            GradientStop { position: 1.0; color: Theme.inFalsus ? "#d9060b18" : "#d9100d17" }
         }
     }
 

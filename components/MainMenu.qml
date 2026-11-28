@@ -125,7 +125,7 @@ Item {
         anchors.verticalCenterOffset: 16
         width: parent.width
         height: Theme.menuStripHeight * Settings.centerBarScale
-        color: Theme.arcaea ? "#e6080d1a" : "#e638333d"
+        color: Theme.inFalsus ? "#e6080d1a" : "#e638333d"
         Behavior on height { NumberAnimation { duration: 280; easing.type: Easing.OutQuint } }
         opacity: root.state === "initial" ? 0 : 1
         visible: opacity > 0.01
@@ -170,7 +170,7 @@ Item {
             icon: "settings"
             accent: Theme.settingsGrey
             hint: "打开 shell 设置"
-            shear: Settings.centerBarShear
+            shear: Theme.inFalsus ? 0 : Settings.centerBarShear
             onClicked: {
                 Sound.select();
                 UIState.settingsSection = 0;
@@ -185,7 +185,7 @@ Item {
 
             OsuLogo {
                 id: osuLogoComponent
-                visible: !Theme.arcaea
+                visible: !Theme.inFalsus
                 anchors.centerIn: parent
                 logoSize: Theme.logoSize
                 scale: UIState.menuState === "initial" ? 1.18 : 1.0
@@ -197,8 +197,8 @@ Item {
                         UIState.menuState = "initial";
                 }
             }
-            ArcaeaLogo {
-                visible: Theme.arcaea
+            InFalsusLogo {
+                visible: Theme.inFalsus
                 anchors.centerIn: parent
                 logoSize: Theme.logoSize
                 scale: UIState.menuState === "initial" ? 1.08 : 0.94
@@ -218,7 +218,7 @@ Item {
                 required property int index
                 open: root.openMenuRow() && root.slotEnabled(index)
                 expandedWidth: Theme.buttonWidth
-                shear: Settings.centerBarShear
+                shear: Theme.inFalsus ? 0 : Settings.centerBarShear
                 iconScale: root.hoveredSlot === index
                     ? 1.30
                     : (root.hoveredSlot >= 0 ? 0.86 : -1)
