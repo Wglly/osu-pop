@@ -1097,6 +1097,32 @@ FocusScope {
 
                         SettingRow {
                             width: parent.width
+                            icon: "view_week"
+                            title: I18n.t("桌面概览数量")
+                            description: I18n.t("固定展示的桌面卡片数量，默认 5 个。")
+                            Row {
+                                spacing: 12
+                                OsuSlider {
+                                    width: 250
+                                    value: Settings.overviewDesktopCount
+                                    from: 3
+                                    to: 10
+                                    onMoved: value => Settings.overviewDesktopCount = Math.round(value)
+                                }
+                                Text {
+                                    width: 52
+                                    text: Math.round(Settings.overviewDesktopCount) + I18n.t(" 个")
+                                    color: Theme.textSoft
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 11
+                                    font.weight: Font.Bold
+                                    horizontalAlignment: Text.AlignRight
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
                             icon: "height"
                             title: I18n.t("展开高度")
                             description: I18n.t("底部仪表盘完全展开时的高度，最大不超过屏幕可用高度。")

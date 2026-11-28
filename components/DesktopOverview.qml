@@ -9,14 +9,38 @@ Item {
     implicitHeight: 210
     clip: false
 
+    readonly property int desktopCount: Math.max(1, Math.min(10, Number(Settings.overviewDesktopCount) || 5))
+
+    // Always render a fixed number of desktops, using existing workspaces
+    // where available and synthetic empty slots for the rest.
     readonly property var workspaces: {
+        var actual = Compositor.workspaces;
         var out = [];
-        var src = Compositor.workspaces;
-        for (var i = 0; i < src.length; ++i) {
-            if (src[i] && src[i].id !== undefined && src[i].id >= 0)
-                out.push(src[i]);
+        for (var slot = 1; slot <= root.desktopCount; ++slot) {
+            var found = null;
+            for (var i = 0; i < actual.length; ++i) {
+                var ws = actual[i];
+                if (!ws) continue;
+                if (Number(ws.idx) === slot || Number(ws.id) === slot) {
+                    found = ws;
+                    break;
+                }
+            }
+            if (found) {
+                out.push(found);
+            } else {
+                out.push({
+                    "id": slot,
+                    "idx": slot,
+                    "name": String(slot),
+                    "output": "",
+                    "active": false,
+                    "focused": false,
+                    "urgent": false,
+                    "placeholder": true
+                });
+            }
         }
-        out.sort(function(a, b) { return Number(a.idx || 0) - Number(b.idx || 0); });
         return out;
     }
 
@@ -151,6 +175,7 @@ Item {
                                         clip: true
 
                                         ScreencopyView {
+                                            id: capture
                                             anchors.fill: parent
                                             captureSource: winPreview.captureSource
                                             live: false
@@ -161,8 +186,8 @@ Item {
                                             anchors.centerIn: parent
                                             width: 28
                                             height: 28
-                                            source: winPreview.captureSource ? "" : Theme.logo
-                                            visible: !winPreview.captureSource
+                                            source: Theme.logo
+                                            visible: !capture.hasContent
                                             fillMode: Image.PreserveAspectFit
                                             opacity: 0.55
                                         }

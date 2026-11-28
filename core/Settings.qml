@@ -53,6 +53,7 @@ Singleton {
     property alias showCenterCollapse: adapter.showCenterCollapse
     property alias bottomDrawerEnabled: adapter.bottomDrawerEnabled
     property alias bottomDrawerHeight: adapter.bottomDrawerHeight
+    property alias overviewDesktopCount: adapter.overviewDesktopCount
     property alias bottomDrawerAnimationMs: adapter.bottomDrawerAnimationMs
 
     readonly property string avatarSource: {
@@ -116,6 +117,7 @@ Singleton {
         root.showCenterCollapse = true;
         root.bottomDrawerEnabled = true;
         root.bottomDrawerHeight = 780;
+        root.overviewDesktopCount = 5;
         root.bottomDrawerAnimationMs = 520;
     }
 
@@ -215,6 +217,7 @@ Singleton {
             property bool showCenterCollapse: true
             property bool bottomDrawerEnabled: true
             property int bottomDrawerHeight: 780
+            property int overviewDesktopCount: 5
             property int bottomDrawerAnimationMs: 520
         }
     }
