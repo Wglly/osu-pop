@@ -72,6 +72,8 @@
 | ![设置](screenshots/settings.png) | ![初始状态](screenshots/initial.png) |
 | **English UI** | **English settings** |
 | ![English UI](screenshots/menu-en.png) | ![English settings](screenshots/settings-en.png) |
+| **English dashboard** | **Dashboard news** |
+| ![English dashboard](screenshots/dashboard-en.png) | ![Dashboard news](screenshots/dashboard.png) |
 
 ## 运行
 

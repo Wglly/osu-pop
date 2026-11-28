@@ -184,7 +184,7 @@ Item {
                         height: 19
                         Text {
                             width: parent.width * 0.35
-                            text: modelData[0]
+                            text: I18n.t(modelData[0])
                             color: Theme.textFaint
                             font.family: Theme.fontBody
                             font.pixelSize: 8
@@ -257,7 +257,7 @@ Item {
                     }
 
                     Text {
-                        text: "内存  " + ResourcesService.mem + "%"
+                        text: I18n.t("内存") + "  " + ResourcesService.mem + "%"
                         color: Theme.textSoft
                         font.family: Theme.fontMono
                         font.pixelSize: 9

@@ -68,6 +68,8 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 | ![Quick settings](screenshots/quick.png) | ![Volume OSD](screenshots/osd.png) |
 | **Launcher** | **Settings** |
 | ![Launcher](screenshots/launcher.png) | ![Settings](screenshots/settings.png) |
+| **English dashboard** | **English settings** |
+| ![English dashboard](screenshots/dashboard-en.png) | ![English settings](screenshots/settings-en.png) |
 
 ## Run
 
