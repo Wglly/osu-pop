@@ -180,14 +180,13 @@ Item {
                                             captureSource: winPreview.captureSource
                                             live: false
                                             paintCursor: false
-                                            visible: hasContent
                                         }
                                         Image {
                                             anchors.centerIn: parent
                                             width: 28
                                             height: 28
                                             source: Theme.logo
-                                            visible: !capture.hasContent
+                                            visible: !winPreview.captureSource
                                             fillMode: Image.PreserveAspectFit
                                             opacity: 0.55
                                         }

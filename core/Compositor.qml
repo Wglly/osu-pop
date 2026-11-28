@@ -103,6 +103,40 @@ Singleton {
         };
     }
 
+    function sameWindows(a, b) {
+        if (!a || !b || a.length !== b.length) return false;
+        for (var i = 0; i < a.length; ++i) {
+            var x = a[i], y = b[i];
+            if (String(x.id) !== String(y.id)
+                    || x.title !== y.title
+                    || x.appId !== y.appId
+                    || String(x.workspaceId) !== String(y.workspaceId)
+                    || x.focused !== y.focused
+                    || x.urgent !== y.urgent
+                    || x.floating !== y.floating
+                    || x.width !== y.width
+                    || x.height !== y.height)
+                return false;
+        }
+        return true;
+    }
+
+    function sameWorkspaces(a, b) {
+        if (!a || !b || a.length !== b.length) return false;
+        for (var i = 0; i < a.length; ++i) {
+            var x = a[i], y = b[i];
+            if (String(x.id) !== String(y.id)
+                    || String(x.idx) !== String(y.idx)
+                    || x.name !== y.name
+                    || x.output !== y.output
+                    || x.active !== y.active
+                    || x.focused !== y.focused
+                    || x.urgent !== y.urgent)
+                return false;
+        }
+        return true;
+    }
+
     function applyNiriWorkspaces(list) {
         var out = [];
         var active = null;
@@ -124,7 +158,8 @@ Singleton {
             }
         }
         out.sort(function(a, b) { return (a.idx || 0) - (b.idx || 0); });
-        root.workspaces = out;
+        if (!sameWorkspaces(root.workspaces, out))
+            root.workspaces = out;
         root.activeWorkspace = active;
         root.revision++;
     }
@@ -137,7 +172,8 @@ Singleton {
             out.push(ws);
         }
         out.sort(function(a, b) { return a.id - b.id; });
-        root.workspaces = out;
+        if (!sameWorkspaces(root.workspaces, out))
+            root.workspaces = out;
         applyHyprMonitors(root.hyprMonitors);
     }
 
@@ -188,7 +224,8 @@ Singleton {
                     "urgent": item.urgent
                 });
             }
-            root.workspaces = updated;
+            if (!sameWorkspaces(root.workspaces, updated))
+                root.workspaces = updated;
         }
         root.revision++;
     }
@@ -383,7 +420,8 @@ Singleton {
                         if (out[j].focused && focused === null)
                             focused = out[j];
                     }
-                    root.windows = out;
+                    if (!root.sameWindows(root.windows, out))
+                        root.windows = out;
                     root.focusedWindow = focused;
                     root.revision++;
                 } catch (e) {
