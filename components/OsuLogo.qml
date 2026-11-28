@@ -29,7 +29,7 @@ Item {
                     ? AudioVisualizer.levels[index % 16] : 0
                 readonly property real rayLength: 16 + (index % 7) * 6
                     + (index % 5 === 0 ? 22 : 0)
-                    + (Settings.audioVisualizer ? level * 44 : 0)
+                    + (Settings.audioVisualizer ? level * 85 : 0)
                 width: 2
                 height: root.logoSize / 2 + 6 + rayLength
                 x: root.width / 2 - width / 2
@@ -37,7 +37,7 @@ Item {
                 transformOrigin: Item.Bottom
                 rotation: index * (360 / 84) + (index % 5) * 0.7
                     + (Settings.audioVisualizer
-                        ? (level - 0.25) * (index % 2 === 0 ? 5 : -5) : 0)
+                        ? (level - 0.25) * (index % 2 === 0 ? 12 : -12) : 0)
 
                 Rectangle {
                     x: (parent.width - width) / 2
@@ -45,8 +45,8 @@ Item {
                     width: 0.9 + (index % 3) * 0.55
                     height: parent.height - root.logoSize / 2 - 1
                     color: index % 13 === 0 ? "#ffb7d9" : "#ffffff"
-                    opacity: Math.min(0.92, 0.24 + (index % 9) * 0.045
-                        + (Settings.audioVisualizer ? level * 0.42 : 0))
+                    opacity: Math.min(0.98, 0.24 + (index % 9) * 0.045
+                        + (Settings.audioVisualizer ? level * 0.65 : 0))
                     antialiasing: true
                 }
             }
@@ -82,8 +82,8 @@ Item {
         z: 10
         width: root.logoSize
         height: width
-        scale: Settings.audioVisualizer ? 1 + AudioVisualizer.energy * 0.13 : 1.0
-        anchors.verticalCenterOffset: Settings.audioVisualizer ? -AudioVisualizer.energy * 8 : 0
+        scale: Settings.audioVisualizer ? 1 + AudioVisualizer.energy * 0.32 : 1.0
+        anchors.verticalCenterOffset: Settings.audioVisualizer ? -AudioVisualizer.energy * 16 : 0
 
         Item {
             id: pulseLayer
