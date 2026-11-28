@@ -256,8 +256,11 @@ Item {
         }
 
         // ------------------------------------------------------------ desktop overview
-        DesktopOverview {
-            id: overview
+        // Horizontal mode: full-width row above the tools.
+        Loader {
+            id: overviewHorizontal
+            active: Settings.overviewLayout !== "vertical"
+            source: "DesktopOverview.qml"
             anchors.top: header.bottom
             anchors.left: parent.left
             anchors.right: parent.right
@@ -266,15 +269,28 @@ Item {
             height: 210
         }
 
+        // Vertical mode: dedicated right sidebar; tools and dashboard move left.
+        Loader {
+            id: overviewVertical
+            active: Settings.overviewLayout === "vertical"
+            source: "DesktopOverview.qml"
+            anchors.top: header.bottom
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.rightMargin: 24
+            anchors.bottomMargin: 14
+            width: 360
+        }
+
         // ------------------------------------------------------------ tool tabs
         Row {
             id: toolTabs
-            anchors.top: overview.bottom
-            anchors.topMargin: 6
+            anchors.top: Settings.overviewLayout === "vertical" ? header.bottom : overviewHorizontal.bottom
+            anchors.topMargin: Settings.overviewLayout === "vertical" ? 10 : 6
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: 24
-            anchors.rightMargin: 24
+            anchors.rightMargin: Settings.overviewLayout === "vertical" ? 400 : 24
             height: 64
             spacing: 10
 
@@ -359,8 +375,10 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: 24
-            anchors.rightMargin: 24
-            height: Math.max(150, panel.height - 62 - overview.height - 6 - 64 - 10 - 240 - 22)
+            anchors.rightMargin: Settings.overviewLayout === "vertical" ? 400 : 24
+            height: Math.max(150, panel.height - 62
+                - (Settings.overviewLayout === "vertical" ? 0 : 210)
+                - (Settings.overviewLayout === "vertical" ? 10 : 6) - 64 - 10 - 240 - 22)
             radius: Theme.corner(14)
             color: "#0bffffff"
             border.width: 1
@@ -392,7 +410,7 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             anchors.leftMargin: 24
-            anchors.rightMargin: 24
+            anchors.rightMargin: Settings.overviewLayout === "vertical" ? 400 : 24
             anchors.bottomMargin: 14
             height: 236
         }

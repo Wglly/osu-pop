@@ -8,6 +8,7 @@ Item {
 
     implicitHeight: 210
     clip: false
+    anchors.fill: parent
 
     readonly property bool vertical: Settings.overviewLayout === "vertical"
     readonly property int desktopCount: vertical
@@ -287,8 +288,8 @@ Item {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.topMargin: 24
-        width: 360
-        height: 178
+        width: root.vertical ? root.width : 360
+        height: root.vertical ? root.height - 24 : 178
         spacing: 5
 
         Repeater {
@@ -340,7 +341,7 @@ Item {
                                     id: vPreview
                                     required property var modelData
                                     readonly property var captureSource: DesktopWindows.sourceFor(modelData)
-                                    width: Math.min(150, (vCard.width - 72) / 2)
+                                    width: Math.min(280, (vCard.width - 72) / Math.max(1, Math.min(2, vCard.wins.length)))
                                     height: parent.height
                                     property bool dragged: false
 
