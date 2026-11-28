@@ -30,6 +30,7 @@
 - **osu! 风格交互**：悬停/点击音效、图标弹性缩放、标志回弹，桌面滚轮触发大号圆形音量 OSD。
 - **顶栏**：媒体控制（专辑封面版 / 游戏音乐图标版）、时钟、工作区、系统状态、**Wi-Fi、蓝牙、CPU/内存、亮度**、通知和用户卡片。
 - **独立网络面板**：Wi-Fi 与蓝牙各有自己的下拉面板，可开关无线电、扫描、查看网络/设备列表并连接。
+- **歌词媒体识别**：读取 MPRIS 播放软件身份与媒体文件 URL；优先匹配同目录/同名 `.lrc`、媒体软件子目录，再匹配标题/艺术家，最后使用带专辑与时长的 LRCLIB；媒体面板显示播放软件与文件名。
 - **音频可视化**：中间栏的 osu! 标志随系统音频能量缩放、上下跳动，周围射线按频谱实时伸缩和摆动；可在设置 → 中间栏关闭并调整灵敏度（50%–250%）。
 - **顶栏布局编辑**：设置 → 顶栏，可把每个组件移到左/中/右并调整顺序，立即生效并持久化。
 - **应用避让**：顶栏通过 layer-shell exclusive zone 预留高度，niri / Hyprland 下的平铺窗口会自动从顶栏下方开始。
@@ -84,8 +85,8 @@
 | ![User avatar](screenshots/avatar.png) | ![Avatar settings](screenshots/avatar-settings.png) |
 | **Weather panel** | **Weather card** |
 | ![Weather panel](screenshots/weather.png) | ![Weather card](screenshots/dashboard.png) |
-| **Audio visualizer** | **Dashboard weather card** |
-| ![Audio visualizer](screenshots/visualizer.png) | ![Dashboard](screenshots/dashboard.png) |
+| **Audio visualizer** | **Media + lyrics identification** |
+| ![Audio visualizer](screenshots/visualizer.png) | ![Media identification](screenshots/media-app-file.png) |
 
 ## 运行
 

@@ -162,6 +162,16 @@ FocusScope {
                 font.pixelSize: 10
                 elide: Text.ElideRight
             }
+            Text {
+                width: parent.width
+                visible: MprisController.mediaApp.length > 0 || MprisController.mediaFileName.length > 0
+                text: (MprisController.mediaApp.length > 0 ? MprisController.mediaApp : I18n.t("未知媒体"))
+                    + (MprisController.mediaFileName.length > 0 ? "  ·  " + MprisController.mediaFileName : "")
+                color: Theme.textFaint
+                font.family: Theme.fontBody
+                font.pixelSize: 8
+                elide: Text.ElideRight
+            }
 
             Item { width: 1; height: 16 }
 

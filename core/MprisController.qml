@@ -14,6 +14,12 @@ Singleton {
     property string album: ""
     property string artUrl: ""
     property string identity: ""
+    property string mediaApp: ""
+    property string mediaAppId: ""
+    property string mediaFile: ""
+    property string mediaFileUrl: ""
+    property string mediaFileName: ""
+    property string mediaFileBase: ""
     property bool playing: false
     property real position: 0
     property real length: 0
@@ -23,6 +29,26 @@ Singleton {
     property real lastVolume: -1
 
     readonly property real progress: length > 0 ? Math.max(0, Math.min(1, position / length)) : 0
+
+    function urlToLocalPath(url) {
+        var s = String(url || "");
+        if (s.indexOf("file://") === 0) {
+            s = s.substring(7);
+            try { s = decodeURIComponent(s); } catch (e) {}
+            return s;
+        }
+        return s;
+    }
+
+    function fileNameFromUrl(url) {
+        var s = String(url || "");
+        if (!s) return "";
+        var clean = s.split("?")[0].split("#")[0];
+        var slash = clean.lastIndexOf("/");
+        var name = slash >= 0 ? clean.substring(slash + 1) : clean;
+        try { name = decodeURIComponent(name); } catch (e) {}
+        return name;
+    }
 
     function refresh() {
         var values = Mpris.players.values;
@@ -49,6 +75,12 @@ Singleton {
             root.album = "";
             root.artUrl = Theme.avatar;
             root.identity = "";
+            root.mediaApp = "";
+            root.mediaAppId = "";
+            root.mediaFile = "";
+            root.mediaFileUrl = "";
+            root.mediaFileName = "";
+            root.mediaFileBase = "";
             root.position = 0;
             root.length = 0;
             root.volume = Settings.musicVolume;
@@ -61,6 +93,15 @@ Singleton {
         root.artist = chosen.trackArtist || chosen.identity || I18n.t("未知藝術家");
         root.album = chosen.trackAlbum || "";
         root.identity = chosen.identity || "";
+        root.mediaApp = chosen.identity || chosen.desktopEntry || chosen.dbusName || "";
+        root.mediaAppId = chosen.desktopEntry || chosen.identity || "";
+        var md = chosen.metadata || {};
+        var rawUrl = String(md["xesam:url"] || md["mpris:url"] || "");
+        root.mediaFileUrl = rawUrl;
+        root.mediaFile = root.urlToLocalPath(rawUrl);
+        root.mediaFileName = root.fileNameFromUrl(rawUrl);
+        root.mediaFileBase = root.mediaFileName.length > 0
+            ? root.mediaFileName.replace(/\.[^.]+$/, "") : "";
         root.artUrl = chosen.trackArtUrl || Theme.avatar;
         root.position = chosen.position || 0;
         root.length = chosen.length || 0;

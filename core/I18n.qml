@@ -46,6 +46,7 @@ Singleton {
         "未在播放": "Not playing",
         "未知曲目": "Unknown track",
         "未知藝術家": "Unknown artist",
+        "未知媒体": "Unknown media",
         "未连接": "Not connected",
         "未连接设备": "No devices connected",
         "正在启动…": "Launching…",

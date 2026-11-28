@@ -38,17 +38,47 @@ Singleton {
         if (!MprisController.hasPlayer) return;
         var title = MprisController.title || "";
         var artist = MprisController.artist || "";
-        var key = artist + "|" + title;
+        var album = MprisController.album || "";
+        var app = MprisController.mediaApp || "";
+        var appId = MprisController.mediaAppId || "";
+        var file = MprisController.mediaFile || "";
+        var fileBase = MprisController.mediaFileBase || "";
+        var key = app + "|" + file + "|" + artist + "|" + album + "|" + title;
         if (key === lastQuery && (status === "loading" || status === "ready" || status === "empty"))
             return;
         lastQuery = key;
         status = "loading";
         source = "local";
-        localProc.command = ["bash", "-c",
-            "title=\"$1\"; artist=\"$2\"; dir=\"$HOME/.config/osu-pop/lyrics\"; [ -d \"$dir\" ] || exit 1; " +
-            "for f in \"$dir\"/*.lrc \"$dir\"/*.LRC; do [ -f \"$f\" ] || continue; b=$(basename \"$f\"); " +
-            "case \"$b\" in *\"$title\"*|*\"$artist\"*) cat \"$f\"; exit 0;; esac; done; exit 1",
-            "_", title, artist];
+        var script = [
+            'file="$1"; base="$2"; app="$3"; appId="$4"; title="$5"; artist="$6"; dir="$HOME/.config/osu-pop/lyrics"',
+            'if [ -n "$file" ] && [ -f "$file" ]; then',
+            '  for side in "${file%.*}.lrc" "$file.lrc"; do',
+            '    if [ -f "$side" ]; then printf "__MEDIA__\\n"; cat "$side"; exit 0; fi',
+            '  done',
+            'fi',
+            '[ -d "$dir" ] || exit 1',
+            'for f in "$dir"/*.lrc "$dir"/*/*.lrc; do',
+            '  [ -f "$f" ] || continue; b=$(basename "$f"); b=${b%.*}',
+            '  if [ -n "$base" ] && [ "${b,,}" = "${base,,}" ]; then printf "__MEDIA__\\n"; cat "$f"; exit 0; fi',
+            'done',
+            'if [ -n "$app" ] || [ -n "$appId" ]; then',
+            '  for adir in "$dir/$app" "$dir/$appId"; do',
+            '    [ -d "$adir" ] || continue',
+            '    for f in "$adir"/*.lrc; do',
+            '      [ -f "$f" ] || continue; b=$(basename "$f"); b=${b%.*}',
+            '      if [ -n "$base" ] && [ "${b,,}" = "${base,,}" ]; then printf "__APP__\\n"; cat "$f"; exit 0; fi',
+            '      if [ -n "$title" ] && [[ "${b,,}" == *"${title,,}"* ]]; then printf "__APP__\\n"; cat "$f"; exit 0; fi',
+            '    done',
+            '  done',
+            'fi',
+            'for f in "$dir"/*.lrc "$dir"/*/*.lrc; do',
+            '  [ -f "$f" ] || continue; b=$(basename "$f"); b=${b%.*}',
+            '  if [ -n "$title" ] && [[ "${b,,}" == *"${title,,}"* ]]; then printf "__LOCAL__\\n"; cat "$f"; exit 0; fi',
+            '  if [ -n "$artist" ] && [[ "${b,,}" == *"${artist,,}"* ]]; then printf "__LOCAL__\\n"; cat "$f"; exit 0; fi',
+            'done',
+            'exit 1'
+        ].join("\n");
+        localProc.command = ["bash", "-c", script, "_", file, fileBase, app, appId, title, artist];
         localProc.running = true;
     }
 
@@ -139,6 +169,8 @@ Singleton {
         function onTitleChanged() { root.schedule(); }
         function onArtistChanged() { root.schedule(); }
         function onHasPlayerChanged() { root.schedule(); }
+        function onMediaAppChanged() { root.schedule(); }
+        function onMediaFileChanged() { root.schedule(); }
     }
 
     Timer {
@@ -161,17 +193,34 @@ Singleton {
         stderr: StdioCollector { id: localErr }
         onExited: function(exitCode, exitStatus) {
             if (exitCode === 0 && localOut.text.trim().length > 0) {
-                root.lines = root.parseLrc(localOut.text);
-                root.source = "本地 LRC";
+                var payload = localOut.text;
+                var kind = "本地 LRC";
+                if (payload.indexOf("__MEDIA__\n") === 0) {
+                    payload = payload.substring("__MEDIA__\n".length);
+                    kind = "本地 LRC · 媒体文件";
+                } else if (payload.indexOf("__APP__\n") === 0) {
+                    payload = payload.substring("__APP__\n".length);
+                    kind = "本地 LRC · 媒体软件";
+                } else if (payload.indexOf("__LOCAL__\n") === 0) {
+                    payload = payload.substring("__LOCAL__\n".length);
+                }
+                root.lines = root.parseLrc(payload);
+                root.source = kind
+                    + (MprisController.mediaApp.length > 0 ? " · " + MprisController.mediaApp : "")
+                    + (MprisController.mediaFileName.length > 0 ? " · " + MprisController.mediaFileName : "");
                 root.status = root.lines.length > 0 ? "ready" : "empty";
                 root.updateCurrent(true);
                 return;
             }
-            root.source = "LRCLIB";
-            onlineProc.command = ["curl", "-sG", "--max-time", "8",
+            var args = ["curl", "-sG", "--max-time", "8",
                 "--data-urlencode", "track_name=" + MprisController.title,
-                "--data-urlencode", "artist_name=" + MprisController.artist,
-                "https://lrclib.net/api/get"];
+                "--data-urlencode", "artist_name=" + MprisController.artist];
+            if (MprisController.album.length > 0)
+                args.push("--data-urlencode", "album_name=" + MprisController.album);
+            if (MprisController.length > 0)
+                args.push("--data-urlencode", "duration=" + Math.round(MprisController.length));
+            args.push("https://lrclib.net/api/get");
+            onlineProc.command = args;
             onlineProc.running = true;
         }
     }
@@ -183,6 +232,9 @@ Singleton {
         onExited: function(exitCode, exitStatus) {
             if (exitCode === 0 && onlineOut.text.trim().length > 0) {
                 root.parseOnline(onlineOut.text);
+                root.source = "LRCLIB"
+                    + (MprisController.mediaApp.length > 0 ? " · " + MprisController.mediaApp : "")
+                    + (MprisController.mediaFileName.length > 0 ? " · " + MprisController.mediaFileName : "");
             } else {
                 root.lines = [];
                 root.status = "empty";
