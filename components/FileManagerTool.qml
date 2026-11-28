@@ -86,71 +86,73 @@ Item {
         anchors.fill: parent
         spacing: 8
 
-        Row {
+        Item {
             width: parent.width
             height: 36
-            spacing: 4
 
-            Text {
+            Row {
+                id: controlsRow
+                anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                text: "FILES"
-                color: Theme.pinkLight
-                font.family: Theme.fontDisplay
-                font.pixelSize: 8
-                font.weight: Font.ExtraBold
-                font.letterSpacing: 1.4
-            }
+                height: 36
+                spacing: 4
 
-            BarButton {
-                anchors.verticalCenter: parent.verticalCenter
-                icon: "arrow_upward"
-                tooltip: I18n.t("上级目录")
-                buttonSize: 28
-                iconSize: 17
-                onClicked: root.navigate(root.parentPath())
-            }
-            BarButton {
-                anchors.verticalCenter: parent.verticalCenter
-                icon: "home"
-                tooltip: I18n.t("主目录")
-                buttonSize: 28
-                iconSize: 17
-                onClicked: root.navigate(Quickshell.env("HOME") || "/")
-            }
-            BarButton {
-                anchors.verticalCenter: parent.verticalCenter
-                icon: "refresh"
-                tooltip: I18n.t("刷新")
-                buttonSize: 28
-                iconSize: 17
-                onClicked: {
-                    folderModel.folder = "";
-                    folderModel.folder = "file://" + root.path;
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "FILES"
+                    color: Theme.pinkLight
+                    font.family: Theme.fontDisplay
+                    font.pixelSize: 8
+                    font.weight: Font.ExtraBold
+                    font.letterSpacing: 1.4
                 }
-            }
-            BarButton {
-                anchors.verticalCenter: parent.verticalCenter
-                icon: "create_new_folder"
-                tooltip: I18n.t("新建文件夹")
-                buttonSize: 28
-                iconSize: 17
-                onClicked: root.makeFolder()
-            }
-            BarButton {
-                anchors.verticalCenter: parent.verticalCenter
-                icon: "delete"
-                tooltip: I18n.t("移到回收站")
-                buttonSize: 28
-                iconSize: 17
-                onClicked: root.trashSelected()
-            }
-
-            Item {
-                width: Math.max(0, parent.width - 390)
-                height: 1
+                BarButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    icon: "arrow_upward"
+                    tooltip: I18n.t("上级目录")
+                    buttonSize: 28
+                    iconSize: 17
+                    onClicked: root.navigate(root.parentPath())
+                }
+                BarButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    icon: "home"
+                    tooltip: I18n.t("主目录")
+                    buttonSize: 28
+                    iconSize: 17
+                    onClicked: root.navigate(Quickshell.env("HOME") || "/")
+                }
+                BarButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    icon: "refresh"
+                    tooltip: I18n.t("刷新")
+                    buttonSize: 28
+                    iconSize: 17
+                    onClicked: {
+                        folderModel.folder = "";
+                        folderModel.folder = "file://" + root.path;
+                    }
+                }
+                BarButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    icon: "create_new_folder"
+                    tooltip: I18n.t("新建文件夹")
+                    buttonSize: 28
+                    iconSize: 17
+                    onClicked: root.makeFolder()
+                }
+                BarButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    icon: "delete"
+                    tooltip: I18n.t("移到回收站")
+                    buttonSize: 28
+                    iconSize: 17
+                    onClicked: root.trashSelected()
+                }
             }
 
             Rectangle {
+                anchors.horizontalCenter: parent.horizontalCenter
                 anchors.verticalCenter: parent.verticalCenter
                 width: 470
                 height: 30

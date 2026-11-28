@@ -94,7 +94,7 @@ ShellRoot {
             id: bottomWindow
             required property var modelData
             screen: modelData
-            visible: Settings.showDock
+            visible: Settings.showDock && Compositor.centerBarAvailable
             anchors { bottom: true; left: true; right: true }
             implicitHeight: 104
             color: "transparent"
@@ -103,11 +103,11 @@ ShellRoot {
             WlrLayershell.namespace: "osu-pop-dock"
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-            mask: Region { item: Settings.showDock ? dock.pill : null }
+            mask: Region { item: Settings.showDock && Compositor.centerBarAvailable ? dock.pill : null }
 
             Dock {
                 id: dock
-                visible: Settings.showDock
+                visible: Settings.showDock && Compositor.centerBarAvailable
                 anchors.left: parent.left
                 anchors.leftMargin: 20
                 anchors.bottom: parent.bottom
