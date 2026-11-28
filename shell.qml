@@ -44,7 +44,7 @@ ShellRoot {
             screen: modelData
             anchors { top: true; left: true; right: true; bottom: true }
             color: "transparent"
-            exclusiveZone: 0
+            exclusiveZone: -1
             WlrLayershell.layer: WlrLayer.Bottom
             WlrLayershell.namespace: "osu-pop-desktop"
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
@@ -65,7 +65,7 @@ ShellRoot {
         screen: shell.targetScreen
         anchors { top: true; left: true; right: true; bottom: true }
         color: "transparent"
-        exclusiveZone: 0
+        exclusiveZone: -1
         WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.namespace: "osu-pop-menu"
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
@@ -143,7 +143,7 @@ ShellRoot {
         screen: shell.targetScreen
         anchors { top: true; left: true; right: true; bottom: true }
         color: "transparent"
-        exclusiveZone: 0
+        exclusiveZone: -1
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "osu-pop-dashboard"
         WlrLayershell.keyboardFocus: UIState.bottomDrawerOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
@@ -168,7 +168,7 @@ ShellRoot {
         screen: shell.targetScreen
         anchors { top: true; left: true; right: true; bottom: true }
         color: "transparent"
-        exclusiveZone: 0
+        exclusiveZone: -1
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "osu-pop-overlay"
         WlrLayershell.keyboardFocus: UIState.overlay !== "" ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
@@ -184,7 +184,7 @@ ShellRoot {
         screen: shell.targetScreen
         anchors { top: true; left: true; right: true; bottom: true }
         color: "transparent"
-        exclusiveZone: 0
+        exclusiveZone: -1
         WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.namespace: "osu-pop-osd"
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
@@ -200,7 +200,7 @@ ShellRoot {
         screen: shell.targetScreen
         anchors { top: true; left: true; right: true; bottom: true }
         color: "transparent"
-        exclusiveZone: 0
+        exclusiveZone: -1
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "osu-pop-toasts"
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
