@@ -1098,20 +1098,54 @@ FocusScope {
                         SettingRow {
                             width: parent.width
                             icon: "view_week"
+                            title: I18n.t("桌面概览布局")
+                            description: I18n.t("横向铺满，或竖排固定在概览区域最右侧；竖向默认 3 个。")
+                            Row {
+                                spacing: 6
+                                OsuButton {
+                                    text: I18n.t("横向")
+                                    icon: "view_week"
+                                    height: 34
+                                    horizontalPadding: 10
+                                    outlined: Settings.overviewLayout !== "horizontal"
+                                    onClicked: Settings.overviewLayout = "horizontal"
+                                }
+                                OsuButton {
+                                    text: I18n.t("竖向")
+                                    icon: "view_column"
+                                    height: 34
+                                    horizontalPadding: 10
+                                    outlined: Settings.overviewLayout !== "vertical"
+                                    onClicked: Settings.overviewLayout = "vertical"
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
+                            icon: "view_week"
                             title: I18n.t("桌面概览数量")
                             description: I18n.t("固定展示的桌面卡片数量，默认 5 个。")
                             Row {
                                 spacing: 12
                                 OsuSlider {
                                     width: 250
-                                    value: Settings.overviewDesktopCount
-                                    from: 3
+                                    value: Settings.overviewLayout === "vertical"
+                                        ? Settings.overviewVerticalCount
+                                        : Settings.overviewDesktopCount
+                                    from: Settings.overviewLayout === "vertical" ? 1 : 3
                                     to: 10
-                                    onMoved: value => Settings.overviewDesktopCount = Math.round(value)
+                                    onMoved: value => {
+                                        if (Settings.overviewLayout === "vertical")
+                                            Settings.overviewVerticalCount = Math.round(value);
+                                        else
+                                            Settings.overviewDesktopCount = Math.round(value);
+                                    }
                                 }
                                 Text {
                                     width: 52
-                                    text: Math.round(Settings.overviewDesktopCount) + I18n.t(" 个")
+                                    text: Math.round(Settings.overviewLayout === "vertical"
+                                        ? Settings.overviewVerticalCount : Settings.overviewDesktopCount) + I18n.t(" 个")
                                     color: Theme.textSoft
                                     font.family: Theme.fontDisplay
                                     font.pixelSize: 11

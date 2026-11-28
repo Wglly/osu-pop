@@ -52,7 +52,7 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 - **Media expansion**: opening the media panel keeps both the center bar and its spectrum rays visible; the panel height is adjustable and top-bar popovers shrink to their content.
 - **Top-bar spectrum**: an optional live audio visualizer widget lives in the top bar.
 - **Dock pinning**: use the `+` button to open the launcher in pin mode; hover an app and click `×` to remove it. Dock entries prefer real app icons and fall back to simplified symbols.
-- **Desktop overview**: the top of the bottom dashboard shows per-workspace window thumbnails; drag a thumbnail onto any workspace card to move that window. The dashboard minimum height is `780px`; the overview shows 5 desktops by default and can be adjusted to 3–10 in Settings → Bottom bar.
+- **Desktop overview**: per-workspace window thumbnails in the dashboard; drag a thumbnail to any workspace card to move the window. The dashboard minimum height is `780px`. The overview can fill horizontally or stack vertically on the right; horizontal defaults to 5 desktops and vertical to 3, both adjustable in Settings → Bottom bar.
 - **Bottom tools**: the center-bar Files and Terminal buttons open the dashboard file manager / built-in terminal instead of launching external apps.
 - **Keep awake**: a coffee button in the top bar blocks idle/sleep via `systemd-inhibit`; toggle it anytime and move it with the top-bar layout editor.
 - **Clickable workspaces**: workspace dots in the top bar switch workspaces on click, supporting both the new Hyprland Lua dispatcher and older dispatch commands.
@@ -83,6 +83,9 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 | ![Quick settings](screenshots/quick.png) | ![Volume OSD](screenshots/osd.png) |
 | **Launcher** | **Settings** |
 | ![Launcher](screenshots/launcher.png) | ![Settings](screenshots/settings.png) |
+| **Desktop overview** | **Vertical overview** |
+| ![Desktop overview](screenshots/desktop-overview.png) | ![Vertical overview](screenshots/desktop-overview-vertical.png) |
+
 | **English dashboard** | **English settings** |
 | ![English dashboard](screenshots/dashboard-en.png) | ![English settings](screenshots/settings-en.png) |
 | **Weather panel** | **Weather card** |

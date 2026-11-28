@@ -54,6 +54,8 @@ Singleton {
     property alias bottomDrawerEnabled: adapter.bottomDrawerEnabled
     property alias bottomDrawerHeight: adapter.bottomDrawerHeight
     property alias overviewDesktopCount: adapter.overviewDesktopCount
+    property alias overviewLayout: adapter.overviewLayout
+    property alias overviewVerticalCount: adapter.overviewVerticalCount
     property alias bottomDrawerAnimationMs: adapter.bottomDrawerAnimationMs
 
     readonly property string avatarSource: {
@@ -118,6 +120,8 @@ Singleton {
         root.bottomDrawerEnabled = true;
         root.bottomDrawerHeight = 780;
         root.overviewDesktopCount = 5;
+        root.overviewLayout = "horizontal";
+        root.overviewVerticalCount = 3;
         root.bottomDrawerAnimationMs = 520;
     }
 
@@ -218,6 +222,8 @@ Singleton {
             property bool bottomDrawerEnabled: true
             property int bottomDrawerHeight: 780
             property int overviewDesktopCount: 5
+            property string overviewLayout: "horizontal"
+            property int overviewVerticalCount: 3
             property int bottomDrawerAnimationMs: 520
         }
     }

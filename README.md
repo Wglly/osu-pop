@@ -31,7 +31,7 @@
 - **媒体展开**：打开媒体详情时中间栏与中心频谱线保持可见；媒体面板高度可调，状态栏弹层按内容收紧空白。
 - **状态栏频谱**：顶栏可选音频可视化组件，实时显示频谱柱。
 - **Dock 固定应用**：Dock 右侧 `+` 打开启动器并点击应用固定；悬停应用右上角 `×` 移除。Dock 优先显示应用图标，缺失时回退到简化符号图标。
-- **桌面概览**：底部仪表盘顶部按工作区展示窗口内容缩略图，拖动缩略图到任意工作区卡片即可移动窗口；底部栏最小高度为 `780px`；概览默认固定显示 5 个桌面，可在设置 → 底部栏调整为 3–10 个。
+- **桌面概览**：底部仪表盘顶部按工作区展示窗口内容缩略图，拖动缩略图到任意工作区卡片即可移动窗口；底部栏最小高度为 `780px`。概览支持横向铺满或竖向固定在右侧；横向默认 5 个、竖向默认 3 个，均可在设置 → 底部栏调整。
 - **底部工具入口**：中间栏「文件」和「终端」按钮直接打开底部仪表盘的文件管理器 / 内置终端，不再启动外部应用。
 - **保持唤醒**：顶栏咖啡杯按钮通过 `systemd-inhibit` 阻止空闲/睡眠，可随时开关；可在设置 → 顶栏中调整位置。
 - **工作区点击**：顶栏工作区圆点支持鼠标点击切换，兼容 Hyprland 新版 Lua dispatcher 与旧版指令。
@@ -93,6 +93,9 @@
 | ![English dashboard](screenshots/dashboard-en.png) | ![Dashboard news](screenshots/dashboard.png) |
 | **User avatar** | **Avatar settings** |
 | ![User avatar](screenshots/avatar.png) | ![Avatar settings](screenshots/avatar-settings.png) |
+| **Desktop overview** | **Vertical overview** |
+| ![Desktop overview](screenshots/desktop-overview.png) | ![Vertical overview](screenshots/desktop-overview-vertical.png) |
+
 | **Desktop center bar** | **Media + lyrics identification** |
 | ![Desktop center bar](screenshots/desktop-centerbar.png) | ![Media identification](screenshots/media-app-file.png) |
 

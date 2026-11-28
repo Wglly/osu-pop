@@ -9,7 +9,10 @@ Item {
     implicitHeight: 210
     clip: false
 
-    readonly property int desktopCount: Math.max(1, Math.min(10, Number(Settings.overviewDesktopCount) || 5))
+    readonly property bool vertical: Settings.overviewLayout === "vertical"
+    readonly property int desktopCount: vertical
+        ? Math.max(1, Math.min(10, Number(Settings.overviewVerticalCount) || 3))
+        : Math.max(1, Math.min(10, Number(Settings.overviewDesktopCount) || 5))
 
     // Always render a fixed number of desktops, using existing workspaces
     // where available and synthetic empty slots for the rest.
@@ -68,6 +71,17 @@ Item {
         return null;
     }
 
+    function verticalCardAt(px, py) {
+        for (var i = 0; i < verticalColumn.children.length; ++i) {
+            var card = verticalColumn.children[i];
+            if (!card || card.modelData === undefined) continue;
+            if (px >= card.x && px <= card.x + card.width
+                    && py >= card.y && py <= card.y + card.height)
+                return card;
+        }
+        return null;
+    }
+
     Item {
         anchors.left: parent.left
         anchors.right: parent.right
@@ -101,6 +115,7 @@ Item {
         anchors.topMargin: 24
         height: 178
         spacing: 8
+        visible: !root.vertical
 
         Repeater {
             model: root.workspaces
@@ -149,7 +164,7 @@ Item {
 
                     Item {
                         width: parent.width
-                        height: 84
+                        height: parent.height - 23
 
                         Row {
                             anchors.centerIn: parent
@@ -266,4 +281,145 @@ Item {
             }
         }
     }
+    Column {
+        id: verticalColumn
+        visible: root.vertical
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.topMargin: 24
+        width: 360
+        height: 178
+        spacing: 5
+
+        Repeater {
+            model: root.workspaces
+            delegate: Rectangle {
+                id: vCard
+                required property var modelData
+                readonly property var wins: root.windowsFor(vCard.modelData)
+                readonly property bool active: String(vCard.modelData.id) === String(Compositor.activeWorkspace ? Compositor.activeWorkspace.id : "")
+                width: verticalColumn.width
+                height: (verticalColumn.height - verticalColumn.spacing * Math.max(0, root.workspaces.length - 1)) / Math.max(1, root.workspaces.length)
+                radius: Theme.corner(10)
+                color: vCard.active ? "#1dff66aa" : "#0bffffff"
+                border.width: vCard.active ? 1 : 0
+                border.color: "#66ff66aa"
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Compositor.switchWorkspace(root.workspaceToken(vCard.modelData))
+                }
+
+                Row {
+                    anchors.fill: parent
+                    anchors.margins: 5
+                    spacing: 5
+
+                    Text {
+                        width: 22
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: String(vCard.modelData.idx ?? vCard.modelData.id)
+                        color: vCard.active ? Theme.pinkLight : "#ffffffff"
+                        font.family: Theme.fontDisplay
+                        font.pixelSize: 10
+                        font.weight: Font.ExtraBold
+                    }
+
+                    Item {
+                        width: parent.width - 62
+                        height: parent.height
+
+                        Row {
+                            anchors.centerIn: parent
+                            height: parent.height
+                            spacing: 4
+                            Repeater {
+                                model: vCard.wins.slice(0, 2)
+                                delegate: Item {
+                                    id: vPreview
+                                    required property var modelData
+                                    readonly property var captureSource: DesktopWindows.sourceFor(modelData)
+                                    width: Math.min(150, (vCard.width - 72) / 2)
+                                    height: parent.height
+                                    property bool dragged: false
+
+                                    Rectangle {
+                                        anchors.fill: parent
+                                        radius: Theme.corner(6)
+                                        color: "#101a1420"
+                                        border.width: 1
+                                        border.color: "#2affffff"
+                                        clip: true
+                                        ScreencopyView {
+                                            anchors.fill: parent
+                                            captureSource: vPreview.captureSource
+                                            live: false
+                                            paintCursor: false
+                                        }
+                                        Image {
+                                            anchors.centerIn: parent
+                                            width: 20
+                                            height: 20
+                                            source: Theme.logo
+                                            visible: !vPreview.captureSource
+                                            fillMode: Image.PreserveAspectFit
+                                            opacity: 0.5
+                                        }
+                                    }
+
+                                    MouseArea {
+                                        id: dragV
+                                        anchors.fill: parent
+                                        z: 2
+                                        cursorShape: dragV.drag.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                                        drag.target: vPreview
+                                        drag.axis: Drag.XAndYAxis
+                                        onPressed: vPreview.dragged = false
+                                        onPositionChanged: {
+                                            if (dragV.drag.active) vPreview.dragged = true;
+                                        }
+                                        onClicked: {
+                                            if (!vPreview.dragged && Compositor.focusWindow(vPreview.modelData.id))
+                                                UIState.showToast(vPreview.modelData.appId, I18n.t("已切换到窗口"), "window");
+                                            vPreview.dragged = false;
+                                        }
+                                        onReleased: {
+                                            if (vPreview.dragged) {
+                                                var pt = dragV.mapToItem(verticalColumn, dragV.mouseX, dragV.mouseY);
+                                                var target = root.verticalCardAt(pt.x, pt.y);
+                                                if (target && target.modelData)
+                                                    Compositor.moveWindowToWorkspace(vPreview.modelData.id, target.modelData.id);
+                                            }
+                                            vPreview.x = 0;
+                                            vPreview.y = 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        Text {
+                            anchors.centerIn: parent
+                            visible: vCard.wins.length === 0
+                            text: I18n.t("空桌面")
+                            color: Theme.textFaint
+                            font.family: Theme.fontBody
+                            font.pixelSize: 8
+                        }
+                    }
+
+                    Text {
+                        width: 24
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: vCard.wins.length > 2 ? "+" + (vCard.wins.length - 2) : String(vCard.wins.length)
+                        color: Theme.textFaint
+                        font.family: Theme.fontDisplay
+                        font.pixelSize: 8
+                    }
+                }
+            }
+        }
+    }
+
 }
