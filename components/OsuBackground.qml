@@ -228,4 +228,14 @@ Item {
             }
         }
     }
+    Image {
+        anchors.fill: parent
+        source: Theme.arcaeaBackground
+        fillMode: Image.PreserveAspectCrop
+        visible: Theme.arcaea
+        cache: true
+        asynchronous: true
+        smooth: true
+    }
+
 }

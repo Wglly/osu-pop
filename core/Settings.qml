@@ -15,6 +15,7 @@ Singleton {
 
     // Public, persisted options. Keep these flat so the JSON stays readable.
     property alias language: adapter.language
+    property alias uiTheme: adapter.uiTheme
     property alias backgroundIndex: adapter.backgroundIndex
     property alias backgroundRotation: adapter.backgroundRotation
     property alias backgroundDim: adapter.backgroundDim
@@ -80,12 +81,14 @@ Singleton {
 
     function resetAppearance() {
         root.language = "zh_CN";
+        root.uiTheme = "osu";
         root.backgroundRotation = true;
         root.backgroundDim = 0.34;
         root.triangles = true;
         root.reduceMotion = false;
         root.panelOpacity = 0.93;
         root.cornerScale = 1.0;
+        Theme.cornerScale = 1.0;
         root.accentPulse = true;
         root.audioVisualizer = true;
         root.audioSensitivity = 1.35;
@@ -125,7 +128,14 @@ Singleton {
         root.bottomDrawerAnimationMs = 520;
     }
 
-    Component.onCompleted: ensureDir.running = true
+    onUiThemeChanged: Theme.arcaea = uiTheme === "arcaea"
+    onCornerScaleChanged: Theme.cornerScale = cornerScale
+
+    Component.onCompleted: {
+        Theme.arcaea = uiTheme === "arcaea";
+        Theme.cornerScale = cornerScale;
+        ensureDir.running = true;
+    }
 
     Process {
         id: ensureDir
@@ -183,6 +193,7 @@ Singleton {
             id: adapter
 
             property string language: "zh_CN"
+            property string uiTheme: "osu"
             property int backgroundIndex: 0
             property bool backgroundRotation: true
             property real backgroundDim: 0.40

@@ -158,7 +158,7 @@ Item {
         InversePanel {
             anchors.fill: parent
             mode: "bottom"
-            fillColor: "#ff15101b"
+            fillColor: Theme.panelOpaque
             strokeColor: "#35ffffff"
         }
 

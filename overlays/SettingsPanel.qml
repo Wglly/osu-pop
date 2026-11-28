@@ -63,7 +63,7 @@ FocusScope {
         InversePanel {
             anchors.fill: parent
             mode: "left"
-            fillColor: "#ff1b1721"
+            fillColor: Theme.panelOpaque
             strokeColor: "#2effffff"
         }
 
@@ -317,6 +317,32 @@ FocusScope {
                         width: parent.width
                         spacing: 10
                         visible: UIState.settingsSection === 0
+
+                        SettingRow {
+                            width: parent.width
+                            icon: "palette"
+                            title: I18n.t("界面主题")
+                            description: I18n.t("osu! 主题保留圆角；Arcaea 主题使用独立深色几何 UI、直角和晶体重心图标。")
+                            Row {
+                                spacing: 6
+                                OsuButton {
+                                    text: I18n.t("osu! 主题")
+                                    icon: "sports_esports"
+                                    height: 34
+                                    horizontalPadding: 12
+                                    outlined: Settings.uiTheme !== "osu"
+                                    onClicked: Settings.uiTheme = "osu"
+                                }
+                                OsuButton {
+                                    text: I18n.t("Arcaea 主题")
+                                    icon: "diamond"
+                                    height: 34
+                                    horizontalPadding: 12
+                                    outlined: Settings.uiTheme !== "arcaea"
+                                    onClicked: Settings.uiTheme = "arcaea"
+                                }
+                            }
+                        }
 
                         SettingRow {
                             width: parent.width

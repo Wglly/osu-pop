@@ -85,7 +85,7 @@ Item {
         width: dockRow.implicitWidth + 18
         height: 58
         radius: Theme.corner(18)
-        color: "#e6211b28"
+        color: Theme.arcaea ? "#e6080d1a" : "#e6211b28"
         border.width: 1
         border.color: "#2effffff"
 

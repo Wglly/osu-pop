@@ -31,7 +31,7 @@ FocusScope {
         width: 420
         height: 500
         radius: Theme.corner(24)
-        color: "#f51a1523"
+        color: Theme.panel
         border.width: 1
         border.color: "#2effffff"
         opacity: root.visible ? 1 : 0

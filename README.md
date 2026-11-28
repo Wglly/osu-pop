@@ -51,6 +51,7 @@
 - **贴点击位置展开**：音量/电池/用户 → 快速设置；Wi-Fi → Wi-Fi 面板；蓝牙 → 蓝牙面板；时钟 → 日历；媒体 → 播放器，全部定位在点击组件下方。
 - **通知贴边**：通知中心贴住屏幕右上边缘向内滑入，外侧直角、内侧圆角，外缘不留缝。
 - **资源详情**：顶栏 CPU / 内存组件可单独展开资源面板，显示 CPU、内存、运行时间与 Top 进程。
+- **界面主题**：设置 → 外观 → 界面主题可切换 `osu!` / `Arcaea`。Arcaea 使用独立的深色几何背景、晶体中心图标、霓虹配色和全套直角；osu! 主题保留原有圆角与粉色风格。
 - **多语言**：设置 → 外观可在简体中文 / English 之间切换；菜单、顶栏、设置、通知、仪表盘和内置工具都会跟着切换。
 - **壁纸切换过渡**：切换桌面壁纸时使用 1.35 秒交叉淡入淡出，等新图加载完成后再开始过渡，避免闪白。
 - **全局圆角**：外观设置中的圆角系数会统一缩放所有卡片、面板、通知和仪表盘圆角；设置/通知与顶栏的交界处保留内圆角，与屏幕接触的外侧边保持平直；底部仪表盘同理。
@@ -93,6 +94,12 @@
 | ![English dashboard](screenshots/dashboard-en.png) | ![Dashboard news](screenshots/dashboard.png) |
 | **User avatar** | **Avatar settings** |
 | ![User avatar](screenshots/avatar.png) | ![Avatar settings](screenshots/avatar-settings.png) |
+| **Arcaea theme** | **Arcaea menu** |
+| ![Arcaea theme](screenshots/theme-arcaea.png) | ![Arcaea menu](screenshots/theme-arcaea-menu.png) |
+
+| **osu! theme** | **Vertical overview** |
+| ![osu! theme](screenshots/theme-osu.png) | ![Vertical overview](screenshots/desktop-overview-vertical.png) |
+
 | **Desktop overview** | **Vertical overview** |
 | ![Desktop overview](screenshots/desktop-overview.png) | ![Vertical overview](screenshots/desktop-overview-vertical.png) |
 
@@ -216,6 +223,7 @@ bind = SUPER SHIFT, F, exec, qs ipc -c osu-pop call osu dashboardTool files
 - `showDock` / `showNowPlaying` / `showTips`
 - `mediaStyle`：`cover`（专辑封面）或 `icon`（游戏工具栏音乐图标）
 - `use24h` / `showSeconds`
+- `uiTheme`：`osu` 或 `arcaea`
 - `userName` / `avatarPath` / `userTag`
 - `weatherLocation`：天气城市，默认 `auto`
 - `gameCommand`（默认 `osu-lazer`）

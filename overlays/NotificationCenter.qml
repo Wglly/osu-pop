@@ -53,7 +53,7 @@ FocusScope {
         InversePanel {
             anchors.fill: parent
             mode: "right"
-            fillColor: "#fc1a1523"
+            fillColor: Theme.panel
             strokeColor: "#2effffff"
         }
 

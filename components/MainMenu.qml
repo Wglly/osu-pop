@@ -125,7 +125,7 @@ Item {
         anchors.verticalCenterOffset: 16
         width: parent.width
         height: Theme.menuStripHeight * Settings.centerBarScale
-        color: "#e638333d"
+        color: Theme.arcaea ? "#e6080d1a" : "#e638333d"
         Behavior on height { NumberAnimation { duration: 280; easing.type: Easing.OutQuint } }
         opacity: root.state === "initial" ? 0 : 1
         visible: opacity > 0.01
@@ -185,9 +185,23 @@ Item {
 
             OsuLogo {
                 id: osuLogoComponent
+                visible: !Theme.arcaea
                 anchors.centerIn: parent
                 logoSize: Theme.logoSize
                 scale: UIState.menuState === "initial" ? 1.18 : 1.0
+                Behavior on scale { NumberAnimation { duration: 620; easing.type: Easing.OutQuint } }
+                onActivated: {
+                    if (UIState.menuState === "initial")
+                        UIState.menuState = "top";
+                    else
+                        UIState.menuState = "initial";
+                }
+            }
+            ArcaeaLogo {
+                visible: Theme.arcaea
+                anchors.centerIn: parent
+                logoSize: Theme.logoSize
+                scale: UIState.menuState === "initial" ? 1.08 : 0.94
                 Behavior on scale { NumberAnimation { duration: 620; easing.type: Easing.OutQuint } }
                 onActivated: {
                     if (UIState.menuState === "initial")

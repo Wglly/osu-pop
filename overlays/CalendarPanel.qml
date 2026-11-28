@@ -59,7 +59,7 @@ FocusScope {
             Behavior on y { NumberAnimation { duration: 300; easing.type: Easing.OutQuint } }
         }
         Behavior on opacity { NumberAnimation { duration: 180 } }
-        color: "#f51a1523"
+        color: Theme.panel
         border.width: 1
         border.color: "#2effffff"
 
