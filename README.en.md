@@ -48,6 +48,8 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 - **Global corner radius**: one slider scales every corner. Settings/notification panels keep rounded inner junctions where they meet the top bar, while the outer side touching the screen stays square; the bottom dashboard follows the same rule.
 - **Weather**: current condition and temperature in the top bar, a weather panel, a dashboard card with a 3-day forecast, and `Settings → Desktop → Weather city` (`auto` uses network geolocation).
 - **User avatar**: Settings → Desktop → User avatar accepts a local path, image URL or file picker, with reset; the top bar, quick settings and dashboard user card update together.
+- **Keep awake**: a coffee button in the top bar blocks idle/sleep via `systemd-inhibit`; toggle it anytime and move it with the top-bar layout editor.
+- **Clickable workspaces**: workspace dots in the top bar switch workspaces on click, supporting both the new Hyprland Lua dispatcher and older dispatch commands.
 - **Rounded top bar**: the top-bar background follows the global corner radius; its bottom corners are rounded while the screen-side top edge stays square.
 - **Coordinated icon hover**: hovering a center-bar option enlarges its icon and shrinks the others, while the leftmost grey Settings icon keeps its size.
 - **News in the dashboard**: Arch Linux / CachyOS / osu! digest; previous/next controls.
@@ -162,7 +164,7 @@ Common options:
 - `cornerScale`: global corner radius (0 = square, 1 = default, 2 = double)
 - `mediaStyle`: `cover` or `icon`
 - `showDock` / `showNowPlaying` / `showTips`
-- `topbarLayout`: e.g. `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R`
+- `topbarLayout`: e.g. `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R`
 - `centerBarEnabled` / `centerBarScale` / `centerBarShear`
 - `showCenterSettings` / `showCenterGame` / `showCenterFiles` / `showCenterTerminal` / `showCenterCollapse`
 - `bottomDrawerEnabled` / `bottomDrawerHeight` / `bottomDrawerAnimationMs`

@@ -101,7 +101,7 @@ Singleton {
         root.avatarPath = "";
         root.weatherLocation = "auto";
         root.backgroundIndex = 0;
-        root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R";
+        root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R";
         root.mediaStyle = "cover";
         root.mediaPanelHeight = 340;
         root.centerBarEnabled = true;
@@ -199,7 +199,7 @@ Singleton {
             property bool accentPulse: true
             property bool audioVisualizer: true
             property real audioSensitivity: 1.35
-            property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R"
+            property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R"
             property string mediaStyle: "cover"
             property real mediaPanelHeight: 340
             property bool centerBarEnabled: true

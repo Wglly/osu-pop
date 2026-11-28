@@ -28,6 +28,8 @@
 - **桌面化主菜单**：左侧灰色按钮为 `设置`，蓝色按钮打开 `游戏`，另外两个为 `文件 / 终端`，最右侧按钮为 `收起`；所有按钮都是与状态栏平行的平行四边形。
 - **不遮挡窗口**：主菜单只在当前工作区没有窗口时映射；打开应用后自动让位，滚轮和按键交还给应用。
 - **osu! 风格交互**：悬停/点击音效、图标弹性缩放、标志回弹，桌面滚轮触发大号圆形音量 OSD。
+- **保持唤醒**：顶栏咖啡杯按钮通过 `systemd-inhibit` 阻止空闲/睡眠，可随时开关；可在设置 → 顶栏中调整位置。
+- **工作区点击**：顶栏工作区圆点支持鼠标点击切换，兼容 Hyprland 新版 Lua dispatcher 与旧版指令。
 - **顶栏**：媒体控制（专辑封面版 / 游戏音乐图标版）、时钟、工作区、系统状态、**Wi-Fi、蓝牙、CPU/内存、亮度**、通知和用户卡片。
 - **独立网络面板**：Wi-Fi 与蓝牙各有自己的下拉面板，可开关无线电、扫描、查看网络/设备列表并连接。
 - **媒体面板高度**：设置 → 桌面 → 媒体面板高度，可在 `300–480px` 之间自由调整，默认 `340px`，封面会自动缩放适配。
@@ -202,7 +204,7 @@ bind = SUPER SHIFT, F, exec, qs ipc -c osu-pop call osu dashboardTool files
 - `weatherLocation`：天气城市，默认 `auto`
 - `gameCommand`（默认 `osu-lazer`）
 - `dnd`
-- `topbarLayout`：顶栏组件位置，例如 `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,bell:R,profile:R`（`:L` / `:C` / `:R` 分别表示左/中/右）
+- `topbarLayout`：顶栏组件位置，例如 `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R`（`:L` / `:C` / `:R` 分别表示左/中/右）
 - 底部仪表盘与工具没有额外必填配置；通过底部胶囊或 IPC `dashboard` 打开。
 - 歌词会先查找 `~/.config/osu-pop/lyrics/*.lrc`，找不到时请求 LRCLIB；需要网络与 `curl`。
 - `centerBarEnabled` / `centerBarScale` / `centerBarShear`：中间栏总开关、大小（0.75–1.25）和按钮角度（0–32°）

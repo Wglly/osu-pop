@@ -197,8 +197,14 @@ Singleton {
     function switchWorkspace(id) {
         if (isNiri)
             actionProc.command = ["niri", "msg", "action", "focus-workspace", String(id)];
-        else if (isHyprland)
-            actionProc.command = ["hyprctl", "dispatch", "workspace", String(id)];
+        else if (isHyprland) {
+            // Hyprland 0.57 uses the Lua dispatcher API, while older builds
+            // accept the classic form. Try both without showing errors.
+            actionProc.command = ["bash", "-c",
+                "hyprctl dispatch workspace \"$1\" >/dev/null 2>&1 || "
+                + "hyprctl dispatch \"hl.dsp.focus({ workspace = $1 })\" >/dev/null 2>&1",
+                "_", String(id)];
+        }
         else
             return;
         actionProc.running = true;
