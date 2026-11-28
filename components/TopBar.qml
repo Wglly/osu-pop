@@ -51,6 +51,8 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         height: 44
         spacing: 7
+        scale: Math.max(0.6, Math.min(1.6, Settings.topbarScale))
+        transformOrigin: Item.Left
 
         Repeater {
             model: root.layout.L
@@ -68,6 +70,8 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         height: 44
         spacing: 6
+        scale: Math.max(0.6, Math.min(1.6, Settings.topbarScale))
+        transformOrigin: Item.Center
 
         Repeater {
             model: root.layout.C
@@ -86,6 +90,8 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         height: 44
         spacing: 4
+        scale: Math.max(0.6, Math.min(1.6, Settings.topbarScale))
+        transformOrigin: Item.Right
 
         Repeater {
             model: root.layout.R

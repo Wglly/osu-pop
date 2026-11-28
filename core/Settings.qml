@@ -34,6 +34,8 @@ Singleton {
     property alias showSeconds: adapter.showSeconds
     property alias panelOpacity: adapter.panelOpacity
     property alias cornerScale: adapter.cornerScale
+    property alias topbarHeight: adapter.topbarHeight
+    property alias topbarScale: adapter.topbarScale
     property alias userName: adapter.userName
     property alias avatarPath: adapter.avatarPath
     property alias weatherLocation: adapter.weatherLocation
@@ -101,6 +103,8 @@ Singleton {
         root.panelOpacity = 0.93;
         root.cornerScale = 1.0;
         Theme.cornerScale = 1.0;
+        root.topbarHeight = 60;
+        root.topbarScale = 1.0;
         root.accentPulse = true;
         root.audioVisualizer = true;
         root.audioSensitivity = 1.35;
@@ -156,10 +160,12 @@ Singleton {
         Theme.inFalsus = uiTheme === "in-falsus";
     }
     onCornerScaleChanged: Theme.cornerScale = cornerScale
+    onTopbarHeightChanged: Theme.barHeight = topbarHeight
 
     Component.onCompleted: {
         Theme.inFalsus = uiTheme === "in-falsus";
         Theme.cornerScale = cornerScale;
+        Theme.barHeight = topbarHeight;
         WallpaperService.directory = wallpaperDir;
         ensureDir.running = true;
     }
@@ -239,6 +245,8 @@ Singleton {
             property bool showSeconds: false
             property real panelOpacity: 0.93
             property real cornerScale: 1.0
+            property real topbarHeight: 60
+            property real topbarScale: 1.0
             property string userName: "sennyou"
             property string avatarPath: ""
             property string weatherLocation: "auto"

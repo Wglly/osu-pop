@@ -234,6 +234,8 @@ bind = SUPER SHIFT, F, exec, qs ipc -c osu-pop call osu dashboardTool files
 - `weatherLocation`：天气城市，默认 `auto`
 - `gameCommand`（默认 `osu-lazer`）
 - `dnd`
+- `topbarHeight`：顶栏高度
+- `topbarScale`：顶栏内容缩放
 - `topbarLayout`：顶栏组件位置，例如 `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R`（`:L` / `:C` / `:R` 分别表示左/中/右）
 - 底部仪表盘与工具没有额外必填配置；通过底部胶囊或 IPC `dashboard` 打开。
 - 歌词会先查找 `~/.config/osu-pop/lyrics/*.lrc`，找不到时请求 LRCLIB；需要网络与 `curl`。

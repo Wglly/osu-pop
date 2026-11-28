@@ -174,6 +174,8 @@ Common options:
 - `cornerScale`: global corner radius (0 = square, 1 = default, 2 = double)
 - `mediaStyle`: `cover` or `icon`
 - `showDock` / `showNowPlaying` / `showTips`
+- `topbarHeight`: top bar height
+- `topbarScale`: top bar content scale
 - `topbarLayout`: e.g. `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R`
 - `centerBarEnabled` / `centerBarScale` / `centerBarShear`
 - `showCenterSettings` / `showCenterGame` / `showCenterFiles` / `showCenterTerminal` / `showCenterCollapse`

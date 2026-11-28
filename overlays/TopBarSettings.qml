@@ -25,6 +25,60 @@ Column {
         wrapMode: Text.WordWrap
     }
 
+    SettingRow {
+        width: parent.width
+        icon: "height"
+        title: I18n.t("顶栏高度")
+        description: I18n.t("调整顶栏占用高度与窗口预留区域。")
+        Row {
+            spacing: 12
+            OsuSlider {
+                width: 200
+                value: Settings.topbarHeight
+                from: 48
+                to: 100
+                onMoved: value => Settings.topbarHeight = Math.round(value)
+            }
+            Text {
+                width: 46
+                anchors.verticalCenter: parent.verticalCenter
+                text: Math.round(Settings.topbarHeight) + " px"
+                color: Theme.textSoft
+                font.family: Theme.fontDisplay
+                font.pixelSize: 11
+                font.weight: Font.Bold
+                horizontalAlignment: Text.AlignRight
+            }
+        }
+    }
+
+    SettingRow {
+        width: parent.width
+        icon: "zoom_out_map"
+        title: I18n.t("顶栏缩放")
+        description: I18n.t("整体缩放顶栏图标、文字与组件尺寸。")
+        Row {
+            spacing: 12
+            OsuSlider {
+                width: 200
+                value: Settings.topbarScale
+                from: 0.7
+                to: 1.4
+                onMoved: value => Settings.topbarScale = Math.round(value * 100) / 100
+            }
+            Text {
+                width: 46
+                anchors.verticalCenter: parent.verticalCenter
+                text: Math.round(Settings.topbarScale * 100) + "%"
+                color: Theme.textSoft
+                font.family: Theme.fontDisplay
+                font.pixelSize: 11
+                font.weight: Font.Bold
+                horizontalAlignment: Text.AlignRight
+            }
+        }
+    }
+
     Row {
         id: preview
         width: parent.width

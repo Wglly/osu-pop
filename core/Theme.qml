@@ -49,7 +49,7 @@ QtObject {
     readonly property int radiusSmall: 8
     readonly property int radius: 14
     readonly property int radiusLarge: 22
-    readonly property int barHeight: 60
+    property real barHeight: 60
     readonly property int buttonHeight: 152
     readonly property int buttonWidth: 192
     readonly property int logoSize: 310
