@@ -23,6 +23,7 @@ FocusScope {
         else if (UIState.overlay === "weather") weather.forceActiveFocus();
         else if (UIState.overlay === "bluetooth") bluetooth.forceActiveFocus();
         else if (UIState.overlay === "exit") exitConfirm.forceActiveFocus();
+        else if (UIState.overlay === "power") powerMenu.forceActiveFocus();
     }
 
     Connections {
@@ -96,6 +97,11 @@ FocusScope {
     ExitConfirm {
         id: exitConfirm
         visible: UIState.overlay === "exit"
+        z: 10
+    }
+    PowerMenu {
+        id: powerMenu
+        visible: UIState.overlay === "power"
         z: 10
     }
 }

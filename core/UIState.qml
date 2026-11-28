@@ -9,7 +9,7 @@ Singleton {
     // away without terminating the shell or touching the session.
     property bool menuVisible: true
     property string menuState: "initial" // initial | top
-    property string overlay: ""         // launcher | settings | notifications | quick | calendar | media | exit
+    property string overlay: ""         // launcher | settings | notifications | quick | calendar | media | power | exit
     property int settingsSection: 0
     property string launcherQuery: ""
     property int tipIndex: 0

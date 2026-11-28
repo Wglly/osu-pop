@@ -1466,6 +1466,7 @@ FocusScope {
                                 }
                             }
                         }
+                        PowerSettings { width: parent.width }
                     }
 
                     // ---------------------------------------------------- about

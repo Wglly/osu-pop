@@ -379,6 +379,17 @@ FocusScope {
                 }
             }
 
+            OsuButton {
+                visible: Settings.powerQuickButton
+                text: I18n.t("电源")
+                icon: "power_settings_new"
+                accent: Theme.exitPink
+                textColor: "#ff1a1420"
+                height: 38
+                width: parent.width
+                onClicked: UIState.openOverlay("power")
+            }
+
             Row {
                 width: parent.width
                 spacing: 10

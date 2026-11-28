@@ -184,6 +184,9 @@ Common options:
 - `uiTheme`: `osu` or `in-falsus`
 - `inFalsusBackgroundIndex`: independent in-falsus wallpaper index
 - `wallpaperDir`: custom wallpaper folder
+- `powerShowLock` / `powerShowLogout` / `powerShowSuspend` / `powerShowReboot` / `powerShowShutdown`: power menu action toggles
+- `powerConfirm`: confirm before executing
+- `powerQuickButton`: Quick Settings power button
 - `userName` / `avatarPath` / `userTag`
 - `weatherLocation`: weather city, default `auto`
 - `gameCommand` (default `osu-lazer`)

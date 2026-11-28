@@ -36,6 +36,13 @@ Singleton {
     property alias cornerScale: adapter.cornerScale
     property alias topbarHeight: adapter.topbarHeight
     property alias topbarScale: adapter.topbarScale
+    property alias powerShowLock: adapter.powerShowLock
+    property alias powerShowLogout: adapter.powerShowLogout
+    property alias powerShowSuspend: adapter.powerShowSuspend
+    property alias powerShowReboot: adapter.powerShowReboot
+    property alias powerShowShutdown: adapter.powerShowShutdown
+    property alias powerConfirm: adapter.powerConfirm
+    property alias powerQuickButton: adapter.powerQuickButton
     property alias userName: adapter.userName
     property alias avatarPath: adapter.avatarPath
     property alias weatherLocation: adapter.weatherLocation
@@ -130,6 +137,13 @@ Singleton {
         root.wallpaperDir = "";
         root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R";
         root.topbarDisabled = "";
+        root.powerShowLock = true;
+        root.powerShowLogout = true;
+        root.powerShowSuspend = true;
+        root.powerShowReboot = true;
+        root.powerShowShutdown = true;
+        root.powerConfirm = true;
+        root.powerQuickButton = true;
         root.mediaStyle = "cover";
         root.mediaPanelHeight = 340;
         root.centerBarEnabled = true;
@@ -260,6 +274,13 @@ Singleton {
             property real audioSensitivity: 1.35
             property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R"
             property string topbarDisabled: ""
+            property bool powerShowLock: true
+            property bool powerShowLogout: true
+            property bool powerShowSuspend: true
+            property bool powerShowReboot: true
+            property bool powerShowShutdown: true
+            property bool powerConfirm: true
+            property bool powerQuickButton: true
             property string mediaStyle: "cover"
             property real mediaPanelHeight: 340
             property bool centerBarEnabled: true

@@ -301,6 +301,7 @@ ShellRoot {
             UIState.openBottomDrawer();
         }
         function exitConfirm(): void { UIState.openOverlay("exit"); }
+        function power(): void { UIState.openOverlay("power"); }
         function closeOverlay(): void { UIState.closeOverlay(); }
         function wallpaper(): void { Settings.nextBackground(); }
         function volumeUp(): void { Audio.adjust(0.03); }
