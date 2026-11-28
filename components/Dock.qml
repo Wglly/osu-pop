@@ -23,11 +23,21 @@ Item {
             out.push({
                 "match": token,
                 "fallback": token,
-                "icon": entry && entry.icon ? entry.icon : "apps",
+                "icon": root.simplifiedIcon(token),
                 "label": entry ? entry.name : token
             });
         }
         return out;
+    }
+
+    function simplifiedIcon(token) {
+        var s = String(token || "").toLowerCase();
+        if (s.indexOf("terminal") >= 0 || s.indexOf("alacritty") >= 0 || s.indexOf("foot") >= 0) return "terminal";
+        if (s.indexOf("nautilus") >= 0 || s.indexOf("file") >= 0 || s.indexOf("dolphin") >= 0) return "folder_open";
+        if (s.indexOf("brave") >= 0 || s.indexOf("firefox") >= 0 || s.indexOf("chrom") >= 0) return "public";
+        if (s.indexOf("code") >= 0 || s.indexOf("editor") >= 0) return "code";
+        if (s.indexOf("osu") >= 0) return "sports_esports";
+        return "apps";
     }
 
     function unpin(token) {
@@ -142,19 +152,22 @@ Item {
 
                     Symbol {
                         anchors.centerIn: parent
+                        visible: appIcon.status !== Image.Ready
                         name: appDelegate.modelData.icon
                         size: 23
                         color: "#ffffffff"
                         opacity: 0.9
                     }
                     Image {
+                        id: appIcon
                         anchors.centerIn: parent
-                        width: 28
-                        height: 28
+                        width: 30
+                        height: 30
                         source: appDelegate.entry && appDelegate.entry.icon ? Quickshell.iconPath(appDelegate.entry.icon, true) : ""
                         smooth: true
-                        sourceSize.width: 28
-                        sourceSize.height: 28
+                        sourceSize.width: 30
+                        sourceSize.height: 30
+                        mipmap: true
                     }
 
                     Rectangle {
