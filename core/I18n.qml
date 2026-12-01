@@ -234,6 +234,8 @@ Singleton {
         "桌面组件": "Desktop widgets",
         "显示 Dock": "Show Dock",
         "左下角的应用程序快捷栏。": "Application quick bar at the bottom left.",
+        "左下角应用程序快捷栏；有窗口时移到左下角自动显示，离开后收起。": "The bottom-left application dock; when windows are open, move to the bottom-left to reveal it and leave to hide it.",
+
         "显示正在播放": "Show now playing",
         "顶栏的 MPRIS 媒体控制组件。": "MPRIS media controls in the top bar.",
         "媒体面板高度": "Media panel height",
