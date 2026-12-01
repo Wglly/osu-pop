@@ -145,7 +145,7 @@ IPC examples:
 
 ```conf
 bind = SUPER, SPACE, exec, qs ipc -c osu-pop call osu toggleLauncher
-bind = SUPER SHIFT, D, exec, qs ipc -c osu-pop call osu toggleDashboardOverlay
+bind = SUPER, D, exec, qs ipc -c osu-pop call osu toggleDashboardOverlay
 ```
 
 ## Menu actions
@@ -227,7 +227,7 @@ install.sh                 Registers ~/.config/quickshell/osu-pop
 - Wi-Fi uses `nmcli`, Bluetooth uses `bluetoothctl`, lyrics use LRCLIB/curl.
 - The bottom dashboard is hidden while an application is focused.
 - Weather uses `wttr.in` and requires network access; location data is approximate.
-- `Super+Shift+D` opens the bottom dashboard above applications; press again or Esc to close.
+- `Mod+D` (niri) or `Super+D` (Hyprland) opens the bottom dashboard above applications; press again or Esc to close.
 
 - Tested on both **niri** and **Hyprland 0.57.2**. The center menu is a desktop-layer component: it sits on the wallpaper, is naturally covered by application windows, and never steals input from them.
 - The Quickshell build may warn about a Qt 6.12.0 / 6.12.1 minor mismatch; this does not affect operation.
