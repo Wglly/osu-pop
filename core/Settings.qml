@@ -34,6 +34,10 @@ Singleton {
     property alias showSeconds: adapter.showSeconds
     property alias panelOpacity: adapter.panelOpacity
     property alias cornerScale: adapter.cornerScale
+    property alias statusBarRadius: adapter.statusBarRadius
+    property alias bottomDrawerRadius: adapter.bottomDrawerRadius
+    property alias settingsPanelRadius: adapter.settingsPanelRadius
+    property alias notificationRadius: adapter.notificationRadius
     property alias topbarHeight: adapter.topbarHeight
     property alias topbarScale: adapter.topbarScale
     property alias powerShowLock: adapter.powerShowLock
@@ -111,6 +115,10 @@ Singleton {
         root.panelOpacity = 0.93;
         root.cornerScale = 1.0;
         Theme.cornerScale = 1.0;
+        root.statusBarRadius = 18;
+        root.bottomDrawerRadius = 24;
+        root.settingsPanelRadius = 24;
+        root.notificationRadius = 24;
         root.topbarHeight = 60;
         root.topbarScale = 1.0;
         root.accentPulse = true;
@@ -261,6 +269,10 @@ Singleton {
             property bool showSeconds: false
             property real panelOpacity: 0.93
             property real cornerScale: 1.0
+            property real statusBarRadius: 18
+            property real bottomDrawerRadius: 24
+            property real settingsPanelRadius: 24
+            property real notificationRadius: 24
             property real topbarHeight: 60
             property real topbarScale: 1.0
             property string userName: "sennyou"

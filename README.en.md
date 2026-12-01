@@ -187,6 +187,7 @@ Common options:
 - `powerShowLock` / `powerShowLogout` / `powerShowSuspend` / `powerShowReboot` / `powerShowShutdown`: power menu action toggles
 - `powerConfirm`: confirm before executing
 - `powerQuickButton`: Quick Settings power button
+- `statusBarRadius` / `bottomDrawerRadius` / `settingsPanelRadius` / `notificationRadius`: per-panel corner radii
 - `userName` / `avatarPath` / `userTag`
 - `weatherLocation`: weather city, default `auto`
 - `gameCommand` (default `osu-lazer`)

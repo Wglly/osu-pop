@@ -32,8 +32,8 @@ Item {
         anchors.fill: parent
         topLeftRadius: 0
         topRightRadius: 0
-        bottomLeftRadius: Theme.corner(18)
-        bottomRightRadius: Theme.corner(18)
+        bottomLeftRadius: Theme.corner(Settings.statusBarRadius)
+        bottomRightRadius: Theme.corner(Settings.statusBarRadius)
         border.width: 1
         border.color: "#2effffff"
         gradient: Gradient {

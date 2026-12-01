@@ -53,6 +53,7 @@ FocusScope {
         InversePanel {
             anchors.fill: parent
             mode: "right"
+            normalRadius: Theme.corner(Settings.notificationRadius)
             fillColor: Theme.panel
             strokeColor: "#2effffff"
         }

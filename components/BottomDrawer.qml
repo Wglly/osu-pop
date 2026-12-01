@@ -158,6 +158,7 @@ Item {
         InversePanel {
             anchors.fill: parent
             mode: "bottom"
+            normalRadius: Theme.corner(Settings.bottomDrawerRadius)
             fillColor: Theme.panelOpaque
             strokeColor: "#35ffffff"
         }

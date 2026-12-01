@@ -63,6 +63,7 @@ FocusScope {
         InversePanel {
             anchors.fill: parent
             mode: "left"
+            normalRadius: Theme.corner(Settings.settingsPanelRadius)
             fillColor: Theme.panelOpaque
             strokeColor: "#2effffff"
         }
@@ -94,6 +95,7 @@ FocusScope {
             InversePanel {
                 anchors.fill: parent
                 mode: "left"
+                normalRadius: Theme.corner(Settings.settingsPanelRadius)
                 fillColor: "#ff130f18"
                 strokeColor: "#1affffff"
                 showStroke: false
@@ -424,6 +426,110 @@ FocusScope {
                                 Text {
                                     width: 46
                                     text: Math.round(Settings.cornerScale * 100) + "%"
+                                    color: Theme.textSoft
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 11
+                                    font.weight: Font.Bold
+                                    horizontalAlignment: Text.AlignRight
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
+                            icon: "border_bottom"
+                            title: I18n.t("状态栏圆角")
+                            description: I18n.t("顶栏底部两侧圆角；Arcaea 主题固定直角。")
+                            Row {
+                                spacing: 12
+                                OsuSlider {
+                                    width: 250
+                                    value: Settings.statusBarRadius
+                                    from: 0
+                                    to: 40
+                                    onMoved: value => Settings.statusBarRadius = Math.round(value)
+                                }
+                                Text {
+                                    width: 46
+                                    text: Math.round(Settings.statusBarRadius) + " px"
+                                    color: Theme.textSoft
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 11
+                                    font.weight: Font.Bold
+                                    horizontalAlignment: Text.AlignRight
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
+                            icon: "vertical_align_top"
+                            title: I18n.t("底部展开栏圆角")
+                            description: I18n.t("仪表盘顶部圆角；Arcaea 主题固定直角。")
+                            Row {
+                                spacing: 12
+                                OsuSlider {
+                                    width: 250
+                                    value: Settings.bottomDrawerRadius
+                                    from: 0
+                                    to: 40
+                                    onMoved: value => Settings.bottomDrawerRadius = Math.round(value)
+                                }
+                                Text {
+                                    width: 46
+                                    text: Math.round(Settings.bottomDrawerRadius) + " px"
+                                    color: Theme.textSoft
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 11
+                                    font.weight: Font.Bold
+                                    horizontalAlignment: Text.AlignRight
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
+                            icon: "settings"
+                            title: I18n.t("设置面板圆角")
+                            description: I18n.t("设置栏与侧边栏内缘圆角；Arcaea 主题固定直角。")
+                            Row {
+                                spacing: 12
+                                OsuSlider {
+                                    width: 250
+                                    value: Settings.settingsPanelRadius
+                                    from: 0
+                                    to: 40
+                                    onMoved: value => Settings.settingsPanelRadius = Math.round(value)
+                                }
+                                Text {
+                                    width: 46
+                                    text: Math.round(Settings.settingsPanelRadius) + " px"
+                                    color: Theme.textSoft
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 11
+                                    font.weight: Font.Bold
+                                    horizontalAlignment: Text.AlignRight
+                                }
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
+                            icon: "notifications"
+                            title: I18n.t("通知栏圆角")
+                            description: I18n.t("通知中心内缘圆角；Arcaea 主题固定直角。")
+                            Row {
+                                spacing: 12
+                                OsuSlider {
+                                    width: 250
+                                    value: Settings.notificationRadius
+                                    from: 0
+                                    to: 40
+                                    onMoved: value => Settings.notificationRadius = Math.round(value)
+                                }
+                                Text {
+                                    width: 46
+                                    text: Math.round(Settings.notificationRadius) + " px"
                                     color: Theme.textSoft
                                     font.family: Theme.fontDisplay
                                     font.pixelSize: 11
