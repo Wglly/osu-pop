@@ -186,6 +186,7 @@ Item {
                                         anchors.fill: parent
                                         captureSource: winPreview.captureSource
                                         title: winPreview.modelData.title || winPreview.modelData.appId
+                                        appIcon: Quickshell.iconPath(winPreview.modelData.appId, true)
                                         cornerRadius: Theme.corner(8)
                                     }
 
@@ -313,6 +314,7 @@ Item {
                                         anchors.fill: parent
                                         captureSource: vPreview.captureSource
                                         title: vPreview.modelData.title || vPreview.modelData.appId
+                                        appIcon: Quickshell.iconPath(vPreview.modelData.appId, true)
                                         showTitle: false
                                         cornerRadius: Theme.corner(6)
                                     }

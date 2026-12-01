@@ -52,6 +52,7 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 - **Media expansion**: opening the media panel keeps both the center bar and its spectrum rays visible; the panel height is adjustable and top-bar popovers shrink to their content.
 - **Top-bar spectrum**: an optional live audio visualizer widget lives in the top bar.
 - **Dock pinning**: use the `+` button to open the launcher in pin mode; hover an app and click `×` to remove it. Dock entries prefer real app icons and fall back to simplified symbols.
+- **Overview window previews**: compositors with toplevel capture show window screenshots clipped to rounded corners with `ClippingRectangle`; environments such as niri without toplevel capture fall back to app-icon previews.
 - **Rounded window previews**: overview window captures are clipped to rounded corners with `ClippingRectangle`; drag a preview onto another desktop card to move the window.
 - **Desktop overview**: per-workspace window thumbnails in the dashboard; drag a thumbnail to any workspace card to move the window. The dashboard minimum height is `780px`. The overview can fill horizontally or stack vertically on the right; horizontal defaults to 5 desktops and vertical to 3, both adjustable in Settings → Bottom bar.
 - **Bottom tools**: the center-bar Files and Terminal buttons open the dashboard file manager / built-in terminal instead of launching external apps.

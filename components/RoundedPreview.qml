@@ -8,6 +8,7 @@ ClippingRectangle {
 
     property var captureSource: null
     property string title: ""
+    property string appIcon: ""
     property bool showTitle: true
     property real cornerRadius: Theme.corner(8)
     property color cardColor: "#101a1420"
@@ -19,6 +20,7 @@ ClippingRectangle {
     border.color: root.cardBorderColor
 
     ScreencopyView {
+        id: captureView
         anchors.fill: parent
         captureSource: root.captureSource
         live: false
@@ -27,12 +29,13 @@ ClippingRectangle {
 
     Image {
         anchors.centerIn: parent
-        width: 28
-        height: 28
-        source: Theme.logo
-        visible: !root.captureSource
+        width: 38
+        height: 38
+        source: root.appIcon.length > 0 ? root.appIcon : Theme.logo
+        visible: !captureView.hasContent
         fillMode: Image.PreserveAspectFit
-        opacity: 0.55
+        smooth: true
+        opacity: 0.88
     }
 
     Rectangle {
