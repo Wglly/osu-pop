@@ -94,7 +94,12 @@ ShellRoot {
             id: bottomWindow
             required property var modelData
             screen: modelData
-            visible: Settings.showDock && Compositor.centerBarAvailable
+
+            property bool dockRevealed: false
+            readonly property bool dockShouldShow: Settings.showDock
+                && (Compositor.centerBarAvailable || dockRevealed)
+
+            visible: Settings.showDock
             anchors { bottom: true; left: true; right: true }
             implicitHeight: 104
             color: "transparent"
@@ -103,17 +108,68 @@ ShellRoot {
             WlrLayershell.namespace: "osu-pop-dock"
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-            mask: Region { item: Settings.showDock && Compositor.centerBarAvailable ? dock.pill : null }
+            mask: Region {
+                item: !Settings.showDock
+                    ? null
+                    : (bottomWindow.dockShouldShow ? dock.pill : dockHotZone)
+            }
+
+            Timer {
+                id: dockHideTimer
+                interval: 380
+                repeat: false
+                onTriggered: {
+                    if (!dock.hovered)
+                        bottomWindow.dockRevealed = false;
+                }
+            }
+
+            Connections {
+                target: dock
+                function onHoveredChanged() {
+                    if (dock.hovered) {
+                        bottomWindow.dockRevealed = true;
+                        dockHideTimer.stop();
+                    } else {
+                        dockHideTimer.restart();
+                    }
+                }
+            }
 
             Dock {
                 id: dock
-                visible: Settings.showDock && Compositor.centerBarAvailable
+                z: 2
                 anchors.left: parent.left
                 anchors.leftMargin: 20
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 18
+
+                enabled: bottomWindow.dockShouldShow
+                opacity: bottomWindow.dockShouldShow ? 1 : 0
+                scale: bottomWindow.dockShouldShow ? 1 : 0.94
+                transformOrigin: Item.BottomLeft
+                transform: Translate {
+                    y: bottomWindow.dockShouldShow ? 0 : 14
+                    Behavior on y { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+                }
+                Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutQuad } }
+                Behavior on scale { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
             }
 
+            MouseArea {
+                id: dockHotZone
+                z: 1
+                anchors.left: parent.left
+                anchors.bottom: parent.bottom
+                width: Math.max(360, dock.pill.width + 48)
+                height: 72
+                visible: !bottomWindow.dockShouldShow
+                enabled: visible
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onEntered: bottomWindow.dockRevealed = true
+                onExited: dockHideTimer.restart()
+            }
         }
     }
 

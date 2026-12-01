@@ -9,6 +9,7 @@ Item {
 
     property alias pill: pill
     property var now: new Date()
+    property bool hovered: false
 
     width: pill.width
     height: pill.height
@@ -79,6 +80,11 @@ Item {
         UIState.showToast(I18n.t("已从 Dock 移除"), token, "remove");
     }
 
+
+    HoverHandler {
+        id: dockHover
+        onHoveredChanged: root.hovered = hovered
+    }
 
     Rectangle {
         id: pill

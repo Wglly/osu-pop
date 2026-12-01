@@ -894,7 +894,7 @@ FocusScope {
                             width: parent.width
                             icon: "dock"
                             title: I18n.t("显示 Dock")
-                            description: I18n.t("左下角的应用程序快捷栏。")
+                            description: I18n.t("左下角应用程序快捷栏；有窗口时移到左下角自动显示，离开后收起。")
                             ToggleSwitch {
                                 checked: Settings.showDock
                                 onToggled: value => Settings.showDock = value
