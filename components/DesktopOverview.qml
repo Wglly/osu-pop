@@ -182,48 +182,11 @@ Item {
 
                                     property bool dragged: false
 
-                                    Rectangle {
+                                    RoundedPreview {
                                         anchors.fill: parent
-                                        radius: Theme.corner(8)
-                                        color: "#101a1420"
-                                        border.width: 1
-                                        border.color: winPreview.captureSource ? "#33ffffff" : "#22ffffff"
-                                        clip: true
-
-                                        ScreencopyView {
-                                            id: capture
-                                            anchors.fill: parent
-                                            captureSource: winPreview.captureSource
-                                            live: false
-                                            paintCursor: false
-                                        }
-                                        Image {
-                                            anchors.centerIn: parent
-                                            width: 28
-                                            height: 28
-                                            source: Theme.logo
-                                            visible: !winPreview.captureSource
-                                            fillMode: Image.PreserveAspectFit
-                                            opacity: 0.55
-                                        }
-                                        Rectangle {
-                                            anchors.left: parent.left
-                                            anchors.right: parent.right
-                                            anchors.bottom: parent.bottom
-                                            height: 22
-                                            color: "#d90e0a12"
-                                            Text {
-                                                anchors.fill: parent
-                                                anchors.leftMargin: 6
-                                                anchors.rightMargin: 6
-                                                verticalAlignment: Text.AlignVCenter
-                                                text: winPreview.modelData.title || winPreview.modelData.appId
-                                                color: "#ffffffff"
-                                                font.family: Theme.fontBody
-                                                font.pixelSize: 8
-                                                elide: Text.ElideRight
-                                            }
-                                        }
+                                        captureSource: winPreview.captureSource
+                                        title: winPreview.modelData.title || winPreview.modelData.appId
+                                        cornerRadius: Theme.corner(8)
                                     }
 
                                     MouseArea {
@@ -246,7 +209,8 @@ Item {
                                         }
                                         onReleased: {
                                             if (winPreview.dragged) {
-                                                var pt = dragMouse.mapToItem(cardRow, dragMouse.mouseX, dragMouse.mouseY);
+                                                var pt = winPreview.mapToItem(cardRow,
+                                                    winPreview.width / 2, winPreview.height / 2);
                                                 var target = root.cardAt(pt.x, pt.y);
                                                 if (target && target.modelData)
                                                     Compositor.moveWindowToWorkspace(winPreview.modelData.id, target.modelData.id);
@@ -345,28 +309,12 @@ Item {
                                     height: parent.height
                                     property bool dragged: false
 
-                                    Rectangle {
+                                    RoundedPreview {
                                         anchors.fill: parent
-                                        radius: Theme.corner(6)
-                                        color: "#101a1420"
-                                        border.width: 1
-                                        border.color: "#2affffff"
-                                        clip: true
-                                        ScreencopyView {
-                                            anchors.fill: parent
-                                            captureSource: vPreview.captureSource
-                                            live: false
-                                            paintCursor: false
-                                        }
-                                        Image {
-                                            anchors.centerIn: parent
-                                            width: 20
-                                            height: 20
-                                            source: Theme.logo
-                                            visible: !vPreview.captureSource
-                                            fillMode: Image.PreserveAspectFit
-                                            opacity: 0.5
-                                        }
+                                        captureSource: vPreview.captureSource
+                                        title: vPreview.modelData.title || vPreview.modelData.appId
+                                        showTitle: false
+                                        cornerRadius: Theme.corner(6)
                                     }
 
                                     MouseArea {
@@ -387,7 +335,8 @@ Item {
                                         }
                                         onReleased: {
                                             if (vPreview.dragged) {
-                                                var pt = dragV.mapToItem(verticalColumn, dragV.mouseX, dragV.mouseY);
+                                                var pt = vPreview.mapToItem(verticalColumn,
+                                                    vPreview.width / 2, vPreview.height / 2);
                                                 var target = root.verticalCardAt(pt.x, pt.y);
                                                 if (target && target.modelData)
                                                     Compositor.moveWindowToWorkspace(vPreview.modelData.id, target.modelData.id);
