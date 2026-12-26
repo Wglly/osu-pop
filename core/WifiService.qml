@@ -8,14 +8,14 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    property bool radioEnabled: true
+    readonly property bool radioEnabled: !!Backend.network.radio
     property bool busy: false
     property bool scanning: false
-    property string activeSsid: ""
-    property int activeSignal: 0
+    readonly property string activeSsid: Backend.network.kind === "wifi" ? Backend.network.name : ""
+    readonly property int activeSignal: online ? Backend.network.signal : 0
     property string error: ""
-    property var networks: []
-    property bool initialized: false
+    readonly property var networks: Backend.network.items || []
+    readonly property bool initialized: Backend.network.radio !== undefined
 
     readonly property bool online: activeSsid.length > 0
     readonly property string summary: {
@@ -32,8 +32,7 @@ Singleton {
     }
 
     function refresh() {
-        if (!listProc.running)
-            listProc.running = true;
+        Backend.request({op:"network"})
     }
 
     function setEnabled(value) {
@@ -76,7 +75,6 @@ Singleton {
         connectTo(net.ssid, "");
     }
 
-    Component.onCompleted: refresh()
 
     Timer {
         interval: 15000
@@ -104,66 +102,6 @@ Singleton {
     }
 
     Process {
-        id: listProc
-        environment: ({ "LC_ALL": "C", "LANG": "C" })
-        command: ["bash", "-c", "echo RADIO; nmcli radio wifi 2>/dev/null; echo KNOWN; nmcli -t -f NAME,TYPE connection show 2>/dev/null | awk -F: '$2==\"802-11-wireless\"{print $1}'; echo NETS; nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY dev wifi 2>/dev/null | awk -F: 'BEGIN{FS=\":\"} $2!=\"\"{key=$2; sig=$3+0; act=($1==\"*\"); if(!(key in line) || act || (!active[key] && sig>best[key])){line[key]=$0; best[key]=sig; active[key]=act}} END{for(k in line) print line[k]}'"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var mode = "";
-                var known = ({});
-                var found = [];
-                var lines = text.split("\n");
-                for (var i = 0; i < lines.length; ++i) {
-                    var line = lines[i].trim();
-                    if (line === "RADIO") { mode = "radio"; continue; }
-                    if (line === "KNOWN") { mode = "known"; continue; }
-                    if (line === "NETS") { mode = "nets"; continue; }
-                    if (!line) continue;
-                    if (mode === "radio") {
-                        root.radioEnabled = line === "enabled";
-                    } else if (mode === "known") {
-                        known[line] = true;
-                    } else if (mode === "nets") {
-                        var parts = line.split(":");
-                        if (parts.length < 4) continue;
-                        var ssid = parts[1];
-                        if (!ssid) continue;
-                        var security = parts.slice(3).join(":");
-                        found.push({
-                            "ssid": ssid,
-                            "signal": parseInt(parts[2] || "0"),
-                            "security": security,
-                            "active": parts[0].trim() === "*",
-                            "known": known[ssid] === true,
-                            "open": security === "" || security === "--"
-                        });
-                    }
-                }
-                found.sort(function(a, b) {
-                    if (a.active !== b.active) return a.active ? -1 : 1;
-                    return b.signal - a.signal;
-                });
-                root.networks = found;
-                root.activeSsid = "";
-                root.activeSignal = 0;
-                for (var j = 0; j < found.length; ++j) {
-                    if (found[j].active) {
-                        root.activeSsid = found[j].ssid;
-                        root.activeSignal = found[j].signal;
-                        break;
-                    }
-                }
-                root.initialized = true;
-            }
-        }
-        stderr: StdioCollector { id: listErr }
-        onExited: function(exitCode, exitStatus) {
-            if (exitCode !== 0 && listErr.text.trim().length > 0)
-                root.error = listErr.text.trim();
-        }
-    }
-
-    Process {
         id: radioProc
         environment: ({ "LC_ALL": "C", "LANG": "C" })
         onExited: {
@@ -175,7 +113,7 @@ Singleton {
     Process {
         id: scanProc
         environment: ({ "LC_ALL": "C", "LANG": "C" })
-        command: ["bash", "-c", "nmcli dev wifi rescan"]
+        command: ["nmcli", "dev", "wifi", "rescan"]
         onExited: refreshAfter.restart()
     }
 

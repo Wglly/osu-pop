@@ -20,12 +20,13 @@ Item {
     readonly property var workspaces: {
         var actual = Compositor.workspaces;
         var out = [];
+        if (Compositor.name === "kwin") return actual.slice(0, root.desktopCount)
         for (var slot = 1; slot <= root.desktopCount; ++slot) {
             var found = null;
             for (var i = 0; i < actual.length; ++i) {
                 var ws = actual[i];
                 if (!ws) continue;
-                if (Number(ws.idx) === slot || Number(ws.id) === slot) {
+                if (Number(ws.idx) === slot) {
                     found = ws;
                     break;
                 }

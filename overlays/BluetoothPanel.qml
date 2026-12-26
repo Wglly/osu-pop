@@ -37,9 +37,9 @@ FocusScope {
         opacity: root.visible ? 1 : 0
         transform: Translate {
             y: root.visible ? 0 : -24
-            Behavior on y { NumberAnimation { duration: 280; easing.type: Easing.OutQuint } }
+            Behavior on y { Glide { profile: "DefaultSpatial" } }
         }
-        Behavior on opacity { NumberAnimation { duration: 180 } }
+        Behavior on opacity { Glide { profile: "FastEffects" } }
 
         MouseArea {
             anchors.fill: parent
@@ -185,7 +185,7 @@ FocusScope {
                 color: modelData.connected ? "#2aff66aa" : (devMouse.containsMouse ? "#13ffffff" : "#0bffffff")
                 border.width: modelData.connected ? 1 : 0
                 border.color: "#55ff66aa"
-                Behavior on color { ColorAnimation { duration: 140 } }
+                Behavior on color { Tint {} }
 
                 Rectangle {
                     anchors.left: parent.left

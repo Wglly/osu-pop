@@ -5,12 +5,15 @@ import "../core"
 Item {
     id: root
 
-    property bool active: Settings.centerBarEnabled
+    readonly property bool active: Settings.centerBarEnabled && UIState.menuVisible && Compositor.centerBarAvailable
+    readonly property real fitScale: Math.min(Settings.centerBarScale,
+        Math.max(0.1, (width - 72) / (200 + Theme.logoSize + Theme.buttonWidth * 4)), height / 580)
 
     anchors.fill: parent
-    visible: active
+    visible: opacity > 0.001
+    enabled: active && !UIState.bottomDrawerOpen && !UIState.overlay
     opacity: active ? 1 : 0
-    Behavior on opacity { NumberAnimation { duration: 320 } }
+    Behavior on opacity { Glide { profile: "SlowEffects" } }
 
     readonly property string state: UIState.menuState
     property alias rowItem: row
@@ -40,38 +43,25 @@ Item {
         return enabled[index] === true;
     }
 
-    function launchApp(name, fallback) {
-        Sound.select();
-        var entry = DesktopEntries.heuristicLookup(name);
-        if (entry) {
-            entry.execute();
-            UIState.showToast(entry.name, "正在启动…", "rocket_launch");
-        } else {
-            Quickshell.execDetached([fallback]);
-            UIState.showToast(name, "正在启动…", "rocket_launch");
-        }
-    }
-
     function activateSlot(index) {
-        Sound.select(index === 0 ? "play" : "select");
-        if (index === 0) {
-            Game.launch();
-        } else if (index === 1) {
-            // Keep the desktop menu's actions inside the dashboard: the file
-            // button opens the built-in file manager tool.
-            UIState.menuState = "initial";
-            UIState.bottomDrawerTool = "files";
-            UIState.openBottomDrawer();
-        } else if (index === 2) {
-            // The terminal button opens the built-in terminal in the bottom
-            // dashboard instead of spawning an external terminal window.
-            UIState.menuState = "initial";
-            UIState.bottomDrawerTool = "terminal";
-            UIState.openBottomDrawer();
-        } else if (index === 3) {
-            Sound.back();
-            UIState.menuState = "initial";
+        if (index === 3) {
+            Sound.back()
+            UIState.menuState = "initial"
+            return
         }
+        Sound.select(index === 0 ? "play" : "select")
+        if (index === 0) {
+            Game.launch()
+            return
+        }
+        if (!Settings.bottomDrawerEnabled) {
+            UIState.settingsSection = 5
+            UIState.openOverlay("settings")
+            return
+        }
+        UIState.menuState = "initial"
+        UIState.bottomDrawerTool = index === 1 ? "files" : "terminal"
+        UIState.openBottomDrawer()
     }
 
     function slotLabel(index) {
@@ -83,7 +73,7 @@ Item {
     }
 
     function slotAccent(index) {
-        return [Theme.purple, Theme.gold, Theme.lime, Theme.exitPink][index] || Theme.purple;
+        return (Theme.inFalsus ? [Theme.purple, Theme.gold, Theme.lime, Theme.exitPink] : ["#7053d6", "#efa618", "#98bf18", "#ed408b"])[index] || Theme.purple;
     }
 
     function slotHint(index) {
@@ -92,17 +82,9 @@ Item {
 
     WheelHandler {
         onWheel: event => {
-            Audio.adjust(event.angleDelta.y > 0 ? 0.03 : -0.03);
-        }
-    }
-
-    MouseArea {
-        anchors.fill: parent
-        acceptedButtons: Qt.NoButton
-        hoverEnabled: true
-        z: -1
-        onWheel: wheel => {
-            Audio.adjust(wheel.angleDelta.y > 0 ? 0.03 : -0.03);
+            if (!event.angleDelta.y) return
+            Audio.adjust(Math.max(-3, Math.min(3, event.angleDelta.y / 120)) * 0.03)
+            event.accepted = true
         }
     }
 
@@ -124,12 +106,12 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: 16
         width: parent.width
-        height: Theme.menuStripHeight * Settings.centerBarScale
-        color: Theme.inFalsus ? "#e6080d1a" : "#e638333d"
-        Behavior on height { NumberAnimation { duration: 280; easing.type: Easing.OutQuint } }
+        height: Theme.menuStripHeight * root.fitScale
+        color: Theme.inFalsus ? "#e6080d1a" : "#cf211b2a"
+        Behavior on height { Glide { profile: "DefaultSpatial" } }
         opacity: root.state === "initial" ? 0 : 1
         visible: opacity > 0.01
-        Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutQuint } }
+        Behavior on opacity { Glide { profile: "SlowEffects" } }
 
         Rectangle {
             anchors.fill: parent
@@ -153,14 +135,14 @@ Item {
     Row {
         id: row
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.horizontalCenterOffset: -24
+        anchors.horizontalCenterOffset: 0
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: 16
         spacing: 0
         z: 5
-        scale: Settings.centerBarScale
+        scale: root.fitScale
         transformOrigin: Item.Center
-        Behavior on scale { NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
+        Behavior on scale { Glide { profile: "DefaultSpatial" } }
 
         MenuButton {
             open: root.openMenuRow() && Settings.showCenterSettings
@@ -169,6 +151,7 @@ Item {
             mode: "settings"
             icon: "settings"
             accent: Theme.settingsGrey
+            caption: "OPTIONS"
             hint: "打开 shell 设置"
             shear: Theme.inFalsus ? 0 : Settings.centerBarShear
             onClicked: {
@@ -180,7 +163,8 @@ Item {
 
         Item {
             id: logoSlot
-            width: Theme.logoSize
+            z: 30
+            width: Theme.logoSize - 30
             height: Theme.menuStripHeight
 
             OsuLogo {
@@ -189,7 +173,7 @@ Item {
                 anchors.centerIn: parent
                 logoSize: Theme.logoSize
                 scale: UIState.menuState === "initial" ? 1.18 : 1.0
-                Behavior on scale { NumberAnimation { duration: 620; easing.type: Easing.OutQuint } }
+                Behavior on scale { Glide { profile: "SlowSpatial" } }
                 onActivated: {
                     if (UIState.menuState === "initial")
                         UIState.menuState = "top";
@@ -202,7 +186,7 @@ Item {
                 anchors.centerIn: parent
                 logoSize: Theme.logoSize
                 scale: UIState.menuState === "initial" ? 1.08 : 0.94
-                Behavior on scale { NumberAnimation { duration: 620; easing.type: Easing.OutQuint } }
+                Behavior on scale { Glide { profile: "SlowSpatial" } }
                 onActivated: {
                     if (UIState.menuState === "initial")
                         UIState.menuState = "top";
@@ -220,8 +204,8 @@ Item {
                 expandedWidth: Theme.buttonWidth
                 shear: Theme.inFalsus ? 0 : Settings.centerBarShear
                 iconScale: root.hoveredSlot === index
-                    ? 1.30
-                    : (root.hoveredSlot >= 0 ? 0.86 : -1)
+                    ? 1.17
+                    : (root.hoveredSlot >= 0 ? 0.94 : -1)
                 onHoveredChanged: {
                     if (hovered)
                         root.hoveredSlot = index;
@@ -231,6 +215,7 @@ Item {
                 label: root.slotLabel(index)
                 icon: root.slotIcon(index)
                 accent: root.slotAccent(index)
+                caption: ["PLAY", "FILES", "TERMINAL", "BACK"][index]
                 mode: "normal"
                 hint: root.slotHint(index)
                 onClicked: root.activateSlot(index)

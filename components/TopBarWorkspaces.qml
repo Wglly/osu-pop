@@ -11,7 +11,7 @@ Item {
 
     readonly property var workspaceModel: Compositor.workspaces.length > 0
         ? Compositor.workspaces
-        : [{ "id": 1, "idx": 1, "active": true, "urgent": false }, { "id": 2, "idx": 2 }]
+        : []
 
     Row {
         id: workspaceRow
@@ -33,7 +33,7 @@ Item {
                     color: wsDelegate.modelData.active ? Theme.pink : (wsMouse.containsMouse ? "#26ffffff" : "#12ffffff")
                     border.width: wsDelegate.modelData.active ? 0 : 1
                     border.color: "#22ffffff"
-                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Behavior on color { Tint {} }
                 }
                 Text {
                     anchors.centerIn: parent

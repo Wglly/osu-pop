@@ -9,7 +9,7 @@ FocusScope {
     visible: UIState.overlay !== ""
     opacity: visible ? 1 : 0
     focus: visible
-    Behavior on opacity { NumberAnimation { duration: 180 } }
+    Behavior on opacity { Glide { profile: "FastEffects" } }
 
     function focusOverlay() {
         if (UIState.overlay === "launcher") launcher.forceActiveFocus();

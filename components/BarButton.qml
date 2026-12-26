@@ -23,7 +23,7 @@ Item {
         color: root.active ? "#33ff66aa" : (mouse.containsMouse ? "#18ffffff" : "transparent")
         border.width: root.active ? 1 : 0
         border.color: "#66ff66aa"
-        Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on color { Tint {} }
     }
 
     Symbol {

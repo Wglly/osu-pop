@@ -6,12 +6,12 @@ Item {
 
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom
-    anchors.bottomMargin: 118
+    anchors.bottomMargin: 82
     width: tipRow.implicitWidth + 34
     height: 36
-    opacity: (Settings.centerBarEnabled && Settings.showTips && Compositor.centerBarAvailable && UIState.overlay !== "media") ? 1 : 0
+    opacity: (Settings.centerBarEnabled && UIState.menuVisible && UIState.menuState === "initial" && Settings.showTips && Compositor.centerBarAvailable && UIState.overlay !== "media") ? 1 : 0
     visible: opacity > 0.01
-    Behavior on opacity { NumberAnimation { duration: 260 } }
+    Behavior on opacity { Glide { profile: "DefaultEffects" } }
 
     readonly property var tips: [
         "点击中央的 osu! 标志展开主菜单",
@@ -65,7 +65,7 @@ Item {
 
     Timer {
         interval: 7200
-        running: UIState.menuVisible && Settings.centerBarEnabled && Settings.showTips
+        running: UIState.menuVisible && Settings.centerBarEnabled && UIState.menuVisible && UIState.menuState === "initial" && Settings.showTips
         repeat: true
         onTriggered: UIState.tipIndex = (UIState.tipIndex + 1) % root.tips.length
     }

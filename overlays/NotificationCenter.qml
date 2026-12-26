@@ -39,9 +39,9 @@ FocusScope {
         opacity: root.visible ? 1 : 0
         transform: Translate {
             x: root.visible ? 0 : 448
-            Behavior on x { NumberAnimation { duration: 420; easing.type: Easing.OutQuint } }
+            Behavior on x { Glide { profile: "SlowSpatial" } }
         }
-        Behavior on opacity { NumberAnimation { duration: 220 } }
+        Behavior on opacity { Glide { profile: "DefaultEffects" } }
 
         MouseArea {
             anchors.fill: parent

@@ -17,9 +17,9 @@ Singleton {
     readonly property bool plugged: charging || (battery ? battery.state === UPowerDeviceState.FullyCharged : false)
     readonly property string batteryIcon: charging ? "battery_charging_full" : (batteryPercent > 85 ? "battery_full" : (batteryPercent > 60 ? "battery_5_bar" : (batteryPercent > 35 ? "battery_3_bar" : (batteryPercent > 12 ? "battery_2_bar" : "battery_alert"))))
 
-    property string networkType: "offline"
-    property string networkName: ""
-    property int networkSignal: 0
+    property string networkType: Backend.network.kind || "offline"
+    property string networkName: Backend.network.name || ""
+    property int networkSignal: Backend.network.signal || 0
     readonly property bool online: networkType !== "offline"
     readonly property string networkIcon: networkType === "wifi" ? (networkSignal > 70 ? "wifi" : (networkSignal > 40 ? "network_wifi_2_bar" : "network_wifi_1_bar")) : (networkType === "wired" ? "lan" : "wifi_off")
 
@@ -29,10 +29,6 @@ Singleton {
 
     property string sessionDesktop: Quickshell.env("XDG_CURRENT_DESKTOP") || "Wayland"
     property string sessionType: Quickshell.env("XDG_SESSION_TYPE") || "wayland"
-
-    function refreshNetwork() {
-        if (!networkProc.running) networkProc.running = true;
-    }
 
     function refreshBrightness() {
         if (!brightnessGet.running) brightnessGet.running = true;
@@ -51,31 +47,8 @@ Singleton {
     }
 
     Component.onCompleted: {
-        refreshNetwork();
+        WifiService.refresh();
         refreshBrightness();
-    }
-
-    Timer {
-        interval: 20000
-        running: true
-        repeat: true
-        onTriggered: root.refreshNetwork()
-    }
-
-    Process {
-        id: networkProc
-        environment: ({ "LC_ALL": "C", "LANG": "C" })
-        command: ["bash", "-c", "w=$(nmcli -t -f ACTIVE,SSID,SIGNAL dev wifi 2>/dev/null | awk -F: '$1==\"yes\"{print $2\"|\"$3; exit}'); if [ -n \"$w\" ]; then echo \"wifi|$w\"; else e=$(nmcli -t -f TYPE,STATE,CONNECTION device status 2>/dev/null | awk -F: '$2==\"connected\" && $1!=\"wifi\"{print $3; exit}'); if [ -n \"$e\" ]; then echo \"wired|$e|100\"; else echo \"offline||0\"; fi; fi"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var line = text.trim();
-                if (!line) return;
-                var parts = line.split("|");
-                root.networkType = parts[0] || "offline";
-                root.networkName = parts[1] || "";
-                root.networkSignal = parseInt(parts[2] || "0");
-            }
-        }
     }
 
     Process {

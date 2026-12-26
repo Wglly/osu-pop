@@ -67,8 +67,9 @@ Item {
         target: root
         property: "fade"
         to: 1
-        duration: 1350
-        easing.type: Easing.InOutSine
+        duration: Motion.ms("SlowEffects")
+        easing.type: Easing.BezierSpline
+        easing.bezierCurve: Motion.curve("SlowEffects")
     }
 
     Item {
@@ -155,7 +156,7 @@ Item {
         source: Theme.triangles
         fillMode: Image.Tile
         opacity: Settings.triangles ? 0.20 : 0
-        Behavior on opacity { NumberAnimation { duration: 300 } }
+        Behavior on opacity { Glide { profile: "SlowEffects" } }
         visible: opacity > 0.01
 
         SequentialAnimation on x {

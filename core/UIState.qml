@@ -41,7 +41,16 @@ Singleton {
         overlay = name;
     }
 
+    onOverlayChanged: {
+        if (overlay !== "") closeBottomDrawer()
+        if (overlay !== "launcher") launcherPinMode = false
+    }
+
     function openLauncher(pinMode) {
+        if (overlay === "launcher" && launcherPinMode !== (pinMode === true)) {
+            launcherPinMode = pinMode === true
+            return
+        }
         launcherPinMode = pinMode === true;
         openOverlay("launcher");
     }
@@ -73,12 +82,14 @@ Singleton {
     }
 
     function openBottomDrawer() {
+        if (!Settings.bottomDrawerEnabled || !Compositor.centerBarAvailable) return
         overlay = "";
         bottomDrawerForced = false;
         bottomDrawerOpen = true;
     }
 
     function openDashboardOverlay() {
+        if (!Settings.bottomDrawerEnabled) return
         overlay = "";
         bottomDrawerForced = true;
         bottomDrawerOpen = true;

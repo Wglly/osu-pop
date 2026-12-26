@@ -37,7 +37,7 @@ Singleton {
 
     function enabled(action) {
         if (action === "lock") return Settings.powerShowLock;
-        if (action === "logout") return Settings.powerShowLogout;
+        if (action === "logout") return Settings.powerShowLogout && !!Quickshell.env("XDG_SESSION_ID");
         if (action === "suspend") return Settings.powerShowSuspend;
         if (action === "reboot") return Settings.powerShowReboot;
         if (action === "shutdown") return Settings.powerShowShutdown;
@@ -69,8 +69,7 @@ Singleton {
             var sid = Quickshell.env("XDG_SESSION_ID") || "";
             if (sid.length > 0)
                 return ["loginctl", "terminate-session", sid];
-            var user = Quickshell.env("USER") || "";
-            return user.length > 0 ? ["loginctl", "terminate-user", user] : [];
+            return [];
         }
         if (action === "suspend")
             return ["systemctl", "suspend"];

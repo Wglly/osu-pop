@@ -6,7 +6,7 @@ Item {
 
     visible: UIState.osdVisible
     opacity: UIState.osdVisible ? 1 : 0
-    Behavior on opacity { NumberAnimation { duration: 180 } }
+    Behavior on opacity { Glide { profile: "FastEffects" } }
 
     Item {
         anchors.left: parent.left

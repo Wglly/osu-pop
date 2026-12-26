@@ -278,7 +278,7 @@ Item {
 
                 Text {
                     width: parent.width
-                    text: I18n.t("采样间隔 3.5 秒\n数据来自 /proc 与 top")
+                    text: I18n.t("采样间隔 3 秒\n数据来自 /proc")
                     color: Theme.textFaint
                     font.family: Theme.fontBody
                     font.pixelSize: 7

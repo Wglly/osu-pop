@@ -9,6 +9,10 @@ Item {
 
     readonly property var layout: TopBarLayout.parsed
 
+    readonly property real fit: Math.min(Math.max(0.6, Math.min(1.6, Settings.topbarScale)),
+        Math.max(1, width - 68) / Math.max(1, leftGroup.width + centerGroup.width + rightGroup.width),
+        (height - 4) / 44)
+
     function componentFor(id) {
         if (id === "logo") return logoComp;
         if (id === "workspaces") return workspacesComp;
@@ -51,7 +55,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         height: 44
         spacing: 7
-        scale: Math.max(0.6, Math.min(1.6, Settings.topbarScale))
+        scale: root.fit
         transformOrigin: Item.Left
 
         Repeater {
@@ -66,12 +70,13 @@ Item {
 
     Row {
         id: centerGroup
-        anchors.horizontalCenter: parent.horizontalCenter
+        x: Math.max(32 + leftGroup.width * root.fit,
+            Math.min((root.width - width * root.fit) / 2, root.width - 32 - (rightGroup.width + width) * root.fit))
         anchors.verticalCenter: parent.verticalCenter
         height: 44
         spacing: 6
-        scale: Math.max(0.6, Math.min(1.6, Settings.topbarScale))
-        transformOrigin: Item.Center
+        scale: root.fit
+        transformOrigin: Item.Left
 
         Repeater {
             model: root.layout.C
@@ -90,7 +95,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         height: 44
         spacing: 4
-        scale: Math.max(0.6, Math.min(1.6, Settings.topbarScale))
+        scale: root.fit
         transformOrigin: Item.Right
 
         Repeater {

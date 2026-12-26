@@ -19,7 +19,7 @@ Item {
         color: root.checked ? root.accent : "#20ffffff"
         border.width: 1
         border.color: root.checked ? "#40ffffff" : "#28ffffff"
-        Behavior on color { ColorAnimation { duration: 180 } }
+        Behavior on color { Tint {} }
     }
 
     Rectangle {
@@ -30,7 +30,7 @@ Item {
         y: 3
         x: root.checked ? root.width - width - 3 : 3
         color: "#ffffff"
-        Behavior on x { NumberAnimation { duration: 220; easing.type: Easing.OutBack } }
+        Behavior on x { Glide { profile: "FastSpatial" } }
     }
 
     MouseArea {

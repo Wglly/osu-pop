@@ -32,9 +32,9 @@ FocusScope {
         opacity: root.visible ? 1 : 0
         transform: Translate {
             y: root.visible ? 0 : -28
-            Behavior on y { NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
+            Behavior on y { Glide { profile: "DefaultSpatial" } }
         }
-        Behavior on opacity { NumberAnimation { duration: 180 } }
+        Behavior on opacity { Glide { profile: "FastEffects" } }
         color: Theme.panel
         border.width: 1
         border.color: "#2effffff"

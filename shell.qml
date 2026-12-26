@@ -150,10 +150,10 @@ ShellRoot {
                 transformOrigin: Item.BottomLeft
                 transform: Translate {
                     y: bottomWindow.dockShouldShow ? 0 : 14
-                    Behavior on y { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+                    Behavior on y { Glide { profile: "FastSpatial" } }
                 }
-                Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutQuad } }
-                Behavior on scale { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+                Behavior on opacity { Glide { profile: "FastEffects" } }
+                Behavior on scale { Glide { profile: "FastSpatial" } }
             }
 
             MouseArea {
@@ -320,7 +320,7 @@ ShellRoot {
         function toggleLauncher(): void { UIState.openLauncher(false); }
         function settings(): void { UIState.openOverlay("settings"); }
         function settingsTab(index: int): void {
-            UIState.settingsSection = index;
+            UIState.settingsSection = Math.max(0, Math.min(8, index));
             UIState.overlay = "settings";
         }
         function appearanceSettings(): void {
@@ -353,6 +353,7 @@ ShellRoot {
         function toggleDashboardOverlay(): void { UIState.toggleDashboardOverlay(); }
         function closeDashboard(): void { UIState.closeBottomDrawer(); }
         function dashboardTool(tool: string): void {
+            if (!["terminal", "files", "wallpaper"].includes(tool)) return;
             UIState.bottomDrawerTool = tool;
             UIState.openBottomDrawer();
         }

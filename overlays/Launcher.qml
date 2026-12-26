@@ -26,18 +26,46 @@ FocusScope {
         return out;
     }
 
-    readonly property var filteredApps: {
-        var needle = root.query.trim().toLowerCase();
-        if (needle.length === 0) return root.allApps;
-        var out = [];
-        for (var i = 0; i < root.allApps.length; ++i) {
-            var e = root.allApps[i];
-            var hay = (String(e.name) + " " + String(e.genericName || "") + " " + String(e.id) + " " + String(e.execString || "")).toLowerCase();
-            if (hay.indexOf(needle) >= 0) out.push(e);
-        }
-        return out;
+    property int token: 0
+    property int acceptedToken: -1
+    property bool waiting: false
+    property var matches: []
+    readonly property var filteredApps: query.trim() ? matches : allApps
+
+    function rebuild() {
+        const entries = allApps.map(e => ({
+            name: e.name,
+            metadata: [e.genericName, e.id, e.execString, e.categories, e.keywords].join(" ")
+        }))
+        Backend.request({op: "index", apps: entries})
+        search()
     }
 
+    function search() {
+        token++
+        acceptedToken = -1
+        waiting = !!query.trim()
+        matches = []
+        appGrid.currentIndex = waiting || !allApps.length ? -1 : 0
+        appGrid.positionViewAtBeginning()
+        if (waiting) Backend.request({op: "search", query: query, token: token})
+    }
+
+    Connections {
+        target: Backend
+        function onConnected() { root.rebuild() }
+        function onMatches(result) {
+            if (result.token !== root.token) return
+            root.matches = result.indices.map(i => root.allApps[i])
+            root.waiting = false
+            appGrid.currentIndex = root.matches.length ? 0 : -1
+            appGrid.positionViewAtBeginning()
+            if (root.acceptedToken === root.token && root.visible && root.matches.length)
+                root.launch(root.matches[0])
+        }
+    }
+
+    onAllAppsChanged: Qt.callLater(root.rebuild)
     readonly property bool pinMode: UIState.launcherPinMode
 
     function launch(entry) {
@@ -67,8 +95,9 @@ FocusScope {
         searchInput.forceActiveFocus();
     }
 
-    onQueryChanged: appGrid.currentIndex = 0
+    onQueryChanged: search()
     Component.onCompleted: {
+        Qt.callLater(root.rebuild)
         focusInput();
         appGrid.currentIndex = 0;
     }
@@ -98,8 +127,8 @@ FocusScope {
         border.color: "#2effffff"
         opacity: root.visible ? 1 : 0
         scale: root.visible ? 1 : 0.965
-        Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutQuad } }
-        Behavior on scale { NumberAnimation { duration: 380; easing.type: Easing.OutQuint } }
+        Behavior on opacity { Glide { profile: "DefaultEffects" } }
+        Behavior on scale { Glide { profile: "DefaultSpatial" } }
 
         Rectangle {
             anchors.fill: parent
@@ -196,6 +225,7 @@ FocusScope {
                 anchors.rightMargin: 10
                 anchors.verticalCenter: parent.verticalCenter
                 height: parent.height
+                verticalAlignment: TextInput.AlignVCenter
                 color: "#ffffffff"
                 selectionColor: Theme.pink
                 selectedTextColor: "#ff1a1420"
@@ -206,20 +236,22 @@ FocusScope {
                 focus: true
                 onTextChanged: root.query = text
                 onAccepted: {
+                    if (root.waiting) { root.acceptedToken = root.token; return }
                     if (appGrid.currentIndex >= 0 && appGrid.currentIndex < root.filteredApps.length)
                         root.launch(root.filteredApps[appGrid.currentIndex]);
                 }
                 Keys.onPressed: event => {
+                    if (searchInput.inputMethodComposing) return
                     if (event.key === Qt.Key_Down) {
                         appGrid.moveCurrentIndexDown();
                         event.accepted = true;
                     } else if (event.key === Qt.Key_Up) {
                         appGrid.moveCurrentIndexUp();
                         event.accepted = true;
-                    } else if (event.key === Qt.Key_Right) {
+                    } else if (event.key === Qt.Key_Right && searchInput.cursorPosition === searchInput.length) {
                         appGrid.moveCurrentIndexRight();
                         event.accepted = true;
-                    } else if (event.key === Qt.Key_Left) {
+                    } else if (event.key === Qt.Key_Left && searchInput.cursorPosition === 0) {
                         appGrid.moveCurrentIndexLeft();
                         event.accepted = true;
                     } else if (event.key === Qt.Key_Escape) {
@@ -284,7 +316,7 @@ FocusScope {
                 currentIndex: -1
                 focus: false
                 highlightFollowsCurrentItem: true
-                highlightMoveDuration: 120
+                highlightMoveDuration: Motion.ms("FastEffects")
 
                 ScrollBar.vertical: ScrollBar {
                     policy: ScrollBar.AsNeeded
@@ -307,7 +339,7 @@ FocusScope {
                         color: appDelegate.hovered || appDelegate.selected ? "#22ffffff" : "#08ffffff"
                         border.width: appDelegate.hovered || appDelegate.selected ? 1.2 : 0
                         border.color: appDelegate.selected ? "#aaff66aa" : "#22ffffff"
-                        Behavior on color { ColorAnimation { duration: 120 } }
+                        Behavior on color { Tint {} }
 
                         Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -383,7 +415,7 @@ FocusScope {
 
             Text {
                 anchors.centerIn: parent
-                visible: root.filteredApps.length === 0
+                visible: !root.waiting && root.filteredApps.length === 0
                 text: I18n.t("找不到匹配的应用程序")
                 color: Theme.textMuted
                 font.family: Theme.fontDisplay

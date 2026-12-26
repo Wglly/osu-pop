@@ -44,8 +44,7 @@ Item {
     }
 
     function makeFolder() {
-        createProc.command = ["mkdir", "-p", root.path + "/" + I18n.t("新建文件夹")];
-        createProc.running = true;
+        Backend.request({op:"mkdir",path:root.path,english:Settings.language.startsWith("en")})
     }
 
     function trashSelected() {
@@ -56,7 +55,7 @@ Item {
 
     FolderListModel {
         id: folderModel
-        folder: "file://" + root.path
+        folder: WallpaperService.fileUrlFor(root.path)
         showDirs: true
         showFiles: true
         showHidden: false
@@ -64,11 +63,15 @@ Item {
         sortField: FolderListModel.Name
     }
 
-    Process {
-        id: createProc
-        onExited: {
-            folderModel.folder = "";
-            folderModel.folder = "file://" + root.path;
+    Connections {
+        target: Backend
+        function onCreated(result) {
+            if (result.path !== root.path) return
+            root.error = result.error || ""
+            if (!root.error) {
+                root.selectedPath = result.created
+                root.selectedIsDir = true
+            }
         }
     }
 
@@ -77,8 +80,9 @@ Item {
         stderr: StdioCollector { id: trashErr }
         onExited: {
             if (exitCode !== 0) root.error = trashErr.text.trim();
+            else { root.selectedPath = ""; root.selectedIsDir = false; root.error = "" }
             folderModel.folder = "";
-            folderModel.folder = "file://" + root.path;
+            folderModel.folder = WallpaperService.fileUrlFor(root.path);
         }
     }
 
@@ -130,7 +134,7 @@ Item {
                     iconSize: 17
                     onClicked: {
                         folderModel.folder = "";
-                        folderModel.folder = "file://" + root.path;
+                        folderModel.folder = WallpaperService.fileUrlFor(root.path);
                     }
                 }
                 BarButton {
@@ -198,7 +202,7 @@ Item {
                 height: 34
                 radius: Theme.corner(7)
                 color: root.selectedPath === filePath ? "#26ff66aa" : (fileMouse.containsMouse ? "#12ffffff" : "transparent")
-                Behavior on color { ColorAnimation { duration: 100 } }
+                Behavior on color { Tint {} }
 
                 Symbol {
                     anchors.left: parent.left

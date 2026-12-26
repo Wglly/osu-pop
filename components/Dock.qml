@@ -119,7 +119,7 @@ Item {
                     anchors.fill: parent
                     radius: Theme.corner(13)
                     color: launcherMouse.containsMouse ? Theme.pink : "#26ff66aa"
-                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Behavior on color { Tint {} }
                 }
                 Symbol {
                     anchors.centerIn: parent
@@ -181,7 +181,7 @@ Item {
                         color: appDelegate.hovered ? "#26ffffff" : "transparent"
                         border.width: appDelegate.running ? 1 : 0
                         border.color: "#66ff66aa"
-                        Behavior on color { ColorAnimation { duration: 140 } }
+                        Behavior on color { Tint {} }
                     }
 
                     Symbol {

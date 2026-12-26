@@ -31,14 +31,14 @@ Item {
         border.color: root.outlined ? Theme.lineStrong : "transparent"
         antialiasing: true
         scale: mouse.containsMouse && root.enabledButton ? 1.03 : 1
-        Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutQuint } }
+        Behavior on scale { Glide { profile: "FastSpatial" } }
 
         Rectangle {
             anchors.fill: parent
             radius: parent.radius
             color: "#ffffff"
             opacity: mouse.containsMouse && !root.outlined && root.enabledButton ? 0.10 : 0
-            Behavior on opacity { NumberAnimation { duration: 160 } }
+            Behavior on opacity { Glide { profile: "FastEffects" } }
         }
     }
 

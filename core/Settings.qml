@@ -8,7 +8,7 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    readonly property string configDir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/osu-pop"
+    readonly property string configDir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/osu-pop-rust"
     readonly property string filePath: configDir + "/config.json"
     property bool ready: false
     property int writeDelay: 120
@@ -63,6 +63,7 @@ Singleton {
     property alias centerBarShear: adapter.centerBarShear
     property alias showCenterSettings: adapter.showCenterSettings
     property alias showCenterGame: adapter.showCenterGame
+    property alias centerAlbumArt: adapter.centerAlbumArt
     property alias audioVisualizer: adapter.audioVisualizer
     property alias audioSensitivity: adapter.audioSensitivity
     property alias showCenterFiles: adapter.showCenterFiles
@@ -109,7 +110,7 @@ Singleton {
         root.language = "zh_CN";
         root.uiTheme = "osu";
         root.backgroundRotation = true;
-        root.backgroundDim = 0.34;
+        root.backgroundDim = 0.40;
         root.triangles = true;
         root.reduceMotion = false;
         root.panelOpacity = 0.93;
@@ -122,6 +123,7 @@ Singleton {
         root.topbarHeight = 60;
         root.topbarScale = 1.0;
         root.accentPulse = true;
+        root.centerAlbumArt = false;
         root.audioVisualizer = true;
         root.audioSensitivity = 1.35;
     }
@@ -167,7 +169,7 @@ Singleton {
         root.overviewDesktopCount = 5;
         root.overviewLayout = "horizontal";
         root.overviewVerticalCount = 3;
-        root.bottomDrawerAnimationMs = 520;
+        root.bottomDrawerAnimationMs = 820;
     }
 
     onWallpaperDirChanged: {
@@ -191,26 +193,6 @@ Singleton {
         Theme.cornerScale = cornerScale;
         Theme.barHeight = topbarHeight;
         WallpaperService.directory = wallpaperDir;
-        ensureDir.running = true;
-    }
-
-    Process {
-        id: ensureDir
-        command: ["mkdir", "-p", root.configDir]
-        onExited: {
-            settingsFile.reload();
-            retryWrite.restart();
-        }
-    }
-
-    Timer {
-        id: retryWrite
-        interval: 180
-        repeat: false
-        onTriggered: {
-            if (!root.ready)
-                settingsFile.writeAdapter();
-        }
     }
 
     Timer {
@@ -234,8 +216,8 @@ Singleton {
         onFileChanged: reloadTimer.restart()
         onAdapterUpdated: saveTimer.restart()
         onLoaded: {
+            if (!root.ready) saveTimer.restart();
             root.ready = true;
-            saveTimer.restart();
         }
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound) {
@@ -282,6 +264,7 @@ Singleton {
             property string gameCommand: "osu-lazer"
             property bool dnd: false
             property bool accentPulse: true
+            property bool centerAlbumArt: false
             property bool audioVisualizer: true
             property real audioSensitivity: 1.35
             property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R"
@@ -308,7 +291,7 @@ Singleton {
             property int overviewDesktopCount: 5
             property string overviewLayout: "horizontal"
             property int overviewVerticalCount: 3
-            property int bottomDrawerAnimationMs: 520
+            property int bottomDrawerAnimationMs: 820
         }
     }
 }

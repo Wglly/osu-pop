@@ -50,15 +50,15 @@ FocusScope {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.topMargin: Theme.barHeight
-        width: Math.min(860, parent.width * 0.50)
+        width: Math.min(860, parent.width - 16)
         color: "transparent"
         border.width: 0
         opacity: root.visible ? 1 : 0
         transform: Translate {
             x: root.visible ? 0 : -(panel.width + 24)
-            Behavior on x { NumberAnimation { duration: 460; easing.type: Easing.OutQuint } }
+            Behavior on x { Glide { profile: "SlowSpatial" } }
         }
-        Behavior on opacity { NumberAnimation { duration: 220 } }
+        Behavior on opacity { Glide { profile: "DefaultEffects" } }
 
         InversePanel {
             anchors.fill: parent
@@ -178,7 +178,7 @@ FocusScope {
                         color: UIState.settingsSection === index ? "#33ff66aa" : (navMouse.containsMouse ? "#10ffffff" : "transparent")
                         border.width: UIState.settingsSection === index ? 1 : 0
                         border.color: "#66ff66aa"
-                        Behavior on color { ColorAnimation { duration: 150 } }
+                        Behavior on color { Tint {} }
 
                         Symbol {
                             anchors.left: parent.left
@@ -274,7 +274,7 @@ FocusScope {
                     anchors.leftMargin: 38
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 14
-                    text: (root.tabs[UIState.settingsSection] ? root.tabs[UIState.settingsSection].sub : "") + "  /  OSU! POP SETTINGS"
+                    text: (root.tabs[UIState.settingsSection] ? root.tabs[UIState.settingsSection].sub : "") + "  /  CINEMATIC GLIDER"
                     color: Theme.textFaint
                     font.family: Theme.fontDisplay
                     font.pixelSize: 8
@@ -1152,10 +1152,21 @@ FocusScope {
                             width: parent.width
                             icon: "graphic_eq"
                             title: I18n.t("音频可视化")
-                            description: I18n.t("osu! 标志随音频跳动，周围线条随频谱震动。")
+                            description: I18n.t("仅在播放时让图标随低音跳动，周围射线随频谱伸缩。")
                             ToggleSwitch {
                                 checked: Settings.audioVisualizer
                                 onToggled: value => Settings.audioVisualizer = value
+                            }
+                        }
+
+                        SettingRow {
+                            width: parent.width
+                            icon: "album"
+                            title: I18n.t("播放时显示专辑封面")
+                            description: I18n.t("用当前曲目的封面替换中间栏图标，暂停或无封面时恢复原图标。")
+                            ToggleSwitch {
+                                checked: Settings.centerAlbumArt
+                                onToggled: value => Settings.centerAlbumArt = value
                             }
                         }
 
@@ -1427,7 +1438,7 @@ FocusScope {
                                     width: 250
                                     value: Settings.bottomDrawerAnimationMs
                                     from: 200
-                                    to: 800
+                                    to: 1200
                                     onMoved: value => Settings.bottomDrawerAnimationMs = Math.round(value)
                                 }
                                 Text {
@@ -1466,7 +1477,7 @@ FocusScope {
                                 onClicked: {
                                     Settings.bottomDrawerEnabled = true;
                                     Settings.bottomDrawerHeight = 780;
-                                    Settings.bottomDrawerAnimationMs = 520;
+                                    Settings.bottomDrawerAnimationMs = 820;
                                 }
                             }
                         }
@@ -1491,7 +1502,7 @@ FocusScope {
                             width: parent.width
                             icon: "hub"
                             title: I18n.t("合成器")
-                            description: I18n.t("自动侦测 niri / Hyprland。")
+                            description: I18n.t("自动侦测 KWin / niri / Hyprland。")
                             Text {
                                 text: Compositor.label + "  ·  " + Compositor.workspaces.length + " 个工作区"
                                 color: Theme.textSoft
@@ -1567,8 +1578,8 @@ FocusScope {
                                 outlined: true
                                 height: 34
                                 onClicked: {
-                                    Quickshell.execDetached(["wl-copy", "qs ipc -c osu-pop call osu settings"]);
-                                    UIState.showToast(I18n.t("已复制"), "qs ipc -c osu-pop call osu settings", "content_copy");
+                                    Quickshell.execDetached(["wl-copy", "osu-pop ipc settings"]);
+                                    UIState.showToast(I18n.t("已复制"), "osu-pop ipc settings", "content_copy");
                                 }
                             }
                         }
@@ -1612,7 +1623,7 @@ FocusScope {
                                     font.pixelSize: 12
                                 }
                                 Text {
-                                    text: "Quickshell 0.3  ·  niri + Hyprland  ·  v0.1.0"
+                                    text: "Rust + Quickshell  ·  KWin / niri / Hyprland"
                                     color: Theme.textFaint
                                     font.family: Theme.fontDisplay
                                     font.pixelSize: 9
@@ -1625,7 +1636,7 @@ FocusScope {
 
                         Text {
                             width: parent.width
-                            text: I18n.t("这不是 osu! 官方客户端，而是一个用 Quickshell / QML 编写的桌面外壳。主菜单、按钮布局、配色与音效参考了 osu!lazer。点击「开始游玩」会启动本机的 osu!lazer。")
+                            text: I18n.t("这不是 osu! 官方客户端，而是一个用 Rust 和 Quickshell 编写的桌面外壳。主菜单、按钮布局、配色与音效参考了 osu!lazer。点击「开始游玩」会启动本机的 osu!lazer。")
                             color: Theme.textMuted
                             font.family: Theme.fontBody
                             font.pixelSize: 12

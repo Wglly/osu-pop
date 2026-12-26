@@ -34,48 +34,21 @@ Item {
             status = "empty";
             return;
         }
-        if (scanner.running)
-            scanner.running = false;
-        status = "loading";
-        scanner.command = ["bash", "-c",
-            "dir=\"$1\"; [ -n \"$dir\" ] || exit 0; [ -d \"$dir\" ] || exit 4; "
-            + "find \"$dir\" -maxdepth 1 -type f \\( "
-            + "-iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.bmp' -o -iname '*.gif' -o -iname '*.avif' -o -iname '*.svg' "
-            + "\\) -print0 | sort -z | tr '\\0' '\\n'",
-            "_", dir];
-        scanner.running = true;
+        status = "loading"
+        Backend.request({op:"wallpapers",path:dir})
     }
-
     onDirectoryChanged: scan()
     Component.onCompleted: scan()
-
-    Process {
-        id: scanner
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var lines = String(text).split("\n");
-                var out = [];
-                for (var i = 0; i < lines.length; ++i) {
-                    var path = lines[i].trim();
-                    if (!path) continue;
-                    var slash = path.lastIndexOf("/");
-                    var name = slash >= 0 ? path.substring(slash + 1) : path;
-                    out.push({
-                        "src": root.fileUrlFor(path),
-                        "name": name,
-                        "name_en": name,
-                        "sub": "CUSTOM WALLPAPER",
-                        "tone": "#0b1424",
-                        "custom": true
-                    });
-                }
-                root.customBackgrounds = out;
-                root.status = out.length > 0 ? "ready" : "empty";
-            }
-        }
-        onExited: function(exitCode, exitStatus) {
-            if (exitCode !== 0 && root.status === "loading")
-                root.status = "error";
+    Connections {
+        target: Backend
+        function onWallpapers(result) {
+            if (result.path !== root.resolvedDirectory()) return
+            root.customBackgrounds = (result.items || []).map(path => {
+                const name = path.split("/").pop()
+                return {src:root.fileUrlFor(path),name:name,name_en:name,
+                        sub:"CUSTOM WALLPAPER",tone:"#0b1424",custom:true}
+            })
+            root.status = !result.items ? "error" : root.count ? "ready" : "empty"
         }
     }
 }

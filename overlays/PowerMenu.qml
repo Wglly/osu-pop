@@ -39,7 +39,7 @@ FocusScope {
         border.width: 1
         border.color: "#33ffffff"
 
-        Behavior on height { NumberAnimation { duration: 220; easing.type: Easing.OutQuint } }
+        Behavior on height { Glide { profile: "FastSpatial" } }
 
         MouseArea {
             anchors.fill: parent

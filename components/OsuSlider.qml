@@ -43,7 +43,7 @@ Item {
         height: root.trackHeight
         radius: height / 2
         color: root.enabledSlider ? root.accent : Theme.textFaint
-        Behavior on width { NumberAnimation { duration: 80 } }
+        Behavior on width { Glide { profile: "FastSpatial" } }
     }
 
     Rectangle {
@@ -57,7 +57,7 @@ Item {
         border.width: 2
         border.color: root.accent
         scale: mouse.containsMouse || mouse.pressed ? root.hoverGrow : 1
-        Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutQuint } }
+        Behavior on scale { Glide { profile: "FastSpatial" } }
 
         Rectangle {
             anchors.centerIn: parent

@@ -15,12 +15,12 @@
   <a href="README.md">简体中文</a> · <b>English</b>
 </p>
 
-A Wayland desktop shell inspired by the **osu!lazer main menu**, built with **Quickshell / QML**.
+A Wayland desktop shell inspired by the **osu!lazer main menu**, built with **Rust, Quickshell and Qt Quick**.
 The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a media-enabled bar, a Dock, and a bottom dashboard.
 
 > Not an official osu! client. Not affiliated with ppy or the osu! team.
 
-![Main menu](screenshots/menu.png)
+![Main menu](previews/showMenu.png)
 
 ## Features
 
@@ -36,7 +36,8 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 - **Top bar**: media (cover / music-icon style), clock, workspaces, system, Wi-Fi, Bluetooth, CPU/RAM, brightness, notifications and user.
 - **Media panel height**: adjust the details panel from `300–480px` in Settings → Desktop; default `340px`, with the cover scaling to fit.
 - **Media-aware lyrics**: reads the MPRIS player identity and media file URL, prefers a sidecar/same-name `.lrc`, then app-specific directories and title/artist matches, and finally LRCLIB with album and duration; the media panel shows the player and file name.
-- **Audio visualizer**: the center osu! logo scales and bounces with system audio, while its rays stretch and sway with the spectrum; toggle it and adjust its sensitivity (50%–250%) in Settings → Center bar.
+- **Music visualization** uses CAVA and MPRIS. During playback, the logo pulses with the bass and 64 rays follow 16 frequency bands. Settings → Center bar lets you adjust sensitivity or [show album art](previews/album.png). Pausing or losing the artwork restores the theme logo.
+- **Cinematic Glider** supplies six motion curves and durations for movement and color effects.
 - **Top-bar layout editor**: move each widget left/center/right and reorder it.
 - **Anchored popovers**: volume/battery/user → quick settings; Wi-Fi → Wi-Fi panel; Bluetooth → Bluetooth panel; clock → calendar; media → player.
 - **Flush notifications**: notification center slides in from the screen's top-right edge, square on the outside and rounded on the inside.
@@ -45,7 +46,7 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 - **Resource details**: CPU/RAM widget opens a dedicated panel with uptime and top processes.
 - **Lyrics**: local `.lrc` first, then LRCLIB; current line in the top bar, player and dashboard.
 - **Localization**: switch between 简体中文 and English in Settings → Appearance; menu, bar, settings, panels, notifications, dashboard and built-in tools follow.
-- **Wallpaper transition**: switching wallpapers uses a 1.35s cross-fade that starts only after the incoming image is ready, avoiding flashes.
+- **Wallpaper transition**: switching wallpapers uses a 380 ms cross-fade that starts only after the incoming image is ready, avoiding flashes.
 - **Global corner radius**: one slider scales every corner. Settings/notification panels keep rounded inner junctions where they meet the top bar, while the outer side touching the screen stays square; the bottom dashboard follows the same rule.
 - **Weather**: current condition and temperature in the top bar, a weather panel, a dashboard card with a 3-day forecast, and `Settings → Desktop → Weather city` (`auto` uses network geolocation).
 - **User avatar**: Settings → Desktop → User avatar accepts a local path, image URL or file picker, with reset; the top bar, quick settings and dashboard user card update together.
@@ -63,8 +64,8 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 - **News in the dashboard**: Arch Linux / CachyOS / osu! digest; previous/next controls.
 - **Application launcher**: search, icon grid, keyboard navigation and desktop entries.
 - **Notifications & media**: NotificationServer, toasts, notification center, DND and MPRIS.
-- **niri + Hyprland**: auto-detects the compositor; `niri msg` and `hyprctl`.
-- **No power actions**: no logout/reboot/shutdown/suspend code.
+- **KWin, niri and Hyprland** use native Plasma Wayland protocols or compositor IPC sockets.
+- **Power menu** can log out, suspend, reboot or shut down the system. Confirmation is enabled by default.
 
 ## Preview
 
@@ -95,20 +96,14 @@ The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a
 
 ## Run
 
-Requires **Quickshell 0.3.2+**, Qt 6, PipeWire and optionally `brightnessctl`, `nmcli`, `bluetoothctl`, `curl` and an MPRIS player.
-
-From the source directory:
-
-```bash
-qs -p /home/sennyou/DSH工作/osu-pop
-```
-
-Or install as a named Quickshell configuration:
+Install Rust with Cargo (2024 edition), Quickshell 0.3.2, Qt 6 and PipeWire. For optional features install CAVA, `brightnessctl`, `nmcli`, `bluetoothctl`, `curl` and an MPRIS player. From the repository root, build and launch with the Rust entry point.
 
 ```bash
 ./install.sh
-qs -c osu-pop
+./osu-pop
 ```
+
+The launcher supplies the backend path and animation preset to Quickshell. Use `./osu-pop ipc settings` and `./osu-pop stop` in another terminal. Use the absolute path to the executable in shortcuts if the checkout is outside your PATH.
 
 Stop other Quickshell shells first to avoid duplicate notification servers, bars or Docks.
 
@@ -119,15 +114,13 @@ Stop other Quickshell shells first to avoid duplicate notification servers, bars
 ```kdl
 binds {
     Mod+Q { close-window; }
-    Mod+Space { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "toggleLauncher"; }
-    Mod+Shift+S { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "settings"; }
-    Mod+Shift+N { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "notifications"; }
-    XF86AudioRaiseVolume { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "volumeUp"; }
-    XF86AudioLowerVolume { spawn "qs" "ipc" "-c" "osu-pop" "call" "osu" "volumeDown"; }
+    Mod+Space { spawn "osu-pop" "ipc" "toggleLauncher"; }
+    Mod+Shift+S { spawn "osu-pop" "ipc" "settings"; }
+    Mod+Shift+N { spawn "osu-pop" "ipc" "notifications"; }
+    XF86AudioRaiseVolume { spawn "osu-pop" "ipc" "volumeUp"; }
+    XF86AudioLowerVolume { spawn "osu-pop" "ipc" "volumeDown"; }
 }
 ```
-
-If running from source, replace `-c osu-pop` with `-p /home/sennyou/DSH工作/osu-pop`.
 
 If `Mod+Q` was previously bound to `spawn "inir" "close-window"`, it will fail while osu-pop is running because the inir IPC is not available. Use the native `close-window;` action instead, which works regardless of the active shell.
 
@@ -144,8 +137,8 @@ bind = SUPER SHIFT, D, global, quickshell:osu-dashboard
 IPC examples:
 
 ```conf
-bind = SUPER, SPACE, exec, qs ipc -c osu-pop call osu toggleLauncher
-bind = SUPER, D, exec, qs ipc -c osu-pop call osu toggleDashboardOverlay
+bind = SUPER, SPACE, exec, osu-pop ipc toggleLauncher
+bind = SUPER, D, exec, osu-pop ipc toggleDashboardOverlay
 ```
 
 ## Menu actions
@@ -166,7 +159,7 @@ The menu only appears when the current workspace has no windows. The top bar and
 ## Configuration
 
 ```text
-~/.config/osu-pop/config.json
+~/.config/osu-pop-rust/config.json
 ```
 
 Common options:
@@ -200,16 +193,19 @@ Lyrics are looked up in `~/.config/osu-pop/lyrics/*.lrc` first, then LRCLIB.
 ## Structure
 
 ```text
+src/                       Rust launcher, compositor integration, search and system services
 shell.qml                  Entry: layers, IPC, persistent windows
 core/                      Theme, Settings, UIState, Compositor, Audio, MPRIS, Wifi/Bluetooth, I18n, NewsFeed…
 components/                Logo, menu, top-bar widgets, Dock, Dashboard, BottomDrawer, tools, OSD, toasts…
 overlays/                  Launcher, Settings, TopBarSettings, QuickSettings, WifiPanel, BluetoothPanel, ResourcesPanel…
 assets/                    Logos, wallpapers, avatar, sounds, Nunito fonts
 LICENSES/                  osu-resources and Nunito licenses
-install.sh                 Registers ~/.config/quickshell/osu-pop
+install.sh                 Builds ./osu-pop alongside shell.qml
 ```
 
 ## Credits & licenses
+
+- Cinematic Glider preset from Caelestia. See [the included license](LICENSES/Caelestia-GPL-3.0.txt).
 
 - Code: MIT (see `LICENSE`).
 - Menu layout, colors and sounds inspired by **osu!lazer** (MIT).
@@ -228,6 +224,3 @@ install.sh                 Registers ~/.config/quickshell/osu-pop
 - The bottom dashboard is hidden while an application is focused.
 - Weather uses `wttr.in` and requires network access; location data is approximate.
 - `Mod+D` (niri) or `Super+D` (Hyprland) opens the bottom dashboard above applications; press again or Esc to close.
-
-- Tested on both **niri** and **Hyprland 0.57.2**. The center menu is a desktop-layer component: it sits on the wallpaper, is naturally covered by application windows, and never steals input from them.
-- The Quickshell build may warn about a Qt 6.12.0 / 6.12.1 minor mismatch; this does not affect operation.

@@ -21,7 +21,7 @@ Item {
         anchors.fill: parent
         radius: Theme.corner(12)
         color: clockMouse.containsMouse ? "#1effffff" : "transparent"
-        Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on color { Tint {} }
     }
 
     Row {

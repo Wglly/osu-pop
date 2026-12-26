@@ -36,8 +36,8 @@ FocusScope {
         border.color: "#2effffff"
         opacity: root.visible ? 1 : 0
         scale: root.visible ? 1 : 0.96
-        Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutQuad } }
-        Behavior on scale { NumberAnimation { duration: 320; easing.type: Easing.OutQuint } }
+        Behavior on opacity { Glide { profile: "FastEffects" } }
+        Behavior on scale { Glide { profile: "DefaultSpatial" } }
 
         MouseArea {
             anchors.fill: parent

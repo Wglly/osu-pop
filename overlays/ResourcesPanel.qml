@@ -29,9 +29,9 @@ FocusScope {
         opacity: root.visible ? 1 : 0
         transform: Translate {
             y: root.visible ? 0 : -24
-            Behavior on y { NumberAnimation { duration: 280; easing.type: Easing.OutQuint } }
+            Behavior on y { Glide { profile: "DefaultSpatial" } }
         }
-        Behavior on opacity { NumberAnimation { duration: 180 } }
+        Behavior on opacity { Glide { profile: "FastEffects" } }
 
         MouseArea {
             anchors.fill: parent
@@ -152,7 +152,7 @@ FocusScope {
                                 color: Theme.pink
                             }
                         }
-                        Text { text: "3.5 秒采样"; color: Theme.textFaint; font.family: Theme.fontBody; font.pixelSize: 8 }
+                        Text { text: "3 秒采样"; color: Theme.textFaint; font.family: Theme.fontBody; font.pixelSize: 8 }
                     }
                 }
 
@@ -195,7 +195,7 @@ FocusScope {
                 Text { text: "运行时间"; color: Theme.textFaint; font.family: Theme.fontBody; font.pixelSize: 9 }
                 Text { text: ResourcesService.uptime; color: Theme.textSoft; font.family: Theme.fontDisplay; font.pixelSize: 10; font.weight: Font.Bold }
                 Item { width: parent.width - 220; height: 1 }
-                Text { text: "采样数据来自 /proc + top + ps"; color: Theme.textFaint; font.family: Theme.fontBody; font.pixelSize: 8 }
+                Text { text: "采样数据来自 /proc"; color: Theme.textFaint; font.family: Theme.fontBody; font.pixelSize: 8 }
             }
 
             Rectangle { width: parent.width; height: 1; color: "#18ffffff" }

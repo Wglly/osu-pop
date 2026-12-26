@@ -12,7 +12,13 @@ Singleton {
     property string title: "未在播放"
     property string artist: "osu! desktop shell"
     property string album: ""
-    property string artUrl: ""
+    readonly property string coverUrl: player ? (player.trackArtUrl || "") : ""
+    readonly property string artUrl: coverUrl || Theme.avatar
+    readonly property var preferredPlayer: {
+        const players = Mpris.players.values
+        return players.find(p => p.playbackState === MprisPlaybackState.Playing) || players[0] || null
+    }
+    onPreferredPlayerChanged: Qt.callLater(root.refresh)
     property string identity: ""
     property string mediaApp: ""
     property string mediaAppId: ""
@@ -20,7 +26,7 @@ Singleton {
     property string mediaFileUrl: ""
     property string mediaFileName: ""
     property string mediaFileBase: ""
-    property bool playing: false
+    readonly property bool playing: !!player && player.playbackState === MprisPlaybackState.Playing
     property real position: 0
     property real length: 0
     property real volume: Settings.musicVolume
@@ -51,17 +57,7 @@ Singleton {
     }
 
     function refresh() {
-        var values = Mpris.players.values;
-        var chosen = null;
-        for (var i = 0; i < values.length; ++i) {
-            if (values[i].playbackState === MprisPlaybackState.Playing) {
-                chosen = values[i];
-                break;
-            }
-        }
-        if (!chosen && values.length > 0)
-            chosen = values[0];
-
+        const chosen = preferredPlayer
         if (chosen !== root.player) {
             root.player = chosen;
             root.lastVolume = -1;
@@ -69,11 +65,9 @@ Singleton {
 
         root.hasPlayer = chosen !== null;
         if (!chosen) {
-            root.playing = false;
             root.title = I18n.t("未在播放");
             root.artist = "osu! desktop shell";
             root.album = "";
-            root.artUrl = Theme.avatar;
             root.identity = "";
             root.mediaApp = "";
             root.mediaAppId = "";
@@ -88,7 +82,6 @@ Singleton {
             return;
         }
 
-        root.playing = chosen.playbackState === MprisPlaybackState.Playing;
         root.title = chosen.trackTitle || I18n.t("未知曲目");
         root.artist = chosen.trackArtist || chosen.identity || I18n.t("未知藝術家");
         root.album = chosen.trackAlbum || "";
@@ -102,7 +95,6 @@ Singleton {
         root.mediaFileName = root.fileNameFromUrl(rawUrl);
         root.mediaFileBase = root.mediaFileName.length > 0
             ? root.mediaFileName.replace(/\.[^.]+$/, "") : "";
-        root.artUrl = chosen.trackArtUrl || Theme.avatar;
         root.position = chosen.position || 0;
         root.length = chosen.length || 0;
         root.volumeSupported = chosen.volumeSupported;

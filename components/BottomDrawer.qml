@@ -6,6 +6,7 @@ Item {
 
     anchors.fill: parent
 
+    readonly property bool compact: panel.height < 770 || width < 1100
     readonly property bool open: UIState.bottomDrawerOpen
     readonly property string activeTool: UIState.bottomDrawerTool
     readonly property bool canShow: Compositor.centerBarAvailable || UIState.bottomDrawerForced
@@ -75,14 +76,14 @@ Item {
         visible: !root.open && UIState.overlay === "" && root.canShow
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 74
+        anchors.bottomMargin: 30
         width: 258
         height: 34
         radius: Theme.corner(17)
         color: handleMouse.containsMouse ? "#f0282030" : "#e61a1520"
         border.width: 1
         border.color: handleMouse.containsMouse ? "#66ff66aa" : "#30ffffff"
-        Behavior on color { ColorAnimation { duration: 140 } }
+        Behavior on color { Tint {} }
 
         Row {
             anchors.centerIn: parent
@@ -142,7 +143,7 @@ Item {
         height: root.open ? panel.height : 0
         clip: true
         z: 2
-        Behavior on height { NumberAnimation { duration: Settings.bottomDrawerAnimationMs; easing.type: Easing.OutQuint } }
+        Behavior on height { Glide { profile: "SlowSpatial"; duration: Settings.reduceMotion ? 0 : Settings.bottomDrawerAnimationMs } }
 
         Rectangle {
         id: panel
@@ -153,7 +154,7 @@ Item {
         color: "transparent"
         clip: true
         opacity: root.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 260; easing.type: Easing.OutQuad } }
+        Behavior on opacity { Glide { profile: "DefaultEffects" } }
 
         InversePanel {
             anchors.fill: parent
@@ -312,7 +313,7 @@ Item {
                     color: root.activeTool === modelData.id ? "#24ff66aa" : (tabMouse.containsMouse ? "#12ffffff" : "#0bffffff")
                     border.width: root.activeTool === modelData.id ? 1 : 0
                     border.color: "#66ff66aa"
-                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Behavior on color { Tint {} }
 
                     Symbol {
                         anchors.left: parent.left
@@ -379,7 +380,7 @@ Item {
             anchors.rightMargin: Settings.overviewLayout === "vertical" ? 400 : 24
             height: Math.max(150, panel.height - 62
                 - (Settings.overviewLayout === "vertical" ? 0 : 210)
-                - (Settings.overviewLayout === "vertical" ? 10 : 6) - 64 - 10 - 240 - 22)
+                - (Settings.overviewLayout === "vertical" ? 10 : 6) - 64 - 10 - (root.compact ? 0 : 240) - 22)
             radius: Theme.corner(14)
             color: "#0bffffff"
             border.width: 1
@@ -407,6 +408,7 @@ Item {
 
         // ------------------------------------------------------------ dashboard
         Dashboard {
+            visible: !root.compact
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
