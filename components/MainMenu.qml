@@ -17,6 +17,7 @@ Item {
 
     readonly property string state: UIState.menuState
     property alias rowItem: row
+    readonly property real logoX: active ? width/2 + (logoSlot.x+logoSlot.width/2-row.width/2)*row.scale : width/2
     property alias logoItem: osuLogoComponent
     property int hoveredSlot: -1
 
@@ -167,6 +168,13 @@ Item {
             width: Theme.logoSize - 30
             height: Theme.menuStripHeight
 
+            VinylRing {
+                anchors.centerIn: parent
+                z: 40
+                width: Theme.logoSize * (root.state === "initial" ? 1.18 : 1) * 1.29
+                visible: Vinyl.live && !wheel.visible
+                Behavior on width { Glide { profile: "SlowSpatial" } }
+            }
             OsuLogo {
                 id: osuLogoComponent
                 visible: !Theme.inFalsus
@@ -174,12 +182,8 @@ Item {
                 logoSize: Theme.logoSize
                 scale: UIState.menuState === "initial" ? 1.18 : 1.0
                 Behavior on scale { Glide { profile: "SlowSpatial" } }
-                onActivated: {
-                    if (UIState.menuState === "initial")
-                        UIState.menuState = "top";
-                    else
-                        UIState.menuState = "initial";
-                }
+                gestureHost: root
+                onActivated: root.tap()
             }
             InFalsusLogo {
                 visible: Theme.inFalsus
@@ -187,12 +191,8 @@ Item {
                 logoSize: Theme.logoSize
                 scale: UIState.menuState === "initial" ? 1.08 : 0.94
                 Behavior on scale { Glide { profile: "SlowSpatial" } }
-                onActivated: {
-                    if (UIState.menuState === "initial")
-                        UIState.menuState = "top";
-                    else
-                        UIState.menuState = "initial";
-                }
+                gestureHost: root
+                onActivated: root.tap()
             }
         }
 
@@ -221,5 +221,45 @@ Item {
                 onClicked: root.activateSlot(index)
             }
         }
+    }
+
+    function doubleTap() { single.stop(); MprisController.toggle() }
+    function tap() {
+        if (Settings.vinylMode > 0 && MprisController.hasPlayer) {
+            if (single.running) { single.stop(); MprisController.toggle() }
+            else single.start()
+        } else toggleRow()
+    }
+    function toggleRow() {
+        UIState.menuState = root.state === "initial" ? "top" : "initial"
+    }
+    Timer { id: single; interval: 310; onTriggered: root.toggleRow() }
+    function beginSlide() {
+        if (!root.enabled) return
+        single.stop()
+        wheel.visible = true
+    }
+    function cancelSlide() { wheel.visible = false }
+    onEnabledChanged: if (!enabled) { cancelSlide(); single.stop() }
+    function clearSelection() { wheel.selected = -1; wheel.following = -1 }
+    function slide(point,finish) {
+        if (!wheel.visible) return
+        const hit = wheel.selectAt(point.x,point.y)
+        if (!finish) return
+        cancelSlide()
+        if (hit >= 0) {
+            Sound.select()
+            SliderLaunch.run(hit)
+        }
+    }
+    ActionWheel {
+        id: wheel
+        cx: Math.max(300*unit,Math.min(width-300*unit,root.logoX))
+        anchors.fill: parent
+        visible: false
+        z: 100
+        actions: SliderLaunch.tracks.map(t => ({label:t.label, icon: SliderLaunch.icons[t.icon], accent:SliderLaunch.colors[t.color]}))
+        heading: "Slider Launch"
+        detail: SliderLaunch.tr("回到中心取消", "Return to cancel")
     }
 }

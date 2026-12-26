@@ -5,6 +5,7 @@ Item {
     id: root
 
     property int logoSize: Theme.logoSize
+    property var gestureHost: null
     property bool interactive: true
     readonly property bool hovered: mouse.containsMouse
     signal activated()
@@ -130,16 +131,15 @@ Item {
         AlbumDisc { width: root.logoSize * 0.94 }
     }
 
-    MouseArea {
+    LogoPointer {
         id: mouse
-        anchors.centerIn: parent
-        width: root.logoSize * 0.98
-        height: root.logoSize * 0.98
+        host: root.gestureHost
+        width: root.logoSize * spectrum.zoom
+        height: width
+        anchors.verticalCenterOffset: spectrum.lift
         enabled: root.interactive
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onEntered: Sound.hover()
         onClicked: {
+            if (held) return
             Sound.play("logo");
             root.activated();
         }

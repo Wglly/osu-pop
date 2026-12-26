@@ -60,6 +60,12 @@ ShellRoot {
             }
 
             MenuTip { }
+            DropCircle {
+                anchors.fill: parent
+                triggerX: mainMenu.logoX
+                visible: Settings.dropCircle && Settings.centerBarEnabled && !UIState.overlay && !UIState.bottomDrawerOpen
+                z: 120
+            }
 
         }
     }
@@ -346,6 +352,7 @@ ShellRoot {
             UIState.settingsSection = 6;
             UIState.overlay = "settings";
         }
+        function dropCircle(): void { if (Settings.dropCircle && Settings.centerBarEnabled) UIState.toggleOverlay("drop") }
         function quick(): void { UIState.openOverlay("quick"); }
         function notifications(): void { Notifications.markRead(); UIState.openOverlay("notifications"); }
         function calendar(): void { UIState.openOverlay("calendar"); }

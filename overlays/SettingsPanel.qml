@@ -1068,6 +1068,8 @@ FocusScope {
                             }
                         }
 
+                        CenterTools { width: parent.width }
+
                         SettingRow {
                             width: parent.width
                             icon: "graphic_eq"
@@ -1233,6 +1235,9 @@ FocusScope {
                                 onClicked: {
                                     Settings.centerBarEnabled = true;
                                     Settings.centerBarScale = 1.0;
+                                    Settings.sliderLaunch = true; Settings.sliderTracks = ""; Settings.dropCircle = true;
+                                    Settings.vinylMode = 0; Settings.vinylTint = false; Settings.centerAlbumArt = false;
+                                    Settings.audioVisualizer = true; Settings.audioSensitivity = 1.35;
                                     Settings.centerBarShear = 18;
                                     Settings.showCenterSettings = true;
                                     Settings.showCenterGame = true;

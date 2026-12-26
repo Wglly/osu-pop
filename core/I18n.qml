@@ -9,6 +9,8 @@ Singleton {
     readonly property bool english: language === "en_US"
 
     readonly property var en: ({
+        "长按标志，滑向目标启动工作流": "Hold the logo and slide to launch a workflow",
+        "拖入文件或文字，松在圆心选择操作": "Drop a file or text on the hub to choose an action",
         "已开启": "On",
         "已关闭": "Off",
         "有线网络": "Ethernet",

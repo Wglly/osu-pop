@@ -1,4 +1,5 @@
 mod desktop;
+mod drop_action;
 mod network;
 mod plasma;
 mod search;
@@ -62,6 +63,9 @@ fn serve() {
             continue;
         };
         match req["op"].as_str() {
+            Some("drop") => {
+                thread::spawn(move || drop_action::handle(req));
+            }
             Some("index") => apps.replace(&req["apps"]),
             Some("search") => send("matches", apps.search(&req)),
             Some("wallpapers") => {

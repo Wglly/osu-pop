@@ -130,6 +130,7 @@ QtObject {
     ]
 
     readonly property var backgrounds: (inFalsus ? inFalsusBackgrounds : osuBackgrounds).concat(WallpaperService.customBackgrounds)
+        .concat(Settings.dropWallpaper ? [{src: Settings.dropWallpaper, name: "Drop Circle", name_en: "Drop Circle", sub: "DROP CIRCLE", tone:"#0b1424", custom:true}] : [])
     readonly property int customWallpaperCount: WallpaperService.count
     readonly property string customWallpaperStatus: WallpaperService.status
 

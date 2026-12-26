@@ -16,6 +16,8 @@ Item {
     readonly property var tips: [
         "点击中央的 osu! 标志展开主菜单",
         "鼠标滚轮调整主音量",
+        ...(Settings.sliderLaunch ? ["长按标志，滑向目标启动工作流"] : []),
+        ...(Settings.dropCircle ? ["拖入文件或文字，松在圆心选择操作"] : []),
         "点击左下角 Dock 的网格按钮打开启动器",
         "点击右上角头像打开快速设置",
         "在设置 → 顶栏里可以移动每个顶栏组件",

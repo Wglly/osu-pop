@@ -29,7 +29,7 @@ Item {
                 width: 1.6 + ray.level * 2.4
                 height: root.diameter * (0.012 + ray.level * 0.24 + root.beat * 0.034)
                 radius: width / 2
-                color: ray.index % 4 === 0 ? Theme.pinkLight : "white"
+                color: ray.index % 4 === 0 ? Vinyl.accent : "white"
                 opacity: 0.30 + ray.level * 0.70
                 antialiasing: true
             }

@@ -8,6 +8,7 @@ Singleton {
     property var desktop: ({})
     property var resources: ({})
     property var network: ({})
+    signal dropResult(var result)
     signal wallpapers(var result)
     signal created(var result)
     signal matches(var result)
@@ -25,6 +26,11 @@ Singleton {
         case "desktop": desktop = msg.data; break
         case "resources": resources = msg.data; break
         case "network": network = msg.data; break
+        case "drop":
+            if (msg.data.token === "task") {
+                if (msg.data.error || msg.data.message) UIState.showToast("Drop Circle",msg.data.error || msg.data.message,msg.data.error ? "error" : "check")
+            } else dropResult(msg.data)
+            break
         case "wallpapers": wallpapers(msg.data); break
         case "created": created(msg.data); break
         case "matches": matches(msg.data); break

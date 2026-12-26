@@ -63,6 +63,12 @@ Singleton {
     property alias centerBarShear: adapter.centerBarShear
     property alias showCenterSettings: adapter.showCenterSettings
     property alias showCenterGame: adapter.showCenterGame
+    property alias sliderLaunch: adapter.sliderLaunch
+    property alias dropCircle: adapter.dropCircle
+    property alias vinylMode: adapter.vinylMode
+    property alias vinylTint: adapter.vinylTint
+    property alias sliderTracks: adapter.sliderTracks
+    property alias dropWallpaper: adapter.dropWallpaper
     property alias centerAlbumArt: adapter.centerAlbumArt
     property alias audioVisualizer: adapter.audioVisualizer
     property alias audioSensitivity: adapter.audioSensitivity
@@ -123,6 +129,10 @@ Singleton {
         root.topbarHeight = 60;
         root.topbarScale = 1.0;
         root.accentPulse = true;
+        root.sliderLaunch = true;
+        root.dropCircle = true;
+        root.vinylMode = 0;
+        root.vinylTint = false;
         root.centerAlbumArt = false;
         root.audioVisualizer = true;
         root.audioSensitivity = 1.35;
@@ -130,6 +140,8 @@ Singleton {
 
     function resetAll() {
         resetAppearance();
+        root.dropWallpaper = "";
+        root.sliderTracks = "";
         root.uiSounds = true;
         root.uiSoundVolume = 0.55;
         root.musicVolume = 0.80;
@@ -264,6 +276,12 @@ Singleton {
             property string gameCommand: "osu-lazer"
             property bool dnd: false
             property bool accentPulse: true
+            property bool sliderLaunch: true
+            property bool dropCircle: true
+            property int vinylMode: 0
+            property bool vinylTint: false
+            property string sliderTracks: ""
+            property string dropWallpaper: ""
             property bool centerAlbumArt: false
             property bool audioVisualizer: true
             property real audioSensitivity: 1.35

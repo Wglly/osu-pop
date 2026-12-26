@@ -5,6 +5,7 @@ Item {
     id: root
 
     property int logoSize: Theme.logoSize
+    property var gestureHost: null
     property bool interactive: true
     property bool pulsing: Settings.accentPulse && !Settings.reduceMotion && !MprisController.playing
     property bool hovered: mouse.containsMouse
@@ -196,23 +197,15 @@ Item {
         }
     }
 
-    MouseArea {
+    LogoPointer {
         id: mouse
-        anchors.centerIn: parent
+        host: root.gestureHost
         width: root.logoSize * spectrum.zoom
         height: width
         anchors.verticalCenterOffset: spectrum.lift
-        containmentMask: QtObject {
-            function contains(point: point): bool {
-                const r = mouse.width / 2;
-                return Math.hypot(point.x - r, point.y - r) <= r;
-            }
-        }
         enabled: root.interactive
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onEntered: Sound.hover()
         onClicked: {
+            if (held) return
             Sound.play("logo");
             if (!Settings.reduceMotion)
                 bounce.restart();

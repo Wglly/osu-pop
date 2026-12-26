@@ -44,6 +44,7 @@ FocusScope {
         onActivated: UIState.closeOverlay()
     }
 
+    DropCircle { overlay: true; anchors.fill: parent; visible: UIState.overlay === "drop"; z: 10 }
     Launcher {
         id: launcher
         visible: UIState.overlay === "launcher"

@@ -7,7 +7,7 @@
   <img alt="Motion Cinematic Glider" src="https://img.shields.io/badge/Motion-Cinematic%20Glider-ff6699?style=flat-square&amp;labelColor=302637">
   <img alt="Code MIT" src="https://img.shields.io/badge/Code-MIT-9981c7?style=flat-square&amp;labelColor=302637">
 </p>
-<p align="center"><a href="README.md">简体中文</a> · English · <a href="#tour">Tour</a> · <a href="#run">Install</a> · <a href="#keys">Shortcuts</a> · <a href="#music">Music</a> · <a href="#help">Help</a></p>
+<p align="center"><a href="README.md">简体中文</a> · English · <a href="#tour">Tour</a> · <a href="#run">Install</a> · <a href="#keys">Shortcuts</a> · <a href="#center">Center gestures</a> · <a href="#music">Music</a> · <a href="#help">Help</a></p>
 
 Click the logo on an empty workspace to open a game, file manager or terminal. While an app is in focus, control playback from the top bar or summon the dashboard above your windows. Rust handles desktop events, search and system metrics. Quickshell and Qt Quick render the shell.
 
@@ -141,6 +141,47 @@ Common options
 
 Lyrics are looked up in `~/.config/osu-pop/lyrics/*.lrc` first, then LRCLIB.
 
+<a id="center"></a>
+
+## Center gestures
+
+Open `./osu-pop ipc centerBarSettings`. A short click still toggles the menu. Slider Launch and Drop Circle start enabled. The default music preset is Classic.
+
+| Slider Launch | Vinyl Mode |
+| --- | --- |
+| ![Slide up](previews/slider.png) | ![Immersive](previews/vinyl.png) |
+| **Drop Circle** | **Center settings** |
+| ![Image drop](previews/drop.png) | ![Workflow editor](previews/english-controls.png) |
+
+### Slider Launch
+
+Hold the logo for 370 ms and release on a highlighted endpoint. Return to the hub or release outside the targets to cancel. Up, right, down and left start as Develop, Work, Media and Game.
+
+Select a direction in settings to edit its label, icon, color, apps and workspace. Enter comma-separated desktop IDs or app names such as `com.microsoft.VSCode,Alacritty`. Use `@game` for the configured game and `@media` for the media panel. Window matching depends on reported application IDs. Unmatched apps may launch twice.
+
+Workspace 0 means the current workspace. Other targets must exist. Launch waits for the switch and leaves existing windows in place. The optional Do Not Disturb action stays on until manually disabled.
+
+### Vinyl Mode
+
+Vinyl and Immersive enable cover art. You can turn artwork off separately or sample its colors for the ring and spectrum. Immersive shows the current lyric or track title. Reduced motion disables rotation and bounce.
+
+- Double-click to play or pause. For seekable tracks, drag the ring clockwise from twelve o’clock and release to seek.
+- Right-click or Shift-click two points at least one second apart to [loop a section](previews/loop.png). A third mark, a normal seek on the ring or a track change clears the loop.
+
+### Drop Circle
+
+Drag one local file, folder or short text selection to the desktop center. Release on an action, or drop in the hub and click a choice within 18 seconds. To reach the hub above another window, bind `/path/to/osu-pop/osu-pop ipc dropCircle` to a global shortcut and press it during a drag. Esc closes the overlay.
+
+| Input | Actions |
+| --- | --- |
+| Images and folders | Set wallpaper or open a terminal in the folder |
+| Audio and archives | Play, append to a local M3U8 playlist or choose an extraction destination with Ark |
+| Text | Copy, save a note or explicitly search the web via DuckDuckGo |
+| Installed .desktop entries | Pin to the Dock or add to the selected track using the registered application ID |
+| Other files | Open with the default app, show size or copy the path |
+
+Notes and playlists live under `$XDG_DATA_HOME/osu-pop/`, normally `~/.local/share/osu-pop/notes.txt` and `playlist.m3u8`. Wallpaper references the original file. Copy requires `wl-copy` and opening requires `xdg-open`. Terminal lookup tries xdg-terminal-exec, Konsole, Alacritty, Kitty and foot.
+
 <a id="music"></a>
 
 ## Music on the center bar
@@ -188,6 +229,8 @@ dbus-run-session -- bash tests/music.sh
 ```
 
 The headless tests use Sway, grim and Mesa. The smoke test uses wtype, sample network and Bluetooth devices, and a launcher fixture that writes a marker. The music test also needs Python, dbus-python and PyGObject. It supplies simulated MPRIS state and spectrum values without playing audio. Screenshots are saved in temporary directories.
+
+`dbus-run-session -- bash tests/center.sh` · The gesture test uses a virtual pointer in isolated Sway, a GTK 3 drag source and a mock player. It also needs a C compiler, Wayland headers, wayland-scanner, wl-paste and wlr-virtual-pointer-unstable-v1.xml. Set WLR_POINTER_XML to override protocol lookup.
 
 ## Credits and licenses
 

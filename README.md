@@ -7,7 +7,7 @@
   <img alt="Motion Cinematic Glider" src="https://img.shields.io/badge/Motion-Cinematic%20Glider-ff6699?style=flat-square&amp;labelColor=302637">
   <img alt="Code MIT" src="https://img.shields.io/badge/Code-MIT-9981c7?style=flat-square&amp;labelColor=302637">
 </p>
-<p align="center">简体中文 · <a href="README.en.md">English</a> · <a href="#tour">界面导览</a> · <a href="#run">安装</a> · <a href="#keys">快捷键</a> · <a href="#music">音乐</a> · <a href="#help">排查</a></p>
+<p align="center">简体中文 · <a href="README.en.md">English</a> · <a href="#tour">界面导览</a> · <a href="#run">安装</a> · <a href="#keys">快捷键</a> · <a href="#center">中间栏</a> · <a href="#music">音乐</a> · <a href="#help">排查</a></p>
 
 在空工作区点开中央标志，直接启动游戏、文件管理器或终端。回到应用里，顶栏负责控制播放和查看系统状态，底部仪表盘可以随时呼出。Rust 负责窗口事件、应用搜索和系统采样，Quickshell 与 Qt Quick 绘制界面。
 
@@ -106,6 +106,47 @@ bind = SUPER, SPACE, exec, /path/to/osu-pop/osu-pop ipc toggleLauncher
 bind = SUPER, D, exec, /path/to/osu-pop/osu-pop ipc toggleDashboardOverlay
 ```
 
+<a id="center"></a>
+
+## 中间栏手势
+
+用 `./osu-pop ipc centerBarSettings` 打开设置。升级后短按标志仍可展开或收起菜单。默认开启滑条和投递环，唱片效果需要选用「唱片」或「沉浸」。
+
+| Slider Launch · 滑条启动 | Vinyl Mode · 唱片 |
+| --- | --- |
+| ![长按并向上滑动](previews/slider.png) | ![沉浸模式](previews/vinyl.png) |
+| **Drop Circle · 文件投递** | **中间栏设置** |
+| ![拖动图片](previews/drop.png) | ![四个方向的工作流设置](previews/controls.png) |
+
+### Slider Launch
+
+按住标志约 370 毫秒，沿滑条移到高亮目标后松手。回到圆心或在目标外松手即可取消。默认上、右、下、左分别对应开发、办公、影音和游戏。
+
+在中间栏设置里点方向键，再修改名称、图标、颜色、应用列表和工作区编号。例如 `com.microsoft.VSCode,Alacritty` 会启动两个应用。支持已安装应用的桌面 ID 或名称，`@game` 使用游戏设置，`@media` 打开媒体面板。已有窗口按应用标识匹配，未能匹配的应用可能会重复启动。
+
+工作区 0 表示当前工作区。其他编号必须已经存在，确认切换后才会启动应用。已有窗口保持在原工作区。勾选「开启勿扰」后，勿扰会持续到手动关闭。
+
+### Vinyl Mode
+
+选择「唱片」或「沉浸」会同时开启专辑封面。可单独关闭封面或启用封面取色。沉浸模式显示当前歌词，没有歌词时显示曲名。减少动态效果会停用旋转和跳动。
+
+- 双击中心播放或暂停。曲目支持定位时，从十二点方向顺时针拖动外环，松手跳转。
+- 在环上右击两次设置相隔至少一秒的 A、B 点，也可以用 Shift + 左击。第三次右击、普通拖动定位或换曲会清除循环。[查看循环区间](previews/loop.png)
+
+### Drop Circle
+
+将单个本地文件、文件夹或短文本拖到桌面中央，移至目标松手，或先放到圆心再点选。18 秒内未选择会自动关闭。窗口挡住桌面时，可把 `/path/to/osu-pop/osu-pop ipc dropCircle` 绑定到全局快捷键，拖动中按下即可呼出投递环。Esc 关闭覆盖层。
+
+| 拖入内容 | 可选操作 |
+| --- | --- |
+| 图片、文件夹 | 设为壁纸，或在文件夹中启动终端 |
+| 音频、压缩包 | 播放、追加到本地 M3U8 歌单，或用 Ark 选择解压位置 |
+| 文本 | 复制、追加到便签、选择网页搜索后发送至 DuckDuckGo |
+| 已安装应用的 .desktop 文件 | 固定至 Dock 或加入当前选中的轨道，只使用系统已注册的应用 ID |
+| 普通文件 | 使用默认程序打开、查看大小、复制路径 |
+
+便签和歌单位于 `$XDG_DATA_HOME/osu-pop/`，默认是 `~/.local/share/osu-pop/notes.txt` 和 `playlist.m3u8`。壁纸引用原文件。复制需要 `wl-copy`，打开文件需要 `xdg-open`，终端依次尝试 xdg-terminal-exec、Konsole、Alacritty、Kitty 和 foot。
+
 <a id="music"></a>
 
 ## 中间栏音乐可视化
@@ -160,6 +201,8 @@ cargo build --release --locked
 ```
 
 可直接使用构建产物。更新根目录程序时，先停止运行中的实例，再执行 `install -m755 target/release/osu-pop ./osu-pop`。另有隔离界面测试 `dbus-run-session -- bash tests/smoke.sh`，需要 Sway、grim、wtype。该测试在临时 HOME 中运行，输出目录随测试打印，测试应用只创建标记文件。无头环境缺少 PipeWire 和完整桌面门户，不测试实际音频、真实网络连接或电源操作。
+
+`dbus-run-session -- bash tests/center.sh` · 交互测试使用隔离的 Sway、虚拟指针、GTK 3 拖放源和模拟播放器。另需 C 编译器、Wayland 开发文件、wayland-scanner、wl-paste 和 wlr-virtual-pointer-unstable-v1.xml，可用 WLR_POINTER_XML 指定协议文件。
 
 ## 致谢与许可
 
