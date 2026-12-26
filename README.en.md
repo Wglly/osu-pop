@@ -1,144 +1,93 @@
-# osu! pop
-
+<h1 align="center">osu! pop</h1>
+<p align="center"><b>A rhythm-inspired desktop shell for Wayland</b></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/Quickshell-0.3.2-ff66aa?style=flat-square&logo=qt&logoColor=white" alt="Quickshell 0.3.2" />
-  <img src="https://img.shields.io/badge/niri-ready-ff66aa?style=flat-square" alt="niri" />
-  <img src="https://img.shields.io/badge/Hyprland-supported-6644cc?style=flat-square" alt="Hyprland" />
-  <img src="https://img.shields.io/badge/Wayland-layer--shell-6644cc?style=flat-square" alt="Wayland" />
-  <img src="https://img.shields.io/badge/QML-Qt%206-41cd52?style=flat-square&logo=qt&logoColor=white" alt="Qt 6" />
-  <img src="https://img.shields.io/badge/License-MIT-eeaa00?style=flat-square" alt="MIT" />
-  <img src="https://img.shields.io/badge/GitHub-Wglly%2Fosu--pop-181717?style=flat-square&logo=github" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Language-English%20%7C%20中文-ff66aa?style=flat-square" alt="English / 中文" />
+  <img alt="Rust 2024" src="https://img.shields.io/badge/Rust-2024-ff6699?style=flat-square&amp;labelColor=302637">
+  <img alt="Quickshell Qt 6" src="https://img.shields.io/badge/Quickshell-Qt%206-aa91ee?style=flat-square&amp;labelColor=302637">
+  <img alt="Wayland KWin · niri · Hyprland" src="https://img.shields.io/badge/Wayland-KWin%20·%20niri%20·%20Hyprland-6888ff?style=flat-square&amp;labelColor=302637">
+  <img alt="Motion Cinematic Glider" src="https://img.shields.io/badge/Motion-Cinematic%20Glider-ff6699?style=flat-square&amp;labelColor=302637">
+  <img alt="Code MIT" src="https://img.shields.io/badge/Code-MIT-9981c7?style=flat-square&amp;labelColor=302637">
 </p>
+<p align="center"><a href="README.md">简体中文</a> · English · <a href="#tour">Tour</a> · <a href="#run">Install</a> · <a href="#keys">Shortcuts</a> · <a href="#music">Music</a> · <a href="#help">Help</a></p>
 
-<p align="center">
-  <a href="README.md">简体中文</a> · <b>English</b>
-</p>
-
-A Wayland desktop shell inspired by the **osu!lazer main menu**, built with **Rust, Quickshell and Qt Quick**.
-The osu! menu becomes a desktop: a centered osu! logo, angled colored buttons, a media-enabled bar, a Dock, and a bottom dashboard.
-
-> Not an official osu! client. Not affiliated with ppy or the osu! team.
+Click the logo on an empty workspace to open a game, file manager or terminal. While an app is in focus, control playback from the top bar or summon the dashboard above your windows. Rust handles desktop events, search and system metrics. Quickshell and Qt Quick render the shell.
 
 ![Main menu](previews/showMenu.png)
 
-## Features
+<a id="tour"></a>
 
-- **osu!lazer-inspired menu**: centered logo, pulse/rays, angled buttons and a dark menu strip.
-- **Desktop actions**: grey `Settings`, blue `Game`, gold `Files`, green `Terminal`, pink `Collapse`.
-- **Center bar settings**: enable/disable, size, button angle and per-button toggles.
-- **No window obstruction**: the menu only maps on an empty workspace; widgets hide when applications are focused.
-- **Bottom dashboard**: a handle at the bottom reveals a large panel with an upward animation.
-  - Built-in file manager, terminal and wallpaper manager
-  - Dashboard cards for media, system, performance, user and Arch × osu news
-  - Only shown on an empty workspace; auto-collapses when an app is focused
-  - Settings → Bottom bar controls enable, height and animation duration
-- **Top bar**: media (cover / music-icon style), clock, workspaces, system, Wi-Fi, Bluetooth, CPU/RAM, brightness, notifications and user.
-- **Media panel height**: adjust the details panel from `300–480px` in Settings → Desktop; default `340px`, with the cover scaling to fit.
-- **Media-aware lyrics**: reads the MPRIS player identity and media file URL, prefers a sidecar/same-name `.lrc`, then app-specific directories and title/artist matches, and finally LRCLIB with album and duration; the media panel shows the player and file name.
-- **Music visualization** uses CAVA and MPRIS. During playback, the logo pulses with the bass and 64 rays follow 16 frequency bands. Settings → Center bar lets you adjust sensitivity or [show album art](previews/album.png). Pausing or losing the artwork restores the theme logo.
-- **Cinematic Glider** supplies six motion curves and durations for movement and color effects.
-- **Top-bar layout editor**: move each widget left/center/right and reorder it.
-- **Anchored popovers**: volume/battery/user → quick settings; Wi-Fi → Wi-Fi panel; Bluetooth → Bluetooth panel; clock → calendar; media → player.
-- **Flush notifications**: notification center slides in from the screen's top-right edge, square on the outside and rounded on the inside.
-- **Wi-Fi panel**: radio toggle, scan, network list, saved/open networks and password input (`nmcli`).
-- **Bluetooth panel**: adapter toggle, scan, paired/connected state, connect/disconnect (`bluetoothctl`).
-- **Resource details**: CPU/RAM widget opens a dedicated panel with uptime and top processes.
-- **Lyrics**: local `.lrc` first, then LRCLIB; current line in the top bar, player and dashboard.
-- **Localization**: switch between 简体中文 and English in Settings → Appearance; menu, bar, settings, panels, notifications, dashboard and built-in tools follow.
-- **Wallpaper transition**: switching wallpapers uses a 380 ms cross-fade that starts only after the incoming image is ready, avoiding flashes.
-- **Global corner radius**: one slider scales every corner. Settings/notification panels keep rounded inner junctions where they meet the top bar, while the outer side touching the screen stays square; the bottom dashboard follows the same rule.
-- **Weather**: current condition and temperature in the top bar, a weather panel, a dashboard card with a 3-day forecast, and `Settings → Desktop → Weather city` (`auto` uses network geolocation).
-- **User avatar**: Settings → Desktop → User avatar accepts a local path, image URL or file picker, with reset; the top bar, quick settings and dashboard user card update together.
-- **Media expansion**: opening the media panel keeps both the center bar and its spectrum rays visible; the panel height is adjustable and top-bar popovers shrink to their content.
-- **Top-bar spectrum**: an optional live audio visualizer widget lives in the top bar.
-- **Dock pinning**: use the `+` button to open the launcher in pin mode; hover an app and click `×` to remove it. Dock entries prefer real app icons and fall back to simplified symbols.
-- **Overview window previews**: compositors with toplevel capture show window screenshots clipped to rounded corners with `ClippingRectangle`; environments such as niri without toplevel capture fall back to app-icon previews.
-- **Rounded window previews**: overview window captures are clipped to rounded corners with `ClippingRectangle`; drag a preview onto another desktop card to move the window.
-- **Desktop overview**: per-workspace window thumbnails in the dashboard; drag a thumbnail to any workspace card to move the window. The dashboard minimum height is `780px`. The overview can fill horizontally or stack vertically on the right; horizontal defaults to 5 desktops and vertical to 3, both adjustable in Settings → Bottom bar.
-- **Bottom tools**: the center-bar Files and Terminal buttons open the dashboard file manager / built-in terminal instead of launching external apps.
-- **Keep awake**: a coffee button in the top bar blocks idle/sleep via `systemd-inhibit`; toggle it anytime and move it with the top-bar layout editor.
-- **Clickable workspaces**: workspace dots in the top bar switch workspaces on click, supporting both the new Hyprland Lua dispatcher and older dispatch commands.
-- **Rounded top bar**: the top-bar background follows the global corner radius; its bottom corners are rounded while the screen-side top edge stays square.
-- **Coordinated icon hover**: hovering a center-bar option enlarges its icon and shrinks the others, while the leftmost grey Settings icon keeps its size.
-- **News in the dashboard**: Arch Linux / CachyOS / osu! digest; previous/next controls.
-- **Application launcher**: search, icon grid, keyboard navigation and desktop entries.
-- **Notifications & media**: NotificationServer, toasts, notification center, DND and MPRIS.
-- **KWin, niri and Hyprland** use native Plasma Wayland protocols or compositor IPC sockets.
-- **Power menu** can log out, suspend, reboot or shut down the system. Confirmation is enabled by default.
+## Desktop tour
 
-## Preview
-
-| Bottom dashboard | File manager |
+| Quick settings | Appearance and motion |
 | --- | --- |
-| ![Bottom dashboard](screenshots/dashboard.png) | ![File manager](screenshots/dashboard-files.png) |
-| **Terminal** | **Wallpaper manager** |
-| ![Terminal](screenshots/dashboard-terminal.png) | ![Wallpaper manager](screenshots/dashboard-wallpaper.png) |
-| **Notifications** | **Resources** |
-| ![Notifications](screenshots/notifications.png) | ![Resources](screenshots/resources.png) |
-| **Media & lyrics** | **Wi-Fi** |
-| ![Media & lyrics](screenshots/media.png) | ![Wi-Fi](screenshots/wifi.png) |
-| **Bluetooth** | **Bottom bar settings** |
-| ![Bluetooth](screenshots/bluetooth.png) | ![Bottom bar settings](screenshots/bottombar.png) |
-| **Center bar** | **Top bar** |
-| ![Center bar](screenshots/centerbar.png) | ![Top bar](screenshots/topbar.png) |
-| **Quick settings** | **Volume OSD** |
-| ![Quick settings](screenshots/quick.png) | ![Volume OSD](screenshots/osd.png) |
-| **Launcher** | **Settings** |
-| ![Launcher](screenshots/launcher.png) | ![Settings](screenshots/settings.png) |
-| **Desktop overview** | **Vertical overview** |
-| ![Desktop overview](screenshots/desktop-overview.png) | ![Vertical overview](screenshots/desktop-overview-vertical.png) |
+| [![Quick settings](previews/quick.png)](previews/quick.png) | [![Appearance and motion](previews/settings.png)](previews/settings.png) |
 
-| **English dashboard** | **English settings** |
-| ![English dashboard](screenshots/dashboard-en.png) | ![English settings](screenshots/settings-en.png) |
-| **Weather panel** | **Weather card** |
-| ![Weather panel](screenshots/weather.png) | ![Weather card](screenshots/dashboard.png) |
+| App launcher | Dashboard |
+| --- | --- |
+| [![App launcher](previews/launcher.png)](previews/launcher.png) | [![Dashboard](previews/dashboard.png)](previews/dashboard.png) |
 
-## Run
+[Collapsed menu](previews/initial.png) · [Top bar layout](previews/topbarSettings.png) · [Networks](previews/wifi.png) · [in-falsus](previews/english.png) · [Compact menu](previews/small.png) · [Compact settings](previews/small-settings.png) · [Compact dashboard](previews/compact.png)
 
-Install Rust with Cargo (2024 edition), Quickshell 0.3.2, Qt 6 and PipeWire. For optional features install CAVA, `brightnessctl`, `nmcli`, `bluetoothctl`, `curl` and an MPRIS player. From the repository root, build and launch with the Rust entry point.
+| Area | How to use it |
+| --- | --- |
+| Top bar | Click your profile for Wi-Fi, Bluetooth, Do Not Disturb, sound effects, volume and brightness. Click another top bar control to switch panels directly. |
+| Settings | Preview osu! and in-falsus side by side. The navigation rail collapses to icons on narrow screens. Use Space on a focused switch and arrow keys on a slider. |
+| Dock | The left button opens search. Use + to pin apps and scroll the icon strip when it fills up. Running apps have dots and the focused app has a longer indicator. |
+| Launcher | Search by name or keyword. Press Enter to open the selection and Esc to dismiss. The grid fits up to six columns. |
+| Dashboard | Browse workspaces, files and wallpapers or run a command. Use `toggleDashboardOverlay` to bring the dashboard over an app. |
 
-```bash
+<a id="run"></a>
+
+## Install and run
+
+Use a Wayland session with layer-shell support, a Rust 2024 edition toolchain, Cargo, Qt 6 and Quickshell (`qs` on PATH, tested with 0.3.2). Run these commands from a desktop terminal.
+
+```sh
+git clone https://github.com/Wglly/osu-pop.git
+cd osu-pop
 ./install.sh
 ./osu-pop
 ```
 
-The launcher supplies the backend path and animation preset to Quickshell. Use `./osu-pop ipc settings` and `./osu-pop stop` in another terminal. Use the absolute path to the executable in shortcuts if the checkout is outside your PATH.
+The installer builds the launcher beside `shell.qml`. Start through the Rust executable so the UI gets the backend path and motion preset. It stays in the foreground and leaves autostart and Plasma untouched. Use `./osu-pop stop` in another terminal in this checkout to stop its instance. To update a Git checkout, stop it first, run `git pull --ff-only` and `./install.sh`, then start it again.
 
-Stop other Quickshell shells first to avoid duplicate notification servers, bars or Docks.
+| Optional feature | Requirements |
+| --- | --- |
+| Icons and text | Material Symbols Rounded, CJK fonts, Inter and JetBrainsMono Nerd Font |
+| Volume, artwork and spectrum | PipeWire, an MPRIS player and CAVA |
+| Networking, Bluetooth and backlight | NetworkManager with `nmcli`, `bluetoothctl`, `brightnessctl` |
+| Online services, clipboard and files | `curl`, `wl-copy`, `gio`, `xdg-open` |
+| Stay awake and launch a game | `systemd-inhibit`, `osu-lazer` or a custom game command |
 
-## Shortcuts and compositor integration
+<a id="keys"></a>
+
+## Shortcuts and IPC
+
+Run `./osu-pop ipc quick` from a second terminal. Other arguments follow the same pattern. See [shell.qml](shell.qml) for the full list.
+
+| Area | Arguments after `ipc` |
+| --- | --- |
+| Menu and apps | `toggleMenu`, `toggleLauncher`, `closeOverlay` |
+| Settings | `settings`, `topbarSettings`, `centerBarSettings`, `bottomBarSettings` |
+| Panels | `quick`, `wifi`, `bluetooth`, `notifications`, `media`, `calendar`, `resources`, `weather` |
+| Dashboard | `toggleDashboardOverlay`, `dashboardTool files`, `dashboardTool terminal`, `dashboardTool wallpaper` |
+| Hardware | `volumeUp`, `volumeDown`, `toggleMute`, `brightnessUp`, `brightnessDown` |
+
+Replace `/path/to/osu-pop/osu-pop` with the absolute path to the executable. In KDE, bind the same commands in System Settings → Shortcuts. Check for collisions before merging these examples.
 
 ### niri
 
 ```kdl
 binds {
-    Mod+Q { close-window; }
-    Mod+Space { spawn "osu-pop" "ipc" "toggleLauncher"; }
-    Mod+Shift+S { spawn "osu-pop" "ipc" "settings"; }
-    Mod+Shift+N { spawn "osu-pop" "ipc" "notifications"; }
-    XF86AudioRaiseVolume { spawn "osu-pop" "ipc" "volumeUp"; }
-    XF86AudioLowerVolume { spawn "osu-pop" "ipc" "volumeDown"; }
+    Mod+Space { spawn "/path/to/osu-pop/osu-pop" "ipc" "toggleLauncher"; }
+    Mod+D { spawn "/path/to/osu-pop/osu-pop" "ipc" "toggleDashboardOverlay"; }
 }
 ```
-
-If `Mod+Q` was previously bound to `spawn "inir" "close-window"`, it will fail while osu-pop is running because the inir IPC is not available. Use the native `close-window;` action instead, which works regardless of the active shell.
 
 ### Hyprland
 
 ```conf
-bind = SUPER, SPACE, global, quickshell:osu-launcher
-bind = SUPER SHIFT, S, global, quickshell:osu-settings
-bind = SUPER SHIFT, N, global, quickshell:osu-notifications
-bind = SUPER, M, global, quickshell:osu-menu
-bind = SUPER SHIFT, D, global, quickshell:osu-dashboard
-```
-
-IPC examples:
-
-```conf
-bind = SUPER, SPACE, exec, osu-pop ipc toggleLauncher
-bind = SUPER, D, exec, osu-pop ipc toggleDashboardOverlay
+bind = SUPER, SPACE, exec, /path/to/osu-pop/osu-pop ipc toggleLauncher
+bind = SUPER, D, exec, /path/to/osu-pop/osu-pop ipc toggleDashboardOverlay
 ```
 
 ## Menu actions
@@ -162,7 +111,9 @@ The menu only appears when the current workspace has no windows. The top bar and
 ~/.config/osu-pop-rust/config.json
 ```
 
-Common options:
+The file lives under `$XDG_CONFIG_HOME/osu-pop-rust` when that variable is set. Saved layouts are preserved. Fresh profiles place media beside the window title and center the clock. Use Settings → Top bar to move or hide widgets.
+
+Common options
 
 - `language`: `zh_CN` or `en_US`
 - `backgroundIndex` / `backgroundRotation` / `backgroundDim`
@@ -172,7 +123,7 @@ Common options:
 - `topbarHeight`: top bar height
 - `topbarScale`: top bar content scale
 - `topbarDisabled`: comma-separated hidden top bar widget IDs
-- `topbarLayout`: e.g. `logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,bell:R,profile:R`
+- `topbarLayout`: e.g. `logo:L,workspaces:L,window:L,media:L,clock:C,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R`
 - `centerBarEnabled` / `centerBarScale` / `centerBarShear`
 - `showCenterSettings` / `showCenterGame` / `showCenterFiles` / `showCenterTerminal` / `showCenterCollapse`
 - `bottomDrawerEnabled` / `bottomDrawerHeight` / `bottomDrawerAnimationMs`
@@ -190,37 +141,58 @@ Common options:
 
 Lyrics are looked up in `~/.config/osu-pop/lyrics/*.lrc` first, then LRCLIB.
 
-## Structure
+<a id="music"></a>
 
-```text
-src/                       Rust launcher, compositor integration, search and system services
-shell.qml                  Entry: layers, IPC, persistent windows
-core/                      Theme, Settings, UIState, Compositor, Audio, MPRIS, Wifi/Bluetooth, I18n, NewsFeed…
-components/                Logo, menu, top-bar widgets, Dock, Dashboard, BottomDrawer, tools, OSD, toasts…
-overlays/                  Launcher, Settings, TopBarSettings, QuickSettings, WifiPanel, BluetoothPanel, ResourcesPanel…
-assets/                    Logos, wallpapers, avatar, sounds, Nunito fonts
-LICENSES/                  osu-resources and Nunito licenses
-install.sh                 Builds ./osu-pop alongside shell.qml
+## Music on the center bar
+
+Open Settings → Center bar or run `./osu-pop ipc centerBarSettings`.
+
+- **Audio visualization** is enabled by default. When MPRIS reports playback and CAVA detects audio, bass lifts and scales the icon. Sixteen frequency bands drive 64 rays. They disappear on pause or after about 260 ms of silence. Reduced motion disables the bounce and rays.
+- **Album art during playback** is opt-in (`centerAlbumArt`). Both themes restore their own icon on pause, stop, missing art or a failed image load. Artwork works independently of the spectrum.
+- **Sensitivity** ranges from 50% to 250%. The spectrum follows the system mix, so other sounds can influence it while a player is active.
+
+[Icon](previews/spectrum.png) · [Artwork](previews/album.png) · [Settings](previews/music-settings.png)
+
+## Cinematic Glider
+
+The [six curves](assets/cinematic.json) come from Caelestia revision `b404e7b`. Rebuild after editing the preset embedded in the Rust binary.
+
+| Transition | Fast | Standard | Slow |
+| --- | ---: | ---: | ---: |
+| Move and scale | 420 ms | 620 ms | 820 ms |
+| Fade and tint | 180 ms | 260 ms | 380 ms |
+
+The dashboard has its own duration, initially 820 ms. Reduced motion sets transition times to zero. The dashboard hides the lowest cards below 770 logical pixels of drawer height or 1100 pixels of screen width.
+
+<a id="help"></a>
+
+## Troubleshooting
+
+- **Two panels or missing notifications** — Check for another shell, Plasma panel or notification daemon competing for the same role.
+- **Missing workspace information** — Run `./osu-pop check`. KWin, niri and Hyprland have dedicated integrations. Other compositors may have limited window control.
+- **No rays** — Check player status in the media panel, the default output in CAVA and the reduced motion setting. The player must supply artwork for a cover to appear.
+- **No weather data** — Check connectivity and city settings, then retry. Automatic location from wttr.in is approximate.
+- **Interactive commands** — The dashboard runs individual Bash commands. Open a terminal emulator for interactive programs. Power actions affect the real session and request confirmation by default.
+
+## Development
+
+[main.rs](src/main.rs) exchanges newline-delimited JSON with [Backend.qml](core/Backend.qml). [plasma.rs](src/plasma.rs) tracks KWin windows and desktops. [desktop.rs](src/desktop.rs) reads niri and Hyprland events. [system.rs](src/system.rs) samples `/proc` every three seconds, [network.rs](src/network.rs) merges Wi-Fi entries and [search.rs](src/search.rs) ranks application matches.
+
+```sh
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+cargo build --release --locked
+dbus-run-session -- bash tests/smoke.sh
+dbus-run-session -- bash tests/music.sh
 ```
 
-## Credits & licenses
+The headless tests use Sway, grim and Mesa. The smoke test uses wtype, sample network and Bluetooth devices, and a launcher fixture that writes a marker. The music test also needs Python, dbus-python and PyGObject. It supplies simulated MPRIS state and spectrum values without playing audio. Screenshots are saved in temporary directories.
 
-- Cinematic Glider preset from Caelestia. See [the included license](LICENSES/Caelestia-GPL-3.0.txt).
+## Credits and licenses
 
-- Code: MIT (see `LICENSE`).
-- Menu layout, colors and sounds inspired by **osu!lazer** (MIT).
-- Wallpapers, logo and sounds from [ppy/osu-resources](https://github.com/ppy/osu-resources), **CC BY-NC 4.0** (see `LICENSES/osu-resources-LICENCE.md`). Non-commercial use only.
-- Font **Nunito**, SIL Open Font License 1.1.
-- Arch Linux logo belongs to the Arch Linux project.
-- Thanks to Quickshell, osu!lazer, ppy/osu-resources, and the end-4 / illogical-impulse community.
+Unofficial community project. Wallpapers, logos and sounds from [ppy/osu-resources](https://github.com/ppy/osu-resources) are for non-commercial use under [CC BY-NC 4.0](LICENSES/osu-resources-LICENCE.md). The Arch Linux logo belongs to the Arch Linux project. Thanks to Quickshell, ppy and the end-4 community.
 
-## Known limitations
-
-- The menu only shows on an empty workspace.
-- No beatmap database / Song Select; Game launches the local osu!lazer.
-- The built-in terminal is a command runner, not a PTY; use a real terminal for vim/htop.
-- The audio visualizer uses `cava` to capture the default output spectrum.
-- Wi-Fi uses `nmcli`, Bluetooth uses `bluetoothctl`, lyrics use LRCLIB/curl.
-- The bottom dashboard is hidden while an application is focused.
-- Weather uses `wttr.in` and requires network access; location data is approximate.
-- `Mod+D` (niri) or `Super+D` (Hyprland) opens the bottom dashboard above applications; press again or Esc to close.
+- [osu! pop · MIT](LICENSE) · [osu!lazer · MIT](LICENSES/osu-lazer-MIT.txt)
+- [Nunito · SIL Open Font License](LICENSES/Nunito-OFL.txt)
+- [Caelestia · Cinematic Glider](assets/cinematic.json) · [GPL-3.0](LICENSES/Caelestia-GPL-3.0.txt)

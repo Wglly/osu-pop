@@ -119,10 +119,10 @@ FocusScope {
     Rectangle {
         id: panel
         anchors.centerIn: parent
-        width: Math.min(1020, parent.width - 120)
-        height: Math.min(690, parent.height - 130)
+        width: Math.min(940, parent.width - 48)
+        height: Math.min(696, parent.height - 86)
         radius: Theme.corner(26)
-        color: Theme.panel
+        color: Theme.panelOpaque
         border.width: 1
         border.color: "#2effffff"
         opacity: root.visible ? 1 : 0
@@ -166,7 +166,7 @@ FocusScope {
                 spacing: 0
 
                 Text {
-                    text: I18n.t("启动器")
+                    text: I18n.t(root.pinMode ? "固定应用" : "启动器")
                     color: "#ffffffff"
                     font.family: Theme.fontDisplay
                     font.pixelSize: 24
@@ -175,10 +175,10 @@ FocusScope {
                 Text {
                     text: root.pinMode
                     ? I18n.t("点击应用固定到 Dock")
-                    : "APP LAUNCHER  ·  PRESS ESC TO CLOSE"
-                    color: Theme.textFaint
+                    : "APP LAUNCHER"
+                    color: Theme.pinkLight
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 9
+                    font.pixelSize: 10
                     font.letterSpacing: 1.1
                 }
             }
@@ -201,9 +201,9 @@ FocusScope {
             anchors.leftMargin: 26
             anchors.right: parent.right
             anchors.rightMargin: 26
-            height: 62
-            radius: Theme.corner(18)
-            color: "#26ffffff"
+            height: 56
+            radius: Theme.corner(28)
+            color: Theme.panelFlat
             border.width: searchInput.activeFocus ? 1.5 : 1
             border.color: searchInput.activeFocus ? "#aaff66aa" : "#26ffffff"
 
@@ -308,8 +308,8 @@ FocusScope {
             GridView {
                 id: appGrid
                 anchors.fill: parent
-                cellWidth: Math.max(148, Math.floor(width / 5))
-                cellHeight: 112
+                cellWidth: width / Math.max(1, Math.min(6, Math.floor(width / 144)))
+                cellHeight: 116
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 model: root.filteredApps
@@ -335,8 +335,8 @@ FocusScope {
                     Rectangle {
                         anchors.fill: parent
                         anchors.margins: 6
-                        radius: Theme.corner(16)
-                        color: appDelegate.hovered || appDelegate.selected ? "#22ffffff" : "#08ffffff"
+                        radius: Theme.corner(22)
+                        color: appDelegate.selected ? Theme.alpha(Theme.pink, 0.18) : appDelegate.hovered ? Theme.panelFlat : "#08ffffff"
                         border.width: appDelegate.hovered || appDelegate.selected ? 1.2 : 0
                         border.color: appDelegate.selected ? "#aaff66aa" : "#22ffffff"
                         Behavior on color { Tint {} }
@@ -344,10 +344,11 @@ FocusScope {
                         Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.top: parent.top
-                            anchors.topMargin: 17
-                            width: 38
-                            height: 38
-                            radius: Theme.corner(10)
+                            anchors.topMargin: 14
+                            width: 46
+                            height: 46
+                            radius: Theme.corner(16)
+                            visible: appIcon.status !== Image.Ready
                             color: "#26ff66aa"
                             Symbol {
                                 anchors.centerIn: parent
@@ -360,13 +361,16 @@ FocusScope {
                             id: appIcon
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.top: parent.top
-                            anchors.topMargin: 17
-                            width: 38
-                            height: 38
+                            anchors.topMargin: 14
+                            width: 46
+                            height: 46
                             source: appDelegate.modelData.icon ? Quickshell.iconPath(appDelegate.modelData.icon, true) : ""
                             smooth: true
-                            sourceSize.width: 38
-                            sourceSize.height: 38
+                            sourceSize.width: 64
+                            sourceSize.height: 64
+                            asynchronous: true
+                            scale: appDelegate.hovered ? 1.10 : 1
+                            Behavior on scale { Glide { profile: "FastSpatial" } }
                             onStatusChanged: {
                                 if (status === Image.Error)
                                     console.log("[launcher] icon error: " + source);
@@ -383,19 +387,18 @@ FocusScope {
                             horizontalAlignment: Text.AlignHCenter
                             elide: Text.ElideRight
                             font.family: Theme.fontDisplay
-                            font.pixelSize: 12
+                            font.pixelSize: 13
                             font.weight: Font.Bold
                         }
-                        Text {
+                        Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.top: parent.top
-                            anchors.topMargin: 8
-                            text: "RUNNING"
-                            visible: appDelegate.modelData.startupClass ? Compositor.isAppRunning(appDelegate.modelData.startupClass) : false
-                            color: "#aaff66aa"
-                            font.family: Theme.fontDisplay
-                            font.pixelSize: 6
-                            font.letterSpacing: 0.8
+                            anchors.bottom: parent.bottom
+                            anchors.bottomMargin: 7
+                            visible: Compositor.isAppRunning(appDelegate.modelData.startupClass || appDelegate.modelData.id)
+                            width: 16
+                            height: 3
+                            radius: Theme.corner(2)
+                            color: Theme.pink
                         }
                     }
 
@@ -404,8 +407,8 @@ FocusScope {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
+                        onPositionChanged: appGrid.currentIndex = appDelegate.index
                         onEntered: {
-                            appGrid.currentIndex = appDelegate.index;
                             Sound.hover();
                         }
                         onClicked: root.launch(appDelegate.modelData)

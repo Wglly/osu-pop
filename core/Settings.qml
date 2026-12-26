@@ -145,7 +145,7 @@ Singleton {
         root.backgroundIndex = 0;
         root.inFalsusBackgroundIndex = 0;
         root.wallpaperDir = "";
-        root.topbarLayout = "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R";
+        root.topbarLayout = "logo:L,workspaces:L,window:L,media:L,clock:C,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R";
         root.topbarDisabled = "";
         root.powerShowLock = true;
         root.powerShowLogout = true;
@@ -267,7 +267,7 @@ Singleton {
             property bool centerAlbumArt: false
             property bool audioVisualizer: true
             property real audioSensitivity: 1.35
-            property string topbarLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R"
+            property string topbarLayout: "logo:L,workspaces:L,window:L,media:L,clock:C,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R"
             property string topbarDisabled: ""
             property bool powerShowLock: true
             property bool powerShowLogout: true

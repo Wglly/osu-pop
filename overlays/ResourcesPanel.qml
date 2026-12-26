@@ -15,41 +15,10 @@ FocusScope {
         }
     }
 
-    Rectangle {
+    PanelSurface {
         id: panel
-        x: Math.max(14, Math.min(parent.width - width - 14,
-              UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width - width - 18))
-        y: Theme.barHeight
-        width: 440
+        preferredWidth: 440
         height: Math.min(500, 74 + 16 + contentColumn.implicitHeight + 18)
-        radius: Theme.corner(24)
-        color: Theme.panel
-        border.width: 1
-        border.color: "#2effffff"
-        opacity: root.visible ? 1 : 0
-        transform: Translate {
-            y: root.visible ? 0 : -24
-            Behavior on y { Glide { profile: "DefaultSpatial" } }
-        }
-        Behavior on opacity { Glide { profile: "FastEffects" } }
-
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.AllButtons
-            z: -1
-            onClicked: {}
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0.0; color: "#12ffffff" }
-                GradientStop { position: 0.5; color: "#00ffffff" }
-                GradientStop { position: 1.0; color: "#08000000" }
-            }
-        }
 
         Item {
             id: head
@@ -64,8 +33,8 @@ FocusScope {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 36
                 height: 36
-                radius: Theme.corner(11)
-                color: "#1fffffff"
+                radius: Theme.corner(16)
+                color: Theme.alpha(Theme.pink, 0.16)
                 Symbol { anchors.centerIn: parent; name: "monitor_heart"; size: 20; color: Theme.pinkLight }
             }
             Column {
@@ -82,9 +51,9 @@ FocusScope {
                 }
                 Text {
                     text: "CPU / MEMORY / PROCESSES"
-                    color: Theme.textFaint
+                    color: Theme.textMuted
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 7
+                    font.pixelSize: 10
                     font.letterSpacing: 1
                 }
             }
@@ -137,7 +106,7 @@ FocusScope {
                         spacing: 4
                         Row {
                             spacing: 6
-                            Text { text: "CPU"; color: Theme.textFaint; font.family: Theme.fontDisplay; font.pixelSize: 8; font.weight: Font.Bold }
+                            Text { text: "CPU"; color: Theme.textMuted; font.family: Theme.fontDisplay; font.pixelSize: 8; font.weight: Font.Bold }
                             Text { text: ResourcesService.cpu + "%"; color: Theme.pinkLight; font.family: Theme.fontMono; font.pixelSize: 18; font.weight: Font.Bold }
                         }
                         Rectangle {
@@ -152,7 +121,7 @@ FocusScope {
                                 color: Theme.pink
                             }
                         }
-                        Text { text: "3 秒采样"; color: Theme.textFaint; font.family: Theme.fontBody; font.pixelSize: 8 }
+                        Text { text: "3 秒采样"; color: Theme.textMuted; font.family: Theme.fontBody; font.pixelSize: 8 }
                     }
                 }
 
@@ -169,7 +138,7 @@ FocusScope {
                         spacing: 4
                         Row {
                             spacing: 6
-                            Text { text: "MEM"; color: Theme.textFaint; font.family: Theme.fontDisplay; font.pixelSize: 8; font.weight: Font.Bold }
+                            Text { text: "MEM"; color: Theme.textMuted; font.family: Theme.fontDisplay; font.pixelSize: 8; font.weight: Font.Bold }
                             Text { text: ResourcesService.mem + "%"; color: Theme.purple; font.family: Theme.fontMono; font.pixelSize: 18; font.weight: Font.Bold }
                         }
                         Rectangle {
@@ -184,7 +153,7 @@ FocusScope {
                                 color: Theme.purple
                             }
                         }
-                        Text { text: I18n.t("内存占用"); color: Theme.textFaint; font.family: Theme.fontBody; font.pixelSize: 8 }
+                        Text { text: I18n.t("内存占用"); color: Theme.textMuted; font.family: Theme.fontBody; font.pixelSize: 8 }
                     }
                 }
             }
@@ -192,10 +161,10 @@ FocusScope {
             Row {
                 width: parent.width
                 spacing: 8
-                Text { text: "运行时间"; color: Theme.textFaint; font.family: Theme.fontBody; font.pixelSize: 9 }
+                Text { text: "运行时间"; color: Theme.textMuted; font.family: Theme.fontBody; font.pixelSize: 9 }
                 Text { text: ResourcesService.uptime; color: Theme.textSoft; font.family: Theme.fontDisplay; font.pixelSize: 10; font.weight: Font.Bold }
                 Item { width: parent.width - 220; height: 1 }
-                Text { text: "采样数据来自 /proc"; color: Theme.textFaint; font.family: Theme.fontBody; font.pixelSize: 8 }
+                Text { text: "采样数据来自 /proc"; color: Theme.textMuted; font.family: Theme.fontBody; font.pixelSize: 8 }
             }
 
             Rectangle { width: parent.width; height: 1; color: "#18ffffff" }
@@ -204,7 +173,7 @@ FocusScope {
                 text: "PROCESSES  ·  TOP CPU"
                 color: Theme.pinkLight
                 font.family: Theme.fontDisplay
-                font.pixelSize: 8
+                font.pixelSize: 10
                 font.weight: Font.ExtraBold
                 font.letterSpacing: 1.2
             }
@@ -226,7 +195,7 @@ FocusScope {
                         text: modelData.name
                         color: Theme.textSoft
                         font.family: Theme.fontMono
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         elide: Text.ElideRight
                     }
                     Text {
@@ -234,15 +203,15 @@ FocusScope {
                         text: modelData.cpu.toFixed(1) + "%"
                         color: Theme.pinkLight
                         font.family: Theme.fontMono
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         horizontalAlignment: Text.AlignRight
                     }
                     Text {
                         width: 60
                         text: modelData.mem.toFixed(1) + "%"
-                        color: Theme.textFaint
+                        color: Theme.textMuted
                         font.family: Theme.fontMono
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         horizontalAlignment: Text.AlignRight
                     }
                 }

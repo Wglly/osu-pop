@@ -15,42 +15,12 @@ FocusScope {
         }
     }
 
-    Rectangle {
+    PanelSurface {
         id: panel
-        x: Math.max(14, Math.min(parent.width - width - 14,
-              UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width - width - 18))
-        y: Theme.barHeight
-        width: 440
-        height: 360
-        radius: Theme.corner(24)
-        color: Theme.panel
-        border.width: 1
-        border.color: "#2effffff"
-        opacity: root.visible ? 1 : 0
-        transform: Translate {
-            y: root.visible ? 0 : -24
-            Behavior on y { Glide { profile: "DefaultSpatial" } }
-        }
-        Behavior on opacity { Glide { profile: "FastEffects" } }
+        preferredWidth: 440
+        readonly property bool ready: WeatherService.status === "ready"
+        height: ready ? 360 : 232
         Behavior on height { Glide { profile: "FastSpatial" } }
-
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.AllButtons
-            z: -1
-            onClicked: {}
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0.0; color: "#12ffffff" }
-                GradientStop { position: 0.5; color: "#00ffffff" }
-                GradientStop { position: 1.0; color: "#08000000" }
-            }
-        }
 
         Item {
             id: head
@@ -82,9 +52,9 @@ FocusScope {
                 Text {
                     text: (WeatherService.city.length > 0 ? WeatherService.city : I18n.t("自动定位"))
                         + (WeatherService.updated.length > 0 ? "  ·  " + WeatherService.updated : "")
-                    color: Theme.textFaint
+                    color: Theme.textMuted
                     font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                 }
             }
             BarButton {
@@ -109,8 +79,42 @@ FocusScope {
             color: "#1affffff"
         }
 
+        Column {
+            anchors.top: head.bottom
+            anchors.topMargin: 24
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: !panel.ready
+            spacing: 14
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: I18n.t(WeatherService.status === "loading" ? "正在获取天气…" : "天气不可用")
+                font.family: Theme.fontDisplay
+                font.pixelSize: 17
+                font.bold: true
+                color: Theme.text
+            }
+            Text {
+                width: panel.width - 44
+                horizontalAlignment: Text.AlignHCenter
+                text: I18n.t("天气获取失败，请检查网络或城市名。")
+                visible: WeatherService.status === "error"
+                font.pixelSize: 12
+                color: Theme.textMuted
+                wrapMode: Text.Wrap
+            }
+            OsuButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: WeatherService.status === "error"
+                text: I18n.t("刷新")
+                icon: "refresh"
+                height: 36
+                onClicked: WeatherService.refresh()
+            }
+        }
+
         Row {
             id: current
+            visible: panel.ready
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: 20
@@ -142,33 +146,34 @@ FocusScope {
                     font.pixelSize: 12
                 }
             }
-            Item { width: parent.width - 250; height: 1 }
+            Item { width: Math.max(0, current.width - 240 - readings.width); height: 1 }
             Column {
                 anchors.verticalCenter: parent.verticalCenter
+                id: readings
                 spacing: 3
                 Text {
                     text: I18n.t("体感") + "  " + WeatherService.feelsLike + "°"
                     color: Theme.textMuted
                     font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                 }
                 Text {
                     text: I18n.t("湿度") + "  " + WeatherService.humidity + "%"
                     color: Theme.textMuted
                     font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                 }
                 Text {
                     text: I18n.t("风速") + "  " + WeatherService.wind + " km/h"
                     color: Theme.textMuted
                     font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                 }
                 Text {
                     text: I18n.t("紫外线") + "  " + WeatherService.uv
                     color: Theme.textMuted
                     font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                 }
             }
         }
@@ -178,6 +183,7 @@ FocusScope {
             anchors.right: parent.right
             anchors.leftMargin: 20
             anchors.rightMargin: 20
+            visible: panel.ready
             anchors.top: current.bottom
             anchors.topMargin: 18
             height: 1
@@ -187,12 +193,13 @@ FocusScope {
         Text {
             anchors.left: parent.left
             anchors.leftMargin: 22
+            visible: panel.ready
             anchors.top: current.bottom
             anchors.topMargin: 28
             text: I18n.t("未来三天")
             color: Theme.pinkLight
             font.family: Theme.fontDisplay
-            font.pixelSize: 8
+            font.pixelSize: 10
             font.weight: Font.ExtraBold
             font.letterSpacing: 1.2
         }
@@ -203,6 +210,7 @@ FocusScope {
             anchors.right: parent.right
             anchors.leftMargin: 20
             anchors.rightMargin: 20
+            visible: panel.ready
             anchors.top: current.bottom
             anchors.topMargin: 50
             height: 80
@@ -226,9 +234,9 @@ FocusScope {
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: index === 0 ? I18n.t("今天") : (index === 1 ? I18n.t("明天") : I18n.t("后天"))
-                            color: Theme.textFaint
+                            color: Theme.textMuted
                             font.family: Theme.fontBody
-                            font.pixelSize: 8
+                            font.pixelSize: 10
                         }
                         Symbol {
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -241,7 +249,7 @@ FocusScope {
                             text: modelData.max + "° / " + modelData.min + "°"
                             color: Theme.textSoft
                             font.family: Theme.fontDisplay
-                            font.pixelSize: 9
+                            font.pixelSize: 11
                             font.weight: Font.Bold
                         }
                     }
@@ -256,12 +264,11 @@ FocusScope {
             anchors.rightMargin: 20
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 16
-            text: WeatherService.status === "error"
-                ? I18n.t("天气获取失败，请检查网络或城市名。")
-                : I18n.t("数据来源：wttr.in")
-            color: Theme.textFaint
+            visible: panel.ready
+            text: I18n.t("数据来源：wttr.in")
+            color: Theme.textMuted
             font.family: Theme.fontBody
-            font.pixelSize: 8
+            font.pixelSize: 10
             elide: Text.ElideRight
         }
     }

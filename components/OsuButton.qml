@@ -13,7 +13,7 @@ Item {
     property int horizontalPadding: 20
     property int iconSize: 20
     property int fontSize: 15
-    property real radiusValue: Theme.corner(Theme.radius)
+    property real radiusValue: Theme.corner(height / 2)
     property bool bold: true
 
     signal clicked()
@@ -26,7 +26,7 @@ Item {
         id: bg
         anchors.fill: parent
         radius: root.radiusValue
-        color: root.outlined ? "transparent" : root.accent
+        color: root.outlined ? (mouse.containsMouse ? "#14ffffff" : "#09ffffff") : root.accent
         border.width: root.outlined ? 1.2 : 0
         border.color: root.outlined ? Theme.lineStrong : "transparent"
         antialiasing: true

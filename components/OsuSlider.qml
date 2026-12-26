@@ -3,93 +3,78 @@ import "../core"
 
 Item {
     id: root
-
     property real value: 0
     property real from: 0
     property real to: 1
     property color accent: Theme.pink
     property bool enabledSlider: true
-    property real trackHeight: 6
-    property real knobSize: 18
-    property real hoverGrow: 1.25
-
     signal moved(real value)
     signal committed(real value)
-
     width: 260
     height: 28
-
-    readonly property real fraction: Math.max(0, Math.min(1, (value - from) / (to - from)))
-    readonly property real usableWidth: width - knobSize
+    activeFocusOnTab: enabledSlider
+    readonly property real fraction: to > from ? Math.max(0, Math.min(1, (value - from) / (to - from))) : 0
+    readonly property real span: Math.max(1, width - 12)
+    readonly property real position: 6 + fraction * span
 
     function valueAt(px) {
-        var f = Math.max(0, Math.min(1, (px - knobSize / 2) / usableWidth));
-        return from + f * (to - from);
+        return from + Math.min(1, Math.max(0, (px - 6) / span)) * (to - from)
     }
-
-    Rectangle {
-        id: track
-        anchors.verticalCenter: parent.verticalCenter
-        width: parent.width
-        height: root.trackHeight
-        radius: height / 2
-        color: "#22ffffff"
+    function step(direction) {
+        if (!enabledSlider) return
+        const delta = to - from < 10 ? (to - from) / 40 : Math.max(1, Math.round((to - from) / 50))
+        const next = Math.max(from, Math.min(to, value + direction * delta))
+        moved(next)
+        committed(next)
     }
-
+    Keys.onLeftPressed: step(-1)
+    Keys.onRightPressed: step(1)
     Rectangle {
-        id: fill
         anchors.verticalCenter: parent.verticalCenter
-        width: root.knobSize / 2 + root.fraction * root.usableWidth
-        height: root.trackHeight
-        radius: height / 2
+        width: Math.max(0, root.position - 6)
+        height: 10
+        radius: Theme.corner(5)
         color: root.enabledSlider ? root.accent : Theme.textFaint
-        Behavior on width { Glide { profile: "FastSpatial" } }
     }
-
     Rectangle {
-        id: knob
-        width: root.knobSize
-        height: root.knobSize
-        radius: width / 2
-        x: root.fraction * root.usableWidth
         anchors.verticalCenter: parent.verticalCenter
-        color: "#ffffff"
-        border.width: 2
-        border.color: root.accent
-        scale: mouse.containsMouse || mouse.pressed ? root.hoverGrow : 1
-        Behavior on scale { Glide { profile: "FastSpatial" } }
-
+        x: root.position + 6
+        width: Math.max(0, parent.width - x)
+        height: 10
+        radius: Theme.corner(5)
+        color: Theme.line
         Rectangle {
-            anchors.centerIn: parent
-            width: 6
-            height: 6
-            radius: Theme.corner(3)
-            color: root.accent
+            visible: parent.width > 12
+            anchors.right: parent.right
+            anchors.rightMargin: 4
+            anchors.verticalCenter: parent.verticalCenter
+            width: 3
+            height: 3
+            radius: 2
+            color: Theme.textMuted
         }
     }
-
+    Rectangle {
+        width: mouse.pressed ? 3 : 5
+        height: mouse.containsMouse || root.activeFocus ? 27 : 22
+        radius: Theme.corner(3)
+        x: root.position - width / 2
+        anchors.verticalCenter: parent.verticalCenter
+        color: root.enabledSlider ? root.accent : Theme.textMuted
+        Behavior on height { Glide { profile: "FastSpatial" } }
+    }
     MouseArea {
         id: mouse
         anchors.fill: parent
         hoverEnabled: true
         enabled: root.enabledSlider
+        preventStealing: true
         cursorShape: Qt.PointingHandCursor
-        onPressed: mouse => {
-            root.value = root.valueAt(mouse.x);
-            root.moved(root.value);
-        }
-        onPositionChanged: mouse => {
-            if (pressed) {
-                root.value = root.valueAt(mouse.x);
-                root.moved(root.value);
-            }
-        }
-        onReleased: root.committed(root.value)
+        onPressed: event => root.moved(root.valueAt(event.x))
+        onPositionChanged: event => { if (pressed) root.moved(root.valueAt(event.x)) }
+        onReleased: event => root.committed(root.valueAt(event.x))
         onWheel: wheel => {
-            var d = wheel.angleDelta.y > 0 ? 0.03 : -0.03;
-            root.value = Math.max(root.from, Math.min(root.to, root.value + d));
-            root.moved(root.value);
-            root.committed(root.value);
+            if (wheel.angleDelta.y) root.step(Math.sign(wheel.angleDelta.y))
         }
     }
 }

@@ -1,16 +1,45 @@
-# osu! pop · Rust + Quickshell
+<h1 align="center">osu! pop</h1>
+<p align="center"><b>为 Wayland 桌面加一点节奏</b></p>
+<p align="center">
+  <img alt="Rust 2024" src="https://img.shields.io/badge/Rust-2024-ff6699?style=flat-square&amp;labelColor=302637">
+  <img alt="Quickshell Qt 6" src="https://img.shields.io/badge/Quickshell-Qt%206-aa91ee?style=flat-square&amp;labelColor=302637">
+  <img alt="Wayland KWin · niri · Hyprland" src="https://img.shields.io/badge/Wayland-KWin%20·%20niri%20·%20Hyprland-6888ff?style=flat-square&amp;labelColor=302637">
+  <img alt="Motion Cinematic Glider" src="https://img.shields.io/badge/Motion-Cinematic%20Glider-ff6699?style=flat-square&amp;labelColor=302637">
+  <img alt="Code MIT" src="https://img.shields.io/badge/Code-MIT-9981c7?style=flat-square&amp;labelColor=302637">
+</p>
+<p align="center">简体中文 · <a href="README.en.md">English</a> · <a href="#tour">界面导览</a> · <a href="#run">安装</a> · <a href="#keys">快捷键</a> · <a href="#music">音乐</a> · <a href="#help">排查</a></p>
 
-[English](README.en.md)
+在空工作区点开中央标志，直接启动游戏、文件管理器或终端。回到应用里，顶栏负责控制播放和查看系统状态，底部仪表盘可以随时呼出。Rust 负责窗口事件、应用搜索和系统采样，Quickshell 与 Qt Quick 绘制界面。
 
-面向 CachyOS / Wayland 的桌面外壳。Rust 管理合成器、应用搜索和部分系统服务，Quickshell 与 Qt Quick 负责图层窗口、渲染、媒体、通知及其他界面交互。保留原项目的中英双语、第二主题、Dock、底部工具和 osu IPC 目标。
+![展开的主菜单](previews/showMenu.png)
 
-![展开主菜单](previews/showMenu.png)
+<a id="tour"></a>
 
-[初始界面](previews/initial.png) · [设置](previews/settings.png) · [仪表盘](previews/dashboard.png) · [小屏主菜单](previews/small.png) · [小屏仪表盘](previews/compact.png)
+## 界面导览
 
-## 启动
+| 快速设置 | 外观与动效 |
+| --- | --- |
+| [![快速设置](previews/quick.png)](previews/quick.png) | [![外观与动效](previews/settings.png)](previews/settings.png) |
 
-安装 Rust、Cargo 和 Quickshell 后，在 Wayland 桌面终端中执行。安装脚本在项目目录中编译并生成启动程序。
+| 应用启动器 | 底部仪表盘 |
+| --- | --- |
+| [![应用启动器](previews/launcher.png)](previews/launcher.png) | [![底部仪表盘](previews/dashboard.png)](previews/dashboard.png) |
+
+[收起状态](previews/initial.png) · [顶栏布局](previews/topbarSettings.png) · [网络](previews/wifi.png) · [第二主题](previews/english.png) · [小屏菜单](previews/small.png) · [小屏设置](previews/small-settings.png) · [小屏仪表盘](previews/compact.png)
+
+| 区域 | 操作 |
+| --- | --- |
+| 顶栏 | 点击头像打开快速设置，查看网络和蓝牙状态、切换勿扰或音效、调整音量和亮度。面板展开时可直接点击其他顶栏入口。 |
+| 设置 | 在外观页预览 osu! 与 in-falsus 两套主题。窄屏下左侧导航收成图标，开关和滑块支持键盘操作。 |
+| Dock | 点左端图标搜索应用，点右端加号选择固定项。圆点表示运行中，长条标出焦点。固定项超出宽度时在图标区滚动。 |
+| 启动器 | 输入名称或关键词筛选，按 Enter 启动选中项，按 Esc 退出。网格按可用宽度调整列数。 |
+| 仪表盘 | 从底部展开工作区、文件、命令和壁纸工具。应用占据屏幕时可用 `toggleDashboardOverlay` 临时覆盖。 |
+
+<a id="run"></a>
+
+## 安装与启动
+
+需要支持 layer-shell 的 Wayland 会话、Rust 2024 edition 工具链、Cargo、Qt 6 和 Quickshell（本机测试版本 0.3.2）。确认 `qs` 在 PATH 中，再从桌面终端运行。
 
 ```sh
 git clone https://github.com/Wglly/osu-pop.git
@@ -33,19 +62,51 @@ cd osu-pop
 
 配置保存在 `$XDG_CONFIG_HOME/osu-pop-rust/config.json`，默认位于 `~/.config/osu-pop-rust/config.json`。首次启动采用新默认值，不覆盖旧版设置。原有本地歌词目录 `~/.config/osu-pop/lyrics` 仍可读取。天气模块沿用原版 wttr.in 自动定位，媒体组件保留在线歌词查询。内置终端按条执行 Bash 命令，不支持交互式全屏 TUI。电源菜单包含真实系统操作，默认需要确认。没有会话 ID 时禁用注销。
 
-## 构建和验证
+### 按需安装
 
-需要 Rust 2024 edition 工具链、Cargo、可用的 qs（本机 Quickshell 0.3.2）、Qt 6 和支持 layer-shell 的 Wayland 合成器。图标使用 Material Symbols Rounded，建议安装中文字体、Inter 和 JetBrainsMono Nerd Font。按需提供 PipeWire、CAVA、NetworkManager 的 nmcli、bluetoothctl、brightnessctl、curl、wl-copy、gio、xdg-open、systemd-inhibit 和 osu-lazer。
+| 用途 | 依赖 |
+| --- | --- |
+| 图标和文字 | Material Symbols Rounded、中文字体，建议安装 Inter 和 JetBrainsMono Nerd Font |
+| 音量、封面和频谱 | PipeWire、支持 MPRIS 的播放器、CAVA |
+| 网络、蓝牙和背光 | NetworkManager 的 `nmcli`、`bluetoothctl`、`brightnessctl` |
+| 在线服务、剪贴板和文件 | `curl`、`wl-copy`、`gio`、`xdg-open` |
+| 防休眠和游戏 | `systemd-inhibit`、`osu-lazer` 或自定义游戏命令 |
 
-```sh
-cargo fmt --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked
-cargo build --release --locked
-./target/release/osu-pop
+更新时先在原目录停止正在运行的实例，再执行 `git pull --ff-only` 和 `./install.sh`，最后运行 `./osu-pop`。已有的 `topbarLayout` 将保留。新布局默认把媒体放在窗口标题旁，时钟居中，可在「设置 → 顶栏」调整位置或隐藏组件。
+
+<a id="keys"></a>
+
+## 快捷键和 IPC
+
+在第二个终端中执行 `./osu-pop ipc quick` 即可打开快速设置。下表列出可以接在 `ipc` 后的参数，完整列表见 [shell.qml](shell.qml)。
+
+| 入口 | 参数 |
+| --- | --- |
+| 菜单与应用 | `toggleMenu`、`toggleLauncher`、`closeOverlay` |
+| 设置页 | `settings`、`topbarSettings`、`centerBarSettings`、`bottomBarSettings` |
+| 顶栏弹层 | `quick`、`wifi`、`bluetooth`、`notifications`、`media`、`calendar`、`resources`、`weather` |
+| 底部工具 | `toggleDashboardOverlay`、`dashboardTool files`、`dashboardTool terminal`、`dashboardTool wallpaper` |
+| 硬件控制 | `volumeUp`、`volumeDown`、`toggleMute`、`brightnessUp`、`brightnessDown` |
+
+安装脚本只在项目目录生成程序。将下方的 `/path/to/osu-pop/osu-pop` 换成本机绝对路径。KDE 可在系统设置的快捷键页面直接绑定同一条命令。合并到已有配置时，请先检查按键冲突。
+
+### niri
+
+```kdl
+binds {
+    Mod+Space { spawn "/path/to/osu-pop/osu-pop" "ipc" "toggleLauncher"; }
+    Mod+D { spawn "/path/to/osu-pop/osu-pop" "ipc" "toggleDashboardOverlay"; }
+}
 ```
 
-可直接使用构建产物。更新根目录程序时，先停止运行中的实例，再执行 `install -m755 target/release/osu-pop ./osu-pop`。另有隔离界面测试 `dbus-run-session -- bash tests/smoke.sh`，需要 Sway、grim、wtype。该测试在临时 HOME 中运行，输出目录随测试打印，测试应用只创建标记文件。无头环境缺少 PipeWire 和完整桌面门户，不测试实际音频、真实网络连接或电源操作。
+### Hyprland
+
+```conf
+bind = SUPER, SPACE, exec, /path/to/osu-pop/osu-pop ipc toggleLauncher
+bind = SUPER, D, exec, /path/to/osu-pop/osu-pop ipc toggleDashboardOverlay
+```
+
+<a id="music"></a>
 
 ## 中间栏音乐可视化
 
@@ -79,6 +140,31 @@ cargo build --release --locked
 
 底部抽屉默认 820 ms，可在设置中单独调节。减少动态效果会将上述过渡时长归零。持续呼吸、背景漂移与旋转使用独立循环节奏。小屏幕优先显示工作区和工具区，当抽屉高度低于 770 或屏幕宽度低于 1100 逻辑像素时隐藏最下方信息卡片。
 
-## 归属
+<a id="help"></a>
 
-保留原项目 LICENSE 以及 LICENSES 里的字体、osu! 与资源许可。Caelestia 预设附带原项目的 GPL-3.0 许可文本。非 osu! 官方项目。截图来自本机隔离的 Sway 软件渲染测试，显示内容随系统服务和应用变化。
+## 常见问题
+
+- **顶栏出现两次**　检查 Plasma 面板和旧版外壳是否同时运行。`./osu-pop stop` 只停止当前项目的实例。
+- **工作区没有窗口信息**　运行 `./osu-pop check` 查看会话信息。KWin、niri 和 Hyprland 有专用后端，其他合成器可能只显示界面。
+- **播放时没有射线**　先检查媒体面板能否识别播放状态，再检查 CAVA 是否收到默认输出、是否开启了减少动态效果。封面和频谱可以独立工作。
+- **天气没有读数**　检查网络与城市设置后点击重试。自动定位依赖 wttr.in，位置可能有偏差。
+
+## 构建和验证
+
+```sh
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+cargo build --release --locked
+./target/release/osu-pop
+```
+
+可直接使用构建产物。更新根目录程序时，先停止运行中的实例，再执行 `install -m755 target/release/osu-pop ./osu-pop`。另有隔离界面测试 `dbus-run-session -- bash tests/smoke.sh`，需要 Sway、grim、wtype。该测试在临时 HOME 中运行，输出目录随测试打印，测试应用只创建标记文件。无头环境缺少 PipeWire 和完整桌面门户，不测试实际音频、真实网络连接或电源操作。
+
+## 致谢与许可
+
+这是非官方社区项目。壁纸、标志和音效来自 [ppy/osu-resources](https://github.com/ppy/osu-resources)，适用 [CC BY-NC 4.0](LICENSES/osu-resources-LICENCE.md)，仅限非商业用途。Arch Linux 标志归原项目所有。感谢 Quickshell、ppy 与 end-4 社区。界面截图来自隔离 Sway 环境，网络和蓝牙设备使用示例数据。
+
+- [osu! pop · MIT](LICENSE) · [osu!lazer · MIT](LICENSES/osu-lazer-MIT.txt)
+- [Nunito · SIL Open Font License](LICENSES/Nunito-OFL.txt)
+- [Caelestia · Cinematic Glider](assets/cinematic.json) · [GPL-3.0](LICENSES/Caelestia-GPL-3.0.txt)

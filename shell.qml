@@ -101,7 +101,7 @@ ShellRoot {
 
             visible: Settings.showDock
             anchors { bottom: true; left: true; right: true }
-            implicitHeight: 104
+            implicitHeight: 126
             color: "transparent"
             exclusiveZone: 0
             WlrLayershell.layer: WlrLayer.Top
@@ -211,6 +211,13 @@ ShellRoot {
         WlrLayershell.namespace: "osu-pop-overlay"
         WlrLayershell.keyboardFocus: UIState.overlay !== "" ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         focusable: UIState.overlay !== ""
+
+        mask: Region {
+            x: 0
+            y: ["quick", "wifi", "bluetooth", "calendar", "resources", "media", "weather", "notifications"].includes(UIState.overlay) ? Theme.barHeight : 0
+            width: overlayWindow.width
+            height: overlayWindow.height - y
+        }
 
         OverlayHost { anchors.fill: parent }
     }

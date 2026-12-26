@@ -18,9 +18,11 @@ Item {
     }
 
     Rectangle {
-        anchors.fill: parent
-        radius: Theme.corner(12)
-        color: clockMouse.containsMouse ? "#1effffff" : "transparent"
+        anchors.centerIn: parent
+        width: parent.width
+        height: 38
+        radius: Theme.corner(19)
+        color: clockMouse.containsMouse || UIState.overlay === "calendar" ? Theme.alpha(Theme.pink, 0.20) : Theme.panelFlat
         Behavior on color { Tint {} }
     }
 
@@ -58,9 +60,9 @@ Item {
             text: I18n.english
                 ? Qt.formatDateTime(root.now, "MMM d") + "  " + I18n.weekdayName(root.now.getDay())
                 : Qt.formatDateTime(root.now, "M月d日") + "  " + I18n.t(["周日", "周一", "周二", "周三", "周四", "周五", "周六"][root.now.getDay()])
-            color: Theme.textMuted
+            color: Theme.textSoft
             font.family: Theme.fontDisplay
-            font.pixelSize: 10
+            font.pixelSize: 12
             font.weight: Font.DemiBold
         }
     }

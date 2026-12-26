@@ -19,10 +19,10 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: width / 2
-        color: root.active ? "#33ff66aa" : (mouse.containsMouse ? "#18ffffff" : "transparent")
-        border.width: root.active ? 1 : 0
-        border.color: "#66ff66aa"
+        radius: Theme.corner(mouse.pressed ? 10 : height / 2)
+        color: root.active ? Theme.alpha(root.accent, mouse.containsMouse ? 0.36 : 0.22)
+                           : mouse.containsMouse ? "#22ffffff" : root.icon === "close" ? "#10ffffff" : "transparent"
+        Behavior on radius { Glide { profile: "FastSpatial" } }
         Behavior on color { Tint {} }
     }
 
@@ -30,7 +30,9 @@ Item {
         anchors.centerIn: parent
         name: root.icon
         size: root.iconSize
-        color: root.active ? Theme.pinkLight : "#ffffffe6"
+        color: root.active ? Theme.pinkLight : Theme.text
+        scale: mouse.pressed ? 0.88 : 1
+        Behavior on scale { Glide { profile: "FastSpatial" } }
     }
 
     Rectangle {
@@ -58,7 +60,7 @@ Item {
 
     Rectangle {
         id: tip
-        visible: mouse.containsMouse && root.tooltip.length > 0
+        visible: mouse.containsMouse && root.tooltip.length > 0 && root.icon !== "close"
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.bottom
         anchors.topMargin: 9

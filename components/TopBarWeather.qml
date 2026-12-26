@@ -4,7 +4,7 @@ import "../core"
 Item {
     id: root
 
-    implicitWidth: 76
+    implicitWidth: 66
     implicitHeight: 44
 
     Row {
@@ -21,7 +21,7 @@ Item {
             text: WeatherService.temperature
             color: Theme.textSoft
             font.family: Theme.fontDisplay
-            font.pixelSize: 10
+            font.pixelSize: 12
             font.weight: Font.Bold
         }
     }
@@ -56,7 +56,7 @@ Item {
                 + (WeatherService.status === "ready" ? "  " + WeatherService.temp + "°C" : "")
             color: Theme.textSoft
             font.family: Theme.fontBody
-            font.pixelSize: 10
+            font.pixelSize: 12
         }
     }
 }

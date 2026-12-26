@@ -33,7 +33,7 @@ FocusScope {
         anchors.rightMargin: 0
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 0
-        width: 430
+        width: Math.min(446, root.width)
         color: "transparent"
         border.width: 0
         opacity: root.visible ? 1 : 0
@@ -80,8 +80,8 @@ FocusScope {
                 anchors.leftMargin: 26
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 14
-                text: "NOTIFICATIONS  ·  " + Notifications.history.length + " ITEMS"
-                color: Theme.textFaint
+                text: "NOTIFICATIONS  ·  " + Notifications.history.length
+                color: Theme.pinkLight
                 font.family: Theme.fontDisplay
                 font.pixelSize: 8
                 font.letterSpacing: 1.1

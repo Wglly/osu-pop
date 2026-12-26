@@ -1,64 +1,59 @@
 import QtQuick
 import "../core"
 
-Item {
+Rectangle {
     id: root
-
     property string title: ""
     property string description: ""
     property string icon: ""
     default property alias contentData: slot.data
-
-    implicitHeight: Math.max(58, titleColumn.implicitHeight + 22)
+    readonly property bool stacked: width - slot.width < 262
+    implicitHeight: stacked ? labels.height + slot.height + 38 : Math.max(74, Math.max(labels.height, slot.height) + 24)
     height: implicitHeight
+    radius: Theme.corner(18)
+    color: hover.hovered ? Theme.mix(Theme.panelFlat, Theme.text, 0.045) : Theme.panelFlat
+    Behavior on color { Tint {} }
+    HoverHandler { id: hover }
 
-    Row {
-        id: titleColumn
-        anchors.left: parent.left
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 12
-        width: Math.max(120, parent.width - slot.width - 36)
-
-        IconBadge {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: root.icon.length > 0
-            size: 38
-            iconSize: 20
-            icon: root.icon
-            borderColor: Theme.line
-            fillColor: "#08ffffff"
+    Symbol {
+        x: 17
+        y: labels.y + (labels.height - height) / 2
+        visible: root.icon.length > 0
+        name: root.icon
+        size: 23
+        color: Theme.pinkLight
+    }
+    Column {
+        id: labels
+        x: root.icon.length ? 54 : 16
+        y: root.stacked ? 14 : (parent.height - height) / 2
+        width: Math.max(1, parent.width - x - 18 - (root.stacked ? 0 : slot.width + 16))
+        spacing: 4
+        Text {
+            text: root.title
+            width: parent.width
+            wrapMode: Text.Wrap
+            color: Theme.text
+            font.family: Theme.fontDisplay
+            font.pixelSize: 15
+            font.weight: Font.Bold
         }
-
-        Column {
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 3
-            width: parent.width - (root.icon.length > 0 ? 50 : 0)
-
-            Text {
-                text: root.title
-                color: Theme.text
-                font.family: Theme.fontDisplay
-                font.pixelSize: 16
-                font.weight: Font.Bold
-            }
-
-            Text {
-                visible: root.description.length > 0
-                text: root.description
-                color: Theme.textMuted
-                font.family: Theme.fontBody
-                font.pixelSize: 12
-                wrapMode: Text.WordWrap
-                width: parent.width
-            }
+        Text {
+            visible: root.description.length > 0
+            text: root.description
+            color: Theme.textMuted
+            font.family: Theme.fontBody
+            font.pixelSize: 12
+            wrapMode: Text.Wrap
+            width: parent.width
         }
     }
-
     Item {
         id: slot
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
         width: childrenRect.width
         height: childrenRect.height
+        anchors.right: parent.right
+        anchors.rightMargin: 17
+        y: root.stacked ? labels.y + labels.height + 10 : (root.height - height) / 2
     }
 }

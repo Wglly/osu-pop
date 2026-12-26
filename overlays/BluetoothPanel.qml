@@ -23,41 +23,11 @@ FocusScope {
         }
     }
 
-    Rectangle {
+    PanelSurface {
         id: panel
-        x: Math.max(14, Math.min(parent.width - width - 14,
-              UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width - width - 18))
-        y: Theme.barHeight
-        width: 420
-        height: 500
-        radius: Theme.corner(24)
-        color: Theme.panel
-        border.width: 1
-        border.color: "#2effffff"
-        opacity: root.visible ? 1 : 0
-        transform: Translate {
-            y: root.visible ? 0 : -24
-            Behavior on y { Glide { profile: "DefaultSpatial" } }
-        }
-        Behavior on opacity { Glide { profile: "FastEffects" } }
-
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.AllButtons
-            z: -1
-            onClicked: {}
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0.0; color: "#12ffffff" }
-                GradientStop { position: 0.5; color: "#00ffffff" }
-                GradientStop { position: 1.0; color: "#08000000" }
-            }
-        }
+        preferredWidth: 420
+        height: 156 + Math.min(344, Math.max(100, deviceList.count * 63 - 5))
+        Behavior on height { Glide { profile: "FastSpatial" } }
 
         Item {
             id: head
@@ -73,7 +43,7 @@ FocusScope {
                 width: 38
                 height: 38
                 radius: Theme.corner(12)
-                color: "#1fffffff"
+                color: Theme.alpha(Theme.pink, 0.16)
                 Symbol {
                     anchors.centerIn: parent
                     name: BluetoothService.icon
@@ -98,7 +68,7 @@ FocusScope {
                     text: BluetoothService.summary
                     color: BluetoothService.powered ? "#aaff9ac8" : Theme.textFaint
                     font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                 }
             }
 
@@ -155,9 +125,9 @@ FocusScope {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: BluetoothService.powered ? I18n.t("点击设备连接 / 断开") : I18n.t("蓝牙已关闭")
-                color: Theme.textFaint
+                color: Theme.textMuted
                 font.family: Theme.fontBody
-                font.pixelSize: 9
+                font.pixelSize: 11
             }
         }
 
@@ -222,9 +192,9 @@ FocusScope {
                     Text {
                         width: parent.width
                         text: deviceDelegate.modelData.mac + (deviceDelegate.modelData.paired ? "  ·  " + I18n.t("已配对") : "")
-                        color: Theme.textFaint
+                        color: Theme.textMuted
                         font.family: Theme.fontBody
-                        font.pixelSize: 8
+                        font.pixelSize: 10
                         elide: Text.ElideRight
                     }
                 }
@@ -237,7 +207,7 @@ FocusScope {
                     text: deviceDelegate.modelData.connected ? I18n.t("已连接") : I18n.t("连接")
                     color: deviceDelegate.modelData.connected ? Theme.pinkLight : Theme.textSoft
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                     font.weight: Font.Bold
                 }
 
@@ -257,7 +227,7 @@ FocusScope {
             text: BluetoothService.powered
                 ? (BluetoothService.discovering ? I18n.t("正在扫描附近设备…") : I18n.t("没有设备，点击「扫描设备」"))
                 : I18n.t("蓝牙已关闭")
-            color: Theme.textFaint
+            color: Theme.textMuted
             font.family: Theme.fontBody
             font.pixelSize: 11
             width: parent.width - 60

@@ -8,8 +8,7 @@ Item {
     id: root
 
     property alias pill: pill
-    property var now: new Date()
-    property bool hovered: false
+    readonly property bool hovered: dockHover.hovered
 
     width: pill.width
     height: pill.height
@@ -81,266 +80,196 @@ Item {
     }
 
 
-    HoverHandler {
-        id: dockHover
-        onHoveredChanged: root.hovered = hovered
+    HoverHandler { id: dockHover }
+
+    function startApp(app, entry, appId) {
+        Sound.select()
+        if (Compositor.focusApp(appId)) return
+        if (entry) entry.execute()
+        else Quickshell.execDetached([app.fallback])
+        UIState.showToast(app.label, I18n.t("正在启动…"), "rocket_launch")
+    }
+
+    property Item hintTarget: null
+    function hint(item, show) {
+        if (show) {
+            hintTarget = item
+            Sound.hover()
+        } else if (hintTarget === item) hintTarget = null
+    }
+    Rectangle {
+        visible: root.hovered && root.hintTarget !== null && !pins.moving
+        width: Math.min(300, label.implicitWidth + 26)
+        height: 28
+        x: root.hintTarget ? Math.max(-12, root.hintTarget.mapToItem(root, root.hintTarget.width / 2, 0).x - width / 2) : 0
+        y: -height - 6
+        radius: Theme.corner(14)
+        color: Theme.panelOpaque
+        border.width: 1
+        border.color: Theme.line
+        Text {
+            id: label
+            width: parent.width - 26
+            elide: Text.ElideRight
+            anchors.centerIn: parent
+            text: root.hintTarget ? root.hintTarget.caption : ""
+            color: Theme.text
+            textFormat: Text.PlainText
+            font.family: Theme.fontDisplay
+            font.pixelSize: 12
+            font.bold: true
+        }
+    }
+
+    component EndButton: Rectangle {
+        id: endButton
+        required property bool primary
+        readonly property string caption: I18n.t(primary ? "应用启动器" : "固定应用")
+        width: primary ? 48 : 40
+        height: width
+        anchors.verticalCenter: parent.verticalCenter
+        radius: Theme.corner(pointer.containsMouse ? 15 : height / 2)
+        color: primary ? (pointer.containsMouse ? Theme.pinkLight : Theme.pink)
+                       : pointer.containsMouse ? Theme.alpha(Theme.pink, 0.24) : Theme.panelFlat
+        Behavior on color { Tint {} }
+        Behavior on radius { Glide { profile: "FastSpatial" } }
+        Symbol {
+            anchors.centerIn: parent
+            name: endButton.primary ? "apps" : "add"
+            color: endButton.primary ? Theme.ink : Theme.pinkLight
+            size: endButton.primary ? 26 : 23
+        }
+        MouseArea {
+            id: pointer
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onContainsMouseChanged: root.hint(endButton, containsMouse)
+            onClicked: {
+                Sound.select()
+                UIState.openLauncher(!endButton.primary)
+            }
+        }
     }
 
     Rectangle {
         id: pill
-        width: dockRow.implicitWidth + 18
-        height: 58
-        radius: Theme.corner(18)
-        color: Theme.inFalsus ? "#e6080d1a" : "#e6211b28"
+        width: pins.width + 132
+        height: 66
+        radius: Theme.corner(33)
+        color: Theme.alpha(Theme.panelOpaque, 0.96)
         border.width: 1
-        border.color: "#2effffff"
-
+        border.color: Theme.line
+        EndButton { x: 9; primary: true }
         Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0.0; color: "#0effffff" }
-                GradientStop { position: 1.0; color: "#00000000" }
-            }
+            x: 66
+            anchors.verticalCenter: parent.verticalCenter
+            width: 1
+            height: 26
+            color: Theme.line
         }
-
-        Row {
-            id: dockRow
-            anchors.centerIn: parent
-            spacing: 3
-
-            Item {
-                width: 44
-                height: 44
-                anchors.verticalCenter: parent.verticalCenter
-
-                Rectangle {
-                    anchors.fill: parent
-                    radius: Theme.corner(13)
-                    color: launcherMouse.containsMouse ? Theme.pink : "#26ff66aa"
-                    Behavior on color { Tint {} }
-                }
-                Symbol {
-                    anchors.centerIn: parent
-                    name: "apps"
-                    size: 23
-                    color: launcherMouse.containsMouse ? "#ff1a1420" : "#ffffffff"
-                }
-                MouseArea {
-                    id: launcherMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onEntered: Sound.hover()
-                    onClicked: {
-                        Sound.select();
-                        UIState.openLauncher(false);
-                    }
-                }
-                Rectangle {
-                    visible: launcherMouse.containsMouse
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.bottom: parent.top
-                    anchors.bottomMargin: 9
-                    width: 76
-                    height: 28
-                    radius: Theme.corner(14)
-                    color: "#f018131b"
-                    z: 60
-                    Text {
-                        anchors.centerIn: parent
-                        text: I18n.t("应用启动器")
-                        color: Theme.textSoft
-                        font.family: Theme.fontBody
-                        font.pixelSize: 10
-                    }
+        ListView {
+            id: pins
+            x: 74
+            height: parent.height
+            width: Math.min(count * 50, Math.max(100, Math.floor((root.parent.width / 2 - 306) / 50) * 50))
+            orientation: ListView.Horizontal
+            boundsBehavior: Flickable.StopAtBounds
+            clip: true
+            model: root.pinned
+            WheelHandler {
+                onWheel: event => {
+                    const d = event.angleDelta.y || event.angleDelta.x
+                    if (d) pins.contentX = Math.max(0, Math.min(pins.contentWidth - pins.width, pins.contentX - Math.sign(d) * 50))
                 }
             }
-
-            Rectangle { width: 1; height: 28; color: "#22ffffff"; anchors.verticalCenter: parent.verticalCenter }
-
-            Repeater {
-                model: root.pinned
-                delegate: Item {
-                    id: appDelegate
-                    required property var modelData
-
-                    readonly property var entry: root.findEntry(modelData.match)
-                    readonly property string appId: entry ? (entry.startupClass || entry.id || modelData.match) : modelData.match
-                    readonly property bool running: Compositor.isAppRunning(appId)
-                    readonly property bool hovered: appMouse.containsMouse
-
-                    width: 44
-                    height: 44
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: Theme.corner(13)
-                        color: appDelegate.hovered ? "#26ffffff" : "transparent"
-                        border.width: appDelegate.running ? 1 : 0
-                        border.color: "#66ff66aa"
-                        Behavior on color { Tint {} }
-                    }
-
+            delegate: Item {
+                id: app
+                required property var modelData
+                readonly property var entry: root.findEntry(modelData.match)
+                readonly property string caption: modelData.label
+                readonly property string appId: entry ? (entry.startupClass || entry.id || modelData.match) : modelData.match
+                readonly property bool running: Compositor.isAppRunning(appId)
+                readonly property bool focused: running && String(Compositor.focusedWindow?.appId || "").toLowerCase() === appId.toLowerCase()
+                width: 50
+                height: pins.height
+                HoverHandler {
+                    id: over
+                    onHoveredChanged: root.hint(app, hovered)
+                }
+                Rectangle {
+                    anchors.centerIn: parent
+                    anchors.verticalCenterOffset: over.hovered ? -3 : 0
+                    width: 46
+                    height: width
+                    radius: Theme.corner(16)
+                    color: over.hovered ? "#22ffffff" : app.focused ? Theme.alpha(Theme.pink, 0.18) : "transparent"
+                    Behavior on color { Tint {} }
+                    Behavior on anchors.verticalCenterOffset { Glide { profile: "FastSpatial" } }
                     Symbol {
+                        visible: icon.status !== Image.Ready
                         anchors.centerIn: parent
-                        visible: appIcon.status !== Image.Ready
-                        name: appDelegate.modelData.icon
-                        size: 23
-                        color: "#ffffffff"
-                        opacity: 0.9
+                        name: app.modelData.icon
+                        size: 25
                     }
                     Image {
-                        id: appIcon
+                        id: icon
                         anchors.centerIn: parent
-                        width: 30
-                        height: 30
-                        source: appDelegate.entry && appDelegate.entry.icon ? Quickshell.iconPath(appDelegate.entry.icon, true) : ""
-                        smooth: true
-                        sourceSize.width: 30
-                        sourceSize.height: 30
+                        source: app.entry && app.entry.icon ? Quickshell.iconPath(app.entry.icon, true) : ""
+                        sourceSize: Qt.size(48, 48)
+                        width: 31
+                        height: width
+                        scale: appMouse.pressed ? 0.95 : over.hovered ? 1.13 : 1
+                        Behavior on scale { Glide { profile: "FastSpatial" } }
                         mipmap: true
                     }
-
-                    Rectangle {
-                        visible: appDelegate.running
-                        width: 5
-                        height: 5
-                        radius: Theme.corner(3)
-                        color: Theme.pink
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        anchors.bottom: parent.bottom
-                        anchors.bottomMargin: -4
-                    }
-
-                    MouseArea {
-                        id: appMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onEntered: Sound.hover()
-                        onClicked: {
-                            Sound.select();
-                            if (appDelegate.entry && Compositor.focusApp(appDelegate.appId)) {
-                                UIState.showToast(appDelegate.entry.name, I18n.t("已切换至运行中的窗口"), "window");
-                                return;
-                            }
-                            var fallback = String(appDelegate.modelData.fallback || "");
-                            var token = String(appDelegate.modelData.match || "");
-                            if (fallback.length > 0 && fallback !== token) {
-                                // Pinned entries can resolve to a DesktopEntry whose
-                                // execute() is unreliable under some environments.
-                                // Known pins get their stable binary command.
-                                Quickshell.execDetached([fallback]);
-                                UIState.showToast(appDelegate.modelData.label, I18n.t("正在启动…"), "rocket_launch");
-                            } else if (appDelegate.entry) {
-                                appDelegate.entry.execute();
-                                UIState.showToast(appDelegate.entry.name, I18n.t("正在启动…"), "rocket_launch");
-                            } else {
-                                Quickshell.execDetached([fallback]);
-                            }
-                        }
-                    }
-
-                    Rectangle {
-                        visible: appDelegate.hovered
-                        anchors.top: parent.top
-                        anchors.right: parent.right
-                        anchors.topMargin: -3
-                        anchors.rightMargin: -3
-                        width: 17
-                        height: 17
-                        radius: 9
-                        color: "#e6262030"
-                        border.width: 1
-                        border.color: "#55ffffff"
-                        z: 8
-
-                        Symbol {
-                            anchors.centerIn: parent
-                            name: "close"
-                            size: 11
-                            color: "#ffffffff"
-                        }
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: root.unpin(appDelegate.modelData.match)
-                        }
-                    }
-
-                    Rectangle {
-                        visible: appDelegate.hovered
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        anchors.bottom: parent.top
-                        anchors.bottomMargin: 9
-                        width: appLabel.implicitWidth + 22
-                        height: 28
-                        radius: Theme.corner(14)
-                        color: "#f018131b"
-                        z: 60
-                        Text {
-                            id: appLabel
-                            anchors.centerIn: parent
-                            text: appDelegate.entry ? appDelegate.entry.name : appDelegate.modelData.label
-                            color: Theme.textSoft
-                            font.family: Theme.fontBody
-                            font.pixelSize: 10
-                        }
-                    }
                 }
-            }
-
-            Item {
-                width: 44
-                height: 44
-                anchors.verticalCenter: parent.verticalCenter
-
                 Rectangle {
-                    anchors.fill: parent
-                    radius: Theme.corner(13)
-                    color: plusMouse.containsMouse ? "#26ffffff" : "transparent"
-                    border.width: 1
-                    border.color: "#22ffffff"
-                }
-                Symbol {
-                    anchors.centerIn: parent
-                    name: "add"
-                    size: 22
-                    color: plusMouse.containsMouse ? Theme.pinkLight : "#ccffffff"
+                    visible: app.running
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: parent.height - 8
+                    width: app.focused ? 18 : 6
+                    height: 4
+                    radius: Theme.corner(2)
+                    color: Theme.pink
+                    Behavior on width { Glide { profile: "FastSpatial" } }
                 }
                 MouseArea {
-                    id: plusMouse
+                    id: appMouse
                     anchors.fill: parent
-                    hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onEntered: Sound.hover()
-                    onClicked: {
-                        Sound.select();
-                        UIState.openLauncher(true);
-                    }
+                    onClicked: root.startApp(app.modelData, app.entry, app.appId)
                 }
                 Rectangle {
-                    visible: plusMouse.containsMouse
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.bottom: parent.top
-                    anchors.bottomMargin: 9
-                    width: 76
-                    height: 28
-                    radius: Theme.corner(14)
-                    color: "#f018131b"
-                    z: 60
-                    Text {
-                        anchors.centerIn: parent
-                        text: I18n.t("固定应用")
-                        color: Theme.textSoft
-                        font.family: Theme.fontBody
-                        font.pixelSize: 10
+                    visible: over.hovered
+                    x: parent.width - width
+                    y: 3
+                    width: 18
+                    height: width
+                    radius: Theme.corner(9)
+                    color: remove.containsMouse ? Theme.pinkDeep : Theme.panelFlat
+                    border.width: 1
+                    border.color: Theme.lineStrong
+                    Symbol { anchors.centerIn: parent; name: "close"; size: 13 }
+                    MouseArea {
+                        id: remove
+                        hoverEnabled: true
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.unpin(app.modelData.match)
                     }
                 }
             }
         }
+        Rectangle {
+            visible: pins.contentWidth > pins.width
+            y: parent.height - 3
+            width: pins.width * pins.visibleArea.widthRatio
+            x: pins.x + pins.width * pins.visibleArea.xPosition
+            height: 2
+            radius: Theme.corner(1)
+            color: Theme.pinkLight
+        }
+        EndButton { x: parent.width - width - 11; primary: false }
     }
 }

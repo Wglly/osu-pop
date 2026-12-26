@@ -63,42 +63,11 @@ FocusScope {
         }
     }
 
-    Rectangle {
+    PanelSurface {
         id: panel
-        x: Math.max(14, Math.min(parent.width - width - 14,
-              UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width - width - 18))
-        y: Theme.barHeight
-        width: 430
-        height: pendingNet ? 540 : 470
-        radius: Theme.corner(24)
-        color: Theme.panel
-        border.width: 1
-        border.color: "#2effffff"
-        opacity: root.visible ? 1 : 0
-        transform: Translate {
-            y: root.visible ? 0 : -24
-            Behavior on y { Glide { profile: "DefaultSpatial" } }
-        }
-        Behavior on opacity { Glide { profile: "FastEffects" } }
+        preferredWidth: 430
+        height: netList.y + netList.height + (pendingNet ? 94 : WifiService.error ? 48 : 18)
         Behavior on height { Glide { profile: "FastSpatial" } }
-
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.AllButtons
-            z: -1
-            onClicked: {}
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0.0; color: "#12ffffff" }
-                GradientStop { position: 0.5; color: "#00ffffff" }
-                GradientStop { position: 1.0; color: "#08000000" }
-            }
-        }
 
         Item {
             id: head
@@ -114,7 +83,7 @@ FocusScope {
                 width: 38
                 height: 38
                 radius: Theme.corner(12)
-                color: "#1fffffff"
+                color: Theme.alpha(Theme.pink, 0.16)
                 Symbol {
                     anchors.centerIn: parent
                     name: WifiService.icon
@@ -139,7 +108,7 @@ FocusScope {
                     text: WifiService.summary
                     color: WifiService.online ? "#aaff9ac8" : Theme.textFaint
                     font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                     elide: Text.ElideRight
                     width: 180
                 }
@@ -199,9 +168,9 @@ FocusScope {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: WifiService.radioEnabled ? I18n.t("点击网络即可连接") : I18n.t("Wi-Fi 已关闭")
-                color: Theme.textFaint
+                color: Theme.textMuted
                 font.family: Theme.fontBody
-                font.pixelSize: 9
+                font.pixelSize: 11
             }
         }
 
@@ -213,7 +182,7 @@ FocusScope {
             anchors.rightMargin: 16
             anchors.top: tools.bottom
             anchors.topMargin: 10
-            height: pendingNet ? 250 : 320
+            height: Math.min(pendingNet ? 250 : 320, Math.max(84, count * 60 - 5))
             clip: true
             spacing: 5
             model: WifiService.networks
@@ -260,16 +229,16 @@ FocusScope {
                         spacing: 7
                         Text {
                             text: netDelegate.modelData.security.length > 0 ? netDelegate.modelData.security : "开放网络"
-                            color: Theme.textFaint
+                            color: Theme.textMuted
                             font.family: Theme.fontBody
-                            font.pixelSize: 8
+                            font.pixelSize: 10
                         }
                         Text {
                             visible: netDelegate.modelData.known
                             text: I18n.t("已保存")
                             color: "#88ff9ac8"
                             font.family: Theme.fontBody
-                            font.pixelSize: 8
+                            font.pixelSize: 10
                         }
                     }
                 }
@@ -282,7 +251,7 @@ FocusScope {
                     text: netDelegate.modelData.active ? I18n.t("已连接") : (netDelegate.modelData.signal + "%")
                     color: netDelegate.modelData.active ? Theme.pinkLight : Theme.textSoft
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                     font.weight: Font.Bold
                 }
 
@@ -300,7 +269,7 @@ FocusScope {
             anchors.centerIn: netList
             visible: WifiService.networks.length === 0
             text: WifiService.radioEnabled ? I18n.t("没有发现网络") : I18n.t("Wi-Fi 已关闭")
-            color: Theme.textFaint
+            color: Theme.textMuted
             font.family: Theme.fontBody
             font.pixelSize: 11
         }
@@ -328,7 +297,7 @@ FocusScope {
                     text: I18n.t("连接到") + " " + (root.pendingNet ? root.pendingNet.ssid : "")
                     color: Theme.textSoft
                     font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                 }
                 Row {
                     width: parent.width
@@ -394,7 +363,7 @@ FocusScope {
             text: WifiService.error
             color: Theme.exitPink
             font.family: Theme.fontBody
-            font.pixelSize: 8
+            font.pixelSize: 10
             elide: Text.ElideRight
         }
     }

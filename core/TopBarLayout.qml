@@ -5,14 +5,14 @@ import Quickshell
 Singleton {
     id: root
 
-    readonly property string defaultLayout: "logo:L,workspaces:L,window:L,clock:C,media:R,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R"
+    readonly property string defaultLayout: "logo:L,workspaces:L,window:L,media:L,clock:C,status:R,wifi:R,bluetooth:R,resources:R,brightness:R,weather:R,keepawake:R,visualizer:R,bell:R,profile:R"
 
     readonly property var widgets: [
         { "id": "logo",       "name": "osu! 标志", "icon": "sports_esports", "defaultSection": "L" },
         { "id": "workspaces", "name": "工作区",     "icon": "view_week",      "defaultSection": "L" },
         { "id": "window",     "name": "窗口标题",   "icon": "window",         "defaultSection": "L" },
         { "id": "clock",      "name": "时钟",       "icon": "schedule",       "defaultSection": "C" },
-        { "id": "media",      "name": "媒体控制",   "icon": "music_note",     "defaultSection": "R" },
+        { "id": "media",      "name": "媒体控制",   "icon": "music_note",     "defaultSection": "L" },
         { "id": "status",     "name": "系统状态",   "icon": "tune",           "defaultSection": "R" },
         { "id": "wifi",       "name": "Wi-Fi",      "icon": "wifi",           "defaultSection": "R" },
         { "id": "bluetooth",  "name": "蓝牙",       "icon": "bluetooth",      "defaultSection": "R" },

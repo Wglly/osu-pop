@@ -31,6 +31,7 @@ FocusScope {
 
     Connections {
         target: UIState
+        function onSettingsSectionChanged() { scroller.contentY = 0 }
         function onOverlayChanged() {
             if (UIState.overlay === "settings")
                 Qt.callLater(closeButton.forceActiveFocus);
@@ -50,7 +51,7 @@ FocusScope {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.topMargin: Theme.barHeight
-        width: Math.min(860, parent.width - 16)
+        width: Math.min(926, parent.width - 12)
         color: "transparent"
         border.width: 0
         opacity: root.visible ? 1 : 0
@@ -89,158 +90,95 @@ FocusScope {
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.bottom: parent.bottom
-            width: 200
-            color: "transparent"
-
-            InversePanel {
-                anchors.fill: parent
-                mode: "left"
-                normalRadius: Theme.corner(Settings.settingsPanelRadius)
-                fillColor: "#ff130f18"
-                strokeColor: "#1affffff"
-                showStroke: false
-            }
-
-            Rectangle {
-                anchors.right: parent.right
-                anchors.top: parent.top
-                anchors.bottom: parent.bottom
-                width: 1
-                color: "#1affffff"
-            }
+            width: panel.width < 790 ? 82 : 196
+            readonly property bool narrow: width < 100
+            color: Theme.inkSoft
 
             Image {
                 id: sideLogo
-                anchors.left: parent.left
-                anchors.leftMargin: 24
-                anchors.top: parent.top
-                anchors.topMargin: 24
-                width: 36
-                height: 36
+                x: 20
+                y: 25
+                width: 42
+                height: 42
                 source: Theme.logo
                 fillMode: Image.PreserveAspectFit
-                smooth: true
             }
-
             Column {
-                anchors.left: sideLogo.right
-                anchors.leftMargin: 10
+                visible: !sidebar.narrow
+                x: 73
                 anchors.verticalCenter: sideLogo.verticalCenter
-                spacing: 0
                 Text {
                     text: "osu! pop"
-                    color: "#ffffffff"
+                    color: Theme.text
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 18
+                    font.pixelSize: 20
                     font.weight: Font.ExtraBold
                 }
                 Text {
-                    text: "SETTINGS  ·  v0.1"
-                    color: Theme.textFaint
+                    text: "SETTINGS"
+                    color: Theme.pinkLight
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 7
-                    font.letterSpacing: 1.1
+                    font.pixelSize: 10
+                    font.weight: Font.Bold
+                    font.letterSpacing: 1.8
                 }
             }
 
-            Text {
-                id: navLabel
-                anchors.left: parent.left
-                anchors.leftMargin: 26
-                anchors.top: sideLogo.bottom
-                anchors.topMargin: 34
-                text: I18n.t("配置")
-                color: Theme.textFaint
-                font.family: Theme.fontDisplay
-                font.pixelSize: 10
-                font.letterSpacing: 1.4
-            }
-
-            Column {
-                anchors.top: navLabel.bottom
-                anchors.topMargin: 10
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.leftMargin: 14
-                anchors.rightMargin: 14
-                spacing: 4
-
-                Repeater {
-                    model: root.tabs
-                    delegate: Rectangle {
-                        id: navItem
-                        required property var modelData
-                        required property int index
-
-                        width: parent.width
-                        height: 50
-                        radius: Theme.corner(13)
-                        color: UIState.settingsSection === index ? "#33ff66aa" : (navMouse.containsMouse ? "#10ffffff" : "transparent")
-                        border.width: UIState.settingsSection === index ? 1 : 0
-                        border.color: "#66ff66aa"
-                        Behavior on color { Tint {} }
-
-                        Symbol {
-                            anchors.left: parent.left
-                            anchors.leftMargin: 14
-                            anchors.verticalCenter: parent.verticalCenter
-                            name: navItem.modelData.icon
-                            size: 21
-                            color: UIState.settingsSection === navItem.index ? Theme.pinkLight : Theme.textMuted
-                        }
-                        Text {
-                            anchors.left: parent.left
-                            anchors.leftMargin: 46
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: I18n.t(navItem.modelData.label)
-                            color: UIState.settingsSection === navItem.index ? "#ffffffff" : Theme.textSoft
-                            font.family: Theme.fontDisplay
-                            font.pixelSize: 13
-                            font.weight: Font.Bold
-                        }
-                        Text {
-                            anchors.right: parent.right
-                            anchors.rightMargin: 14
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: navItem.modelData.sub
-                            color: Theme.textFaint
-                            font.family: Theme.fontDisplay
-                            font.pixelSize: 6
-                            font.letterSpacing: 0.8
-                        }
-
-                        MouseArea {
-                            id: navMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onEntered: Sound.hover()
-                            onClicked: {
-                                Sound.select();
-                                UIState.settingsSection = navItem.index;
-                            }
+            ListView {
+                id: nav
+                x: 14
+                y: 94
+                width: parent.width - 28
+                height: parent.height - y - 16
+                spacing: 5
+                boundsBehavior: Flickable.StopAtBounds
+                clip: true
+                model: root.tabs
+                currentIndex: UIState.settingsSection
+                delegate: Rectangle {
+                    id: navItem
+                    required property var modelData
+                    required property int index
+                    readonly property bool selected: UIState.settingsSection === index
+                    width: nav.width
+                    height: Math.max(43, Math.min(52, (nav.height - 40) / root.tabs.length))
+                    radius: Theme.corner(height / 2)
+                    color: selected ? Theme.alpha(Theme.pink, 0.21) : navMouse.containsMouse ? "#13ffffff" : "transparent"
+                    Behavior on color { Tint {} }
+                    Symbol {
+                        anchors.left: parent.left
+                        anchors.leftMargin: 16
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: navItem.modelData.icon
+                        size: 22
+                        color: navItem.selected ? Theme.pinkLight : Theme.textMuted
+                    }
+                    Text {
+                        visible: !sidebar.narrow
+                        x: 52
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: parent.width - x - 6
+                        elide: Text.ElideRight
+                        text: I18n.t(navItem.modelData.label)
+                        color: navItem.selected ? Theme.pinkLight : Theme.textSoft
+                        font.family: Theme.fontDisplay
+                        font.pixelSize: 14
+                        font.weight: Font.Bold
+                    }
+                    MouseArea {
+                        id: navMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onEntered: Sound.hover()
+                        onClicked: {
+                            Sound.select()
+                            UIState.settingsSection = navItem.index
+                            scroller.contentY = 0
                         }
                     }
-                }
-            }
-
-            Column {
-                anchors.left: parent.left
-                anchors.leftMargin: 26
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 26
-                spacing: 4
-                Text {
-                    text: I18n.t("osu!lazer 风格桌面外壳")
-                    color: Theme.textFaint
-                    font.family: Theme.fontBody
-                    font.pixelSize: 9
-                }
-                Text {
-                    text: "MIT  ·  Quickshell 0.3"
-                    color: Theme.textFaint
-                    font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    ToolTip.visible: sidebar.narrow && navMouse.containsMouse
+                    ToolTip.text: I18n.t(navItem.modelData.label)
                 }
             }
         }
@@ -261,8 +199,9 @@ FocusScope {
 
                 Text {
                     anchors.left: parent.left
-                    anchors.leftMargin: 36
+                    anchors.leftMargin: 26
                     anchors.verticalCenter: parent.verticalCenter
+                    anchors.verticalCenterOffset: -7
                     text: I18n.t(root.tabTitles[UIState.settingsSection] || "")
                     color: "#ffffffff"
                     font.family: Theme.fontDisplay
@@ -271,14 +210,14 @@ FocusScope {
                 }
                 Text {
                     anchors.left: parent.left
-                    anchors.leftMargin: 38
+                    anchors.leftMargin: 28
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 14
-                    text: (root.tabs[UIState.settingsSection] ? root.tabs[UIState.settingsSection].sub : "") + "  /  CINEMATIC GLIDER"
-                    color: Theme.textFaint
+                    text: (root.tabs[UIState.settingsSection] ? root.tabs[UIState.settingsSection].sub : "")
+                    color: Theme.pinkLight
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 8
-                    font.letterSpacing: 1.2
+                    font.pixelSize: 10
+                    font.letterSpacing: 1.8
                 }
 
                 BarButton {
@@ -304,15 +243,15 @@ FocusScope {
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 flickableDirection: Flickable.VerticalFlick
-                interactive: UIState.settingsSection !== 6
+                interactive: true
 
                 ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
 
                 Column {
                     id: sections
-                    x: 36
-                    y: 4
-                    width: scroller.width - 72
+                    x: 26
+                    y: 8
+                    width: scroller.width - 52
                     spacing: 12
 
                     // ---------------------------------------------------- appearance
@@ -321,30 +260,11 @@ FocusScope {
                         spacing: 10
                         visible: UIState.settingsSection === 0
 
-                        SettingRow {
+                        Row {
                             width: parent.width
-                            icon: "palette"
-                            title: I18n.t("界面主题")
-                            description: I18n.t("osu! 主题保留圆角；in-falsus 主题使用独立深色几何 UI、直角和六边形故障风格图标。")
-                            Row {
-                                spacing: 6
-                                OsuButton {
-                                    text: I18n.t("osu! 主题")
-                                    icon: "sports_esports"
-                                    height: 34
-                                    horizontalPadding: 12
-                                    outlined: Settings.uiTheme !== "osu"
-                                    onClicked: Settings.uiTheme = "osu"
-                                }
-                                OsuButton {
-                                    text: I18n.t("in-falsus 主题")
-                                    icon: "hexagon"
-                                    height: 34
-                                    horizontalPadding: 12
-                                    outlined: Settings.uiTheme !== "in-falsus"
-                                    onClicked: Settings.uiTheme = "in-falsus"
-                                }
-                            }
+                            spacing: 10
+                            ThemeChoice { width: (parent.width - parent.spacing) / 2; themeName: "osu" }
+                            ThemeChoice { width: (parent.width - parent.spacing) / 2; themeName: "in-falsus" }
                         }
 
                         SettingRow {
@@ -390,7 +310,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.backgroundDim
                                     from: 0
                                     to: 0.7
@@ -417,7 +337,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.cornerScale
                                     from: 0
                                     to: 2.0
@@ -443,7 +363,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.statusBarRadius
                                     from: 0
                                     to: 40
@@ -469,7 +389,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.bottomDrawerRadius
                                     from: 0
                                     to: 40
@@ -495,7 +415,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.settingsPanelRadius
                                     from: 0
                                     to: 40
@@ -521,7 +441,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.notificationRadius
                                     from: 0
                                     to: 40
@@ -594,7 +514,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Audio.volume
                                     onMoved: value => Audio.setVolume(value)
                                 }
@@ -641,7 +561,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.uiSoundVolume
                                     onMoved: value => Settings.uiSoundVolume = value
                                 }
@@ -662,7 +582,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: MprisController.volume
                                     onMoved: value => MprisController.setVolume(value)
                                 }
@@ -946,7 +866,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.mediaPanelHeight
                                     from: 300
                                     to: 480
@@ -1178,7 +1098,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.audioSensitivity
                                     from: 0.5
                                     to: 2.5
@@ -1204,7 +1124,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.centerBarScale
                                     from: 0.75
                                     to: 1.25
@@ -1230,7 +1150,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.centerBarShear
                                     from: 0
                                     to: 32
@@ -1375,7 +1295,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.overviewLayout === "vertical"
                                         ? Settings.overviewVerticalCount
                                         : Settings.overviewDesktopCount
@@ -1409,7 +1329,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.bottomDrawerHeight
                                     from: 780
                                     to: 900
@@ -1435,7 +1355,7 @@ FocusScope {
                             Row {
                                 spacing: 12
                                 OsuSlider {
-                                    width: 250
+                                    width: 206
                                     value: Settings.bottomDrawerAnimationMs
                                     from: 200
                                     to: 1200

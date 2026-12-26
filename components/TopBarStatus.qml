@@ -76,14 +76,14 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     name: SystemStatus.batteryIcon
                     size: 16
-                    color: SystemStatus.batteryPercent < 15 ? Theme.exitPink : "#ffffffe6"
+                    color: SystemStatus.hasBattery && SystemStatus.batteryPercent < 15 ? Theme.exitPink : "#ffffffe6"
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: SystemStatus.hasBattery ? SystemStatus.batteryPercent + "%" : "AC"
                     color: Theme.textSoft
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                     font.weight: Font.Bold
                 }
             }

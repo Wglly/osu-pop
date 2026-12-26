@@ -18,20 +18,20 @@ Item {
             id: pill
             anchors.verticalCenter: parent.verticalCenter
             width: 210
-            height: 36
-            radius: Theme.corner(12)
-            color: "#14ffffff"
+            height: 40
+            radius: Theme.corner(20)
+            color: MprisController.playing || UIState.overlay === "media" ? Theme.alpha(Theme.pink, 0.15) : Theme.panelFlat
             border.width: 1
             border.color: "#1effffff"
 
             Image {
                 id: art
                 anchors.left: parent.left
-                anchors.leftMargin: 5
+                anchors.leftMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
                 width: 28
                 height: 28
-                source: MprisController.artUrl
+                source: MprisController.hasPlayer ? MprisController.artUrl : Theme.logo
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
                 layer.enabled: true
@@ -51,7 +51,7 @@ Item {
                     text: MprisController.hasPlayer ? MprisController.title : I18n.t("未在播放")
                     color: "#ffffffff"
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                     font.weight: Font.Bold
                     elide: Text.ElideRight
                 }
@@ -60,9 +60,9 @@ Item {
                     text: LyricsService.currentLine.length > 0
                         ? LyricsService.currentLine
                         : (MprisController.hasPlayer ? MprisController.artist : I18n.t("点击打开播放器"))
-                    color: LyricsService.currentLine.length > 0 ? "#aaff9ac8" : Theme.textFaint
+                    color: LyricsService.currentLine.length > 0 ? "#aaff9ac8" : Theme.textMuted
                     font.family: Theme.fontBody
-                    font.pixelSize: 7
+                    font.pixelSize: 10
                     elide: Text.ElideRight
                 }
             }
@@ -84,7 +84,7 @@ Item {
                 anchors.bottom: parent.bottom
                 anchors.leftMargin: 38
                 anchors.rightMargin: 38
-                anchors.bottomMargin: 3
+                anchors.bottomMargin: 2
                 height: 1.5
                 radius: Theme.corner(1)
                 color: "#1affffff"

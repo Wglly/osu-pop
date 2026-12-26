@@ -15,75 +15,25 @@ FocusScope {
         }
     }
 
-    Rectangle {
+    PanelSurface {
         id: panel
-        x: Math.max(14, Math.min(parent.width - width - 14,
-              UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width / 2 - width / 2))
-        y: Theme.barHeight
-        width: 640
+        preferredWidth: 640
         height: Math.min(480, Math.max(300, Settings.mediaPanelHeight))
-        // The media panel hangs directly from the top bar: square upper
-        // corners, rounded lower corners.
-        radius: 0
-        topLeftRadius: 0
-        topRightRadius: 0
-        bottomLeftRadius: Theme.corner(26)
-        bottomRightRadius: Theme.corner(26)
-        opacity: root.visible ? 1 : 0
-        transform: Translate {
-            y: root.visible ? 0 : -28
-            Behavior on y { Glide { profile: "DefaultSpatial" } }
-        }
-        Behavior on opacity { Glide { profile: "FastEffects" } }
-        color: Theme.panel
-        border.width: 1
-        border.color: "#2effffff"
-
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.AllButtons
-            z: -1
-            onClicked: {}
-        }
-
-        Image {
-            anchors.fill: parent
-            source: MprisController.artUrl
-            fillMode: Image.PreserveAspectCrop
-            opacity: 0.16
-            asynchronous: true
-        }
-        Rectangle {
-            anchors.fill: parent
-            topLeftRadius: 0
-            topRightRadius: 0
-            bottomLeftRadius: parent.bottomLeftRadius
-            bottomRightRadius: parent.bottomRightRadius
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop { position: 0.0; color: "#00120e17" }
-                GradientStop { position: 1.0; color: "#e6120e17" }
-            }
-        }
+        centered: true
 
         Image {
             id: cover
             anchors.left: parent.left
             anchors.leftMargin: 22
             anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: -34
             readonly property real coverSize: Math.max(130, Math.min(210, panel.height - 160))
             width: coverSize
             height: coverSize
-            source: MprisController.artUrl
+            source: MprisController.hasPlayer ? MprisController.artUrl : Theme.logo
             fillMode: Image.PreserveAspectCrop
             asynchronous: true
 
-            Rectangle {
-                anchors.fill: parent
-                color: "#00000000"
-                border.width: 1
-                border.color: "#33ffffff"
-            }
         }
 
         BarButton {
@@ -101,8 +51,10 @@ FocusScope {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            height: 72
-            color: "#0bffffff"
+            height: 60
+            anchors.margins: 12
+            radius: Theme.corner(18)
+            color: Theme.panelFlat
             border.width: 1
             border.color: "#18ffffff"
 
@@ -129,9 +81,9 @@ FocusScope {
                 Text {
                     width: parent.width
                     text: LyricsService.nextLine.length > 0 ? LyricsService.nextLine : (LyricsService.source.length > 0 ? "歌词来源：" + LyricsService.source : "")
-                    color: Theme.textFaint
+                    color: Theme.textMuted
                     font.family: Theme.fontBody
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                     elide: Text.ElideRight
                 }
             }
@@ -143,25 +95,26 @@ FocusScope {
             anchors.right: parent.right
             anchors.rightMargin: 22
             anchors.top: parent.top
-            anchors.topMargin: 40
-            spacing: 5
+            anchors.topMargin: Math.max(12, (panel.height - 272) / 2)
+            spacing: 3
 
             Text {
-                text: "NOW PLAYING"
+                text: MprisController.playing ? "NOW PLAYING" : "MEDIA"
                 color: Theme.pinkLight
                 font.family: Theme.fontDisplay
-                font.pixelSize: 9
+                font.pixelSize: 11
                 font.letterSpacing: 1.6
             }
             Text {
                 width: parent.width
                 text: MprisController.title
+                rightPadding: 34
                 color: "#ffffffff"
                 font.family: Theme.fontDisplay
                 font.pixelSize: 22
                 font.weight: Font.ExtraBold
                 wrapMode: Text.WordWrap
-                maximumLineCount: 2
+                maximumLineCount: 1
                 elide: Text.ElideRight
             }
             Text {
@@ -177,16 +130,17 @@ FocusScope {
                 visible: MprisController.mediaApp.length > 0 || MprisController.mediaFileName.length > 0
                 text: (MprisController.mediaApp.length > 0 ? MprisController.mediaApp : I18n.t("未知媒体"))
                     + (MprisController.mediaFileName.length > 0 ? "  ·  " + MprisController.mediaFileName : "")
-                color: Theme.textFaint
+                color: Theme.textMuted
                 font.family: Theme.fontBody
-                font.pixelSize: 8
+                font.pixelSize: 10
                 elide: Text.ElideRight
             }
 
-            Item { width: 1; height: 16 }
+            Item { width: 1; height: 3 }
 
             OsuSlider {
                 width: parent.width
+                enabledSlider: !!MprisController.player && MprisController.player.canSeek
                 value: MprisController.progress
                 from: 0
                 to: 1
@@ -196,17 +150,19 @@ FocusScope {
             Row {
                 width: parent.width
                 Text {
+                    id: elapsed
                     text: MprisController.formatTime(MprisController.position)
-                    color: Theme.textFaint
+                    color: Theme.textMuted
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                 }
-                Item { width: parent.width - 80; height: 1 }
+                Item { width: parent.width - elapsed.width - total.width; height: 1 }
                 Text {
+                    id: total
                     text: MprisController.formatTime(MprisController.length)
-                    color: Theme.textFaint
+                    color: Theme.textMuted
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                 }
             }
 
@@ -214,9 +170,11 @@ FocusScope {
 
             Row {
                 spacing: 8
-                BarButton { icon: "skip_previous"; buttonSize: 34; iconSize: 19; onClicked: MprisController.previous() }
-                BarButton { icon: MprisController.playing ? "pause" : "play_arrow"; buttonSize: 42; iconSize: 23; onClicked: MprisController.toggle() }
-                BarButton { icon: "skip_next"; buttonSize: 34; iconSize: 19; onClicked: MprisController.next() }
+                enabled: MprisController.hasPlayer
+                opacity: enabled ? 1 : 0.55
+                BarButton { anchors.verticalCenter: parent.verticalCenter; icon: "skip_previous"; buttonSize: 34; iconSize: 19; onClicked: MprisController.previous() }
+                BarButton { icon: MprisController.playing ? "pause" : "play_arrow"; buttonSize: 42; iconSize: 23; active: true; onClicked: MprisController.toggle() }
+                BarButton { anchors.verticalCenter: parent.verticalCenter; icon: "skip_next"; buttonSize: 34; iconSize: 19; onClicked: MprisController.next() }
 
                 Item { width: 8; height: 1 }
 

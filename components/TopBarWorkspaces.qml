@@ -24,12 +24,12 @@ Item {
                 id: wsDelegate
                 required property var modelData
                 required property int index
-                width: 31
-                height: 31
+                width: modelData.active ? 42 : 30
+                height: 30
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: width / 2
+                    radius: Theme.corner(height / 2)
                     color: wsDelegate.modelData.active ? Theme.pink : (wsMouse.containsMouse ? "#26ffffff" : "#12ffffff")
                     border.width: wsDelegate.modelData.active ? 0 : 1
                     border.color: "#22ffffff"

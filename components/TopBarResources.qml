@@ -4,8 +4,14 @@ import "../core"
 Item {
     id: root
 
-    implicitWidth: 62
+    implicitWidth: 82
     implicitHeight: 44
+
+    Rectangle {
+        anchors.fill: parent
+        radius: Theme.corner(16)
+        color: hover.containsMouse || UIState.overlay === "resources" ? Theme.alpha(Theme.pink, 0.15) : "transparent"
+    }
 
     Column {
         anchors.centerIn: parent
@@ -15,14 +21,16 @@ Item {
             spacing: 4
             Text {
                 text: "C"
-                color: Theme.textFaint
+                width: 10
+                color: Theme.textMuted
                 font.family: Theme.fontDisplay
-                font.pixelSize: 7
+                font.pixelSize: 10
                 font.weight: Font.Bold
             }
             Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
                 width: 30
-                height: 3
+                height: 4
                 radius: Theme.corner(2)
                 color: "#22ffffff"
                 Rectangle {
@@ -36,7 +44,7 @@ Item {
                 text: ResourcesService.cpu + "%"
                 color: Theme.textSoft
                 font.family: Theme.fontDisplay
-                font.pixelSize: 7
+                font.pixelSize: 10
             }
         }
 
@@ -44,14 +52,16 @@ Item {
             spacing: 4
             Text {
                 text: "M"
-                color: Theme.textFaint
+                width: 10
+                color: Theme.textMuted
                 font.family: Theme.fontDisplay
-                font.pixelSize: 7
+                font.pixelSize: 10
                 font.weight: Font.Bold
             }
             Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
                 width: 30
-                height: 3
+                height: 4
                 radius: Theme.corner(2)
                 color: "#22ffffff"
                 Rectangle {
@@ -65,7 +75,7 @@ Item {
                 text: ResourcesService.mem + "%"
                 color: Theme.textSoft
                 font.family: Theme.fontDisplay
-                font.pixelSize: 7
+                font.pixelSize: 10
             }
         }
     }

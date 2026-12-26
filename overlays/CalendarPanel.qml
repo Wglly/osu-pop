@@ -45,40 +45,11 @@ FocusScope {
         onTriggered: root.today = new Date()
     }
 
-    Rectangle {
+    PanelSurface {
         id: panel
-        x: Math.max(14, Math.min(parent.width - width - 14,
-              UIState.overlayAnchorX >= 0 ? UIState.overlayAnchorX - width / 2 : parent.width / 2 - width / 2))
-        y: Theme.barHeight
-        width: 470
+        preferredWidth: 470
         height: 560
-        radius: Theme.corner(26)
-        opacity: root.visible ? 1 : 0
-        transform: Translate {
-            y: root.visible ? 0 : -24
-            Behavior on y { Glide { profile: "DefaultSpatial" } }
-        }
-        Behavior on opacity { Glide { profile: "FastEffects" } }
-        color: Theme.panel
-        border.width: 1
-        border.color: "#2effffff"
-
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.AllButtons
-            z: -1
-            onClicked: {}
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                orientation: Gradient.Vertical
-                GradientStop { position: 0.0; color: "#12ffffff" }
-                GradientStop { position: 1.0; color: "#08000000" }
-            }
-        }
+        centered: true
 
         Item {
             id: header
@@ -101,9 +72,9 @@ FocusScope {
                 }
                 Text {
                     text: "CALENDAR  ·  " + Qt.formatDateTime(root.today, "dddd").toUpperCase()
-                    color: Theme.textFaint
+                    color: Theme.textMuted
                     font.family: Theme.fontDisplay
-                    font.pixelSize: 8
+                    font.pixelSize: 10
                     font.letterSpacing: 1
                 }
             }
@@ -151,7 +122,7 @@ FocusScope {
                             text: modelData
                             color: index > 4 ? "#88ff9ac8" : Theme.textFaint
                             font.family: Theme.fontDisplay
-                            font.pixelSize: 9
+                            font.pixelSize: 11
                             font.weight: Font.Bold
                         }
                     }
@@ -243,9 +214,9 @@ FocusScope {
                     }
                     Text {
                         text: I18n.t("今天也要打出漂亮的准度。")
-                        color: Theme.textFaint
+                        color: Theme.textMuted
                         font.family: Theme.fontBody
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                     }
                 }
             }

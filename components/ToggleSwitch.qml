@@ -3,43 +3,47 @@ import "../core"
 
 Item {
     id: root
-
     property bool checked: false
     property color accent: Theme.pink
-
     signal toggled(bool value)
-
-    width: 48
-    height: 26
-
+    width: 50
+    height: 30
+    activeFocusOnTab: true
+    function flip() {
+        Sound.select()
+        toggled(!checked)
+    }
+    Keys.onSpacePressed: flip()
     Rectangle {
-        id: track
         anchors.fill: parent
-        radius: height / 2
-        color: root.checked ? root.accent : "#20ffffff"
-        border.width: 1
-        border.color: root.checked ? "#40ffffff" : "#28ffffff"
+        radius: Theme.corner(15)
+        color: root.checked ? root.accent : Theme.inkSoft
+        border.width: root.activeFocus || !root.checked ? 2 : 0
+        border.color: root.activeFocus ? Theme.text : Theme.lineStrong
         Behavior on color { Tint {} }
     }
-
     Rectangle {
-        id: knob
-        width: 20
-        height: 20
-        radius: Theme.corner(10)
-        y: 3
-        x: root.checked ? root.width - width - 3 : 3
-        color: "#ffffff"
+        width: pointer.pressed ? 24 : root.checked ? 22 : 16
+        height: width
+        radius: Theme.corner(width / 2)
+        anchors.verticalCenter: parent.verticalCenter
+        x: (root.checked ? root.width - 15 : 15) - width / 2
+        color: root.checked || pointer.containsMouse ? Theme.text : Theme.textMuted
+        Behavior on width { Glide { profile: "FastSpatial" } }
         Behavior on x { Glide { profile: "FastSpatial" } }
-    }
-
-    MouseArea {
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        onClicked: {
-            root.checked = !root.checked;
-            Sound.select();
-            root.toggled(root.checked);
+        Symbol {
+            visible: root.checked
+            anchors.centerIn: parent
+            name: "check"
+            size: 16
+            color: Theme.ink
         }
+    }
+    MouseArea {
+        id: pointer
+        anchors.fill: parent
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.flip()
     }
 }

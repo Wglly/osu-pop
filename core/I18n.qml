@@ -9,6 +9,9 @@ Singleton {
     readonly property bool english: language === "en_US"
 
     readonly property var en: ({
+        "已开启": "On",
+        "已关闭": "Off",
+        "有线网络": "Ethernet",
         "osu! 主菜单": "osu! main menu",
         "osu! 官网": "osu! website",
         "osu!lazer 风格桌面外壳": "osu!lazer-style desktop shell",
@@ -82,6 +85,7 @@ Singleton {
         "明天": "Tomorrow",
         "后天": "Day after tomorrow",
         "自动定位": "Auto location",
+        "正在获取天气…": "Fetching weather…",
         "天气不可用": "Weather unavailable",
         "未来三天": "NEXT 3 DAYS",
         "数据来源：wttr.in": "Source: wttr.in",

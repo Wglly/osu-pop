@@ -7,8 +7,16 @@ Item {
     implicitWidth: 140
     implicitHeight: 44
 
+    Rectangle {
+        anchors.fill: parent
+        radius: Theme.corner(22)
+        color: pointer.containsMouse || UIState.overlay === "quick" ? Theme.alpha(Theme.pink, 0.26) : Theme.alpha(Theme.pink, 0.12)
+        Behavior on color { Tint {} }
+    }
+
     Row {
-        anchors.centerIn: parent
+        x: 6
+        anchors.verticalCenter: parent.verticalCenter
         spacing: 8
 
         Rectangle {
@@ -32,6 +40,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 1
             Text {
+                width: 83
+                elide: Text.ElideRight
                 text: Settings.userName
                 color: "#ffffffff"
                 font.family: Theme.fontDisplay
@@ -39,16 +49,19 @@ Item {
                 font.weight: Font.Bold
             }
             Text {
+                width: 83
+                elide: Text.ElideRight
                 text: Settings.userTag
-                color: Theme.textMuted
+                color: Theme.pinkLight
                 font.family: Theme.fontDisplay
-                font.pixelSize: 8
+                font.pixelSize: 9
                 font.letterSpacing: 0.9
             }
         }
     }
 
     MouseArea {
+        id: pointer
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
